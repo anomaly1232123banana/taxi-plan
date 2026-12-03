@@ -46,13 +46,19 @@ def make_root(tmp: Path) -> Path:
     return tmp
 
 
+ROUTES = {"songkick": "songkick.html", "austadiums": "austadiums.html", "open-meteo": "weather_dry.json",
+          "ticketmaster": "ticketmaster.html", "moshtix": "moshtix.html", "afterpayarena": "venues_afterpay.json",
+          "sydneyshowground": "venues_showground.json", "livetraffic": "lt_majorevent.json",
+          "terminalType=international": "air_international.json", "terminalType=domestic": "air_domestic.json"}
+EMPTY_HTML = ("accorstadium", "allianzstadium", "commbankstadium", "sydneycricketground", "sydneyoperahouse", "iccsydney")
+
+
 def get(url):
-    if "songkick" in url:
-        return fx("songkick.html")
-    if "austadiums" in url:
-        return fx("austadiums.html")
-    if "open-meteo" in url:
-        return fx("weather_dry.json")
+    for k, name in ROUTES.items():
+        if k in url:
+            return fx(name) if "page=2" not in url and "Page=2" not in url else "<html></html>"
+    if any(k in url for k in EMPTY_HTML):
+        return "<html><body>no events</body></html>"
     raise AssertionError("unexpected url " + url)
 
 
@@ -62,7 +68,15 @@ def bad_songkick(url):
     return get(url)
 
 
+def verdicts(prompt, verdict="ok"):
+    ids = [line.split(" | ")[0] for line in prompt.splitlines() if line.count(" | ") >= 3]
+    return json.dumps([{"id": i, "verdict": verdict, "venue": None, "date": None, "start": None, "exit": None, "note": ""}
+                       for i in ids])
+
+
 def fake_claude(prompt, args, timeout):
+    if "wasted trip" in prompt:
+        return verdicts(prompt)
     if "WebSearch,WebFetch" in args:
         return json.dumps({"events": [], "disruptions": []})
     return json.dumps(EST)
@@ -98,6 +112,30 @@ class TestScan(unittest.TestCase):
         self.assertNotIn("SECRETKEY123", json.dumps(plan))
         for d in plan["days"]:
             assert_covers(self, d["entries"])
+
+    def test_shown_stops_are_reviewed_and_a_stop_not_found_is_replaced(self):
+        plan = self.scan()
+        shown = [s for d in plan["days"] for s in stops(plan, d["date"])]
+        self.assertTrue(shown and all(s["verified"] for s in shown))
+        self.assertEqual(plan["sources"]["review"], "ok")
+        (self.root / "cache" / "estimates.json").unlink()
+
+        def no_rock(prompt, args, timeout):
+            if "wasted trip" in prompt:
+                return verdicts(prompt, "not_found" if "Rock Band" in prompt else "ok") if "sk:1001" in prompt else verdicts(prompt)
+            return fake_claude(prompt, args, timeout)
+        plan = self.scan(call_claude=no_rock)
+        self.assertNotIn("sk:1001", [s["id"] for d in plan["days"] for s in stops(plan, d["date"])])
+
+    def test_review_failure_marks_partial_but_keeps_stops_unverified(self):
+        def no_review(prompt, args, timeout):
+            if "wasted trip" in prompt:
+                raise ClaudeError("timed out")
+            return fake_claude(prompt, args, timeout)
+        plan = self.scan(call_claude=no_review)
+        self.assertEqual((plan["status"], plan["sources"]["review"]), ("partial", "error: timed out"))
+        shown = [s for d in plan["days"] for s in stops(plan, d["date"])]
+        self.assertTrue(shown and all(s["verified"] is None for s in shown))
 
     def test_page_fields_never_null(self):
         plan = self.scan()

@@ -43,3 +43,6 @@ def prune(cache: dict, today: date, keep_days: int) -> None:
         cache["disruptions"] = [d for d in cache["disruptions"] if d["date"] >= today.isoformat()]
     for k in [k for k, v in cache["gapfill"].items() if v["event"].get("date", "") < today.isoformat()]:
         del cache["gapfill"][k]
+    review = cache.get("review", {})
+    for k in [k for k, v in review.items() if v.get("day", "") < today.isoformat()]:  # verdicts hold for the day they were made
+        del review[k]

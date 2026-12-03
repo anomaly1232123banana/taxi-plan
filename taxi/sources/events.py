@@ -6,7 +6,7 @@ from datetime import datetime, time as dtime, timedelta
 from html import unescape
 from urllib.parse import urlsplit
 
-from taxi.drive import nearest_area
+from taxi.drive import haversine_km, nearest_area
 from taxi.model import SYD, Candidate
 from taxi.net import clean
 
@@ -56,8 +56,9 @@ def _ld_events(html: str):
 
 
 def _songkick_item(e: dict) -> dict | None:
-    if len(e["startDate"]) <= 10 or any(s in str(e.get("eventStatus", "")).lower() for s in DEAD_STATUS):
-        return None  # a date without a time cannot be placed in the shift
+    if any(s in str(e.get("eventStatus", "")).lower() for s in DEAD_STATUS):
+        return None
+    timed = len(e["startDate"]) > 10  # date-only listings (often festivals) are kept with a placeholder start
     loc = e["location"]
     a = loc.get("address") or {}
     url = e["url"].split("?")[0]
@@ -65,8 +66,9 @@ def _songkick_item(e: dict) -> dict | None:
     geo = loc.get("geo") or {}  # sometimes missing: to_candidates then places the venue by name
     return {"id": "sk:" + (re.search(r"/(\d+)", urlsplit(url).path) or [None, url])[1], "name": e["name"].rsplit(" @ ", 1)[0],
             "venue": loc["name"], "address": ", ".join(dict.fromkeys(x for x in (a.get("streetAddress"), a.get("addressLocality")) if x)),
-            "lat": float(geo["latitude"]) if geo else None, "lon": float(geo["longitude"]) if geo else None, "start": _local(e["startDate"]),
-            "url": url, "info": " / ".join(["Concert"] + genres), "timed": True}
+            "lat": float(geo["latitude"]) if geo else None, "lon": float(geo["longitude"]) if geo else None,
+            "start": _local(e["startDate"]) if timed else _local(e["startDate"][:10] + "T12:00"),
+            "url": url, "info": " / ".join(["Concert"] + genres), "timed": timed}
 
 
 def fetch_songkick(get_text, days, w) -> list[dict]:
@@ -119,6 +121,16 @@ def fetch_austadiums(get_text, days, w) -> list[dict]:
     return out
 
 
+FEED_RANK = {"vn": 0, "ap": 0, "sg": 0, "oh": 0, "icc": 0, "air": 0, "tm": 1, "sk": 2, "mt": 3, "au": 4, "lt": 9}
+KNOWN_ONLY = ("tm",)  # Ticketmaster's value is the big venues; its pub gigs and pop-up exhibitions are noise
+FALLBACK_KM = 1.5  # a road-closure point this close to a known venue is that venue's event
+UNTIMED_HOUR = 12  # placeholder start for date-only listings (shift start); the estimate supplies the exit
+
+
+def _feed(it: dict) -> str:
+    return it["id"].split(":")[0]
+
+
 def _known_venue(w, name: str) -> tuple[str, dict] | None:
     n = name.lower()
     for canon, v in w["events"]["venues"].items():
@@ -129,32 +141,99 @@ def _known_venue(w, name: str) -> tuple[str, dict] | None:
     return None
 
 
+def _nearest_venue(w, lat: float, lon: float) -> tuple[str, dict] | None:
+    km, canon, v = min((haversine_km(lat, lon, v["lat"], v["lon"]), c, v) for c, v in w["events"]["venues"].items())
+    return (canon, v) if km <= FALLBACK_KM else None
+
+
+def _words(name: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", name.lower())
+
+
+def same_show(a: str, b: str) -> bool:
+    """One name is the other plus a tour title: "Boyz II Men" / "Boyz II Men - The Hits Tour"."""
+    short, long_ = sorted((_words(a), _words(b)), key=len)
+    big_enough = len(short) >= 2 or (len(short) == 1 and len(short[0]) >= 5)
+    return big_enough and long_[:len(short)] == short
+
+
+def _place(it: dict, w, placed: dict):
+    """(venue, address, lat, lon) from the venue table, the same venue placed by another listing, or None."""
+    known = _known_venue(w, it["venue"]) if it["venue"] else None
+    if known:
+        return known[0], known[1]["address"], known[1]["lat"], known[1]["lon"]
+    if it.get("fallback") and it["lat"] is not None:  # a road closure: its point says which venue
+        near = _nearest_venue(w, it["lat"], it["lon"])
+        return (near[0], near[1]["address"], near[1]["lat"], near[1]["lon"]) if near else None
+    if it.get("known_only") or _feed(it) in KNOWN_ONLY or not it["venue"]:
+        return None
+    if it["venue"].lower() in placed:
+        p = placed[it["venue"].lower()]
+        return it["venue"], it["address"] or p["address"], p["lat"], p["lon"]
+    return None
+
+
+def _settle_venues(rows: list[tuple]) -> list[tuple]:
+    """The same show on the same date at two venues (one listing is stale, e.g. a relocated concert): keep the venue
+    that more feeds agree on, then the more trusted feed's."""
+    groups: list[list[tuple]] = []
+    for r in rows:
+        for g in groups:
+            if g[0][0]["start"].date() == r[0]["start"].date() and same_show(g[0][0]["name"], r[0]["name"]):
+                g.append(r)
+                break
+        else:
+            groups.append([r])
+    out = []
+    for g in groups:
+        venues = {r[1][0] for r in g}
+        if len(venues) > 1:
+            def support(v):
+                feeds = {_feed(r[0]) for r in g if r[1][0] == v}
+                return (-len(feeds), min(FEED_RANK.get(f, 5) for f in feeds))
+            best = min(venues, key=support)
+            log.warning("events: %s listed at %s; keeping %s", g[0][0]["name"], ", ".join(sorted(venues)), best)
+            g = [r for r in g if r[1][0] == best]
+        out += g
+    return out
+
+
 def to_candidates(items: list[dict], days, t, w) -> list[Candidate]:
     first, last = _window(days)
     skip = [s.lower() for s in w["events"]["skip_words"]]
-    out, ids, slot_feed = [], set(), {}
-    placed = {i["venue"].lower(): i for i in items if i["lat"] is not None}  # the same venue with coordinates elsewhere
-    # a listing with a real start time, then Songkick's, wins over the other feed's copy of the same show
-    for it in sorted(items, key=lambda i: (not i["timed"], i["id"].startswith("au:"))):
+    placed = {i["venue"].lower(): i for i in items if i["lat"] is not None and i["venue"] and not i.get("fallback")}
+    rows, unknown = [], set()
+    for it in items:
+        if not it["timed"]:
+            it = it | {"start": it["start"].replace(hour=UNTIMED_HOUR, minute=0, second=0, microsecond=0)}
         s = it["start"]
-        if (it["id"] in ids or not first <= s < last or SKIP_FROM <= f"{s:%H:%M}" < SKIP_TO
-                or any(x in it["name"].lower() for x in skip)):
+        if not first <= s < last or SKIP_FROM <= f"{s:%H:%M}" < SKIP_TO or any(x in it["name"].lower() for x in skip):
             continue
-        known = _known_venue(w, it["venue"])
-        if known:
-            venue, address, lat, lon = known[0], known[1]["address"], known[1]["lat"], known[1]["lon"]
-        elif it["venue"].lower() in placed:
-            p = placed[it["venue"].lower()]
-            venue, address, lat, lon = it["venue"], it["address"] or p["address"], p["lat"], p["lon"]
-        else:
-            log.info("events: unknown venue %r for %s; add it to weights.json events.venues", it["venue"], it["name"])
+        where = _place(it, w, placed)
+        if where is None:
+            if it["venue"] and not it.get("known_only") and _feed(it) not in KNOWN_ONLY:
+                unknown.add(it["venue"])
             continue
-        area = nearest_area(t, lat, lon, w["plan"]["area_max_km"])
-        feed, slot = it["id"].split(":")[0], (venue.lower(), s.date())
-        if area is None or slot_feed.setdefault(slot, feed) != feed:  # the same show listed by the other feed
+        area = nearest_area(t, where[2], where[3], w["plan"]["area_max_km"])
+        if area is not None:
+            rows.append((it, where, area))
+    for v in sorted(unknown):
+        log.info("events: unknown venue %r; add it to weights.json events.venues", v)
+    regular = _settle_venues([r for r in rows if not r[0].get("fallback")])
+    # a listing with a real start time, then the more trusted feed, wins over another feed's copy of the same show
+    regular.sort(key=lambda r: (not r[0]["timed"], FEED_RANK.get(_feed(r[0]), 5), r[0]["id"]))
+    out, ids, slot_feed = [], set(), {}
+    for it, (venue, address, lat, lon), area in regular + [r for r in rows if r[0].get("fallback")]:
+        s, feed = it["start"], _feed(it)
+        if it["id"] in ids:
+            continue
+        if it.get("fallback") and any(c.start.date() == s.date() and haversine_km(lat, lon, c.lat, c.lon) <= FALLBACK_KM
+                                      for c in out):
+            continue  # road closures for an event a listing already has
+        if slot_feed.setdefault((venue.lower(), s.date()), feed) != feed:  # the same show listed by another feed
             continue
         ids.add(it["id"])
         info = it["info"] + ("" if it["timed"] else " · start time not announced")
         out.append(Candidate(id=it["id"], kind="event", name=it["name"], venue=venue, address=address, area=area,
-                             lat=lat, lon=lon, source_url=it["url"], start=s, info=info))
+                             lat=lat, lon=lon, source_url=it["url"], start=s, info=info, timed=it["timed"]))
     return out

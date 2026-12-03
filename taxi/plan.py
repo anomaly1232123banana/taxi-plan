@@ -38,7 +38,7 @@ def _drive(stops, k, t, p) -> int:
 
 def _stop(c: Candidate, minute: int, drive_min: int, drive_from: str | None) -> dict:
     return {"type": "stop", "block": list(BLOCKS[block_index(minute)]), "id": c.id, "kind": c.kind, "name": c.name,
-            "score": c.score, "exit": _hm(c.exit), "start": _hm(c.start) if c.start else None, "desc": c.desc,
+            "score": c.score, "exit": _hm(c.exit), "start": _hm(c.start) if c.start and c.timed else None, "desc": c.desc, "verified": c.verified,
             "address": c.address, "lat": c.lat, "lon": c.lon, "size": c.size, "age_lo": c.age_lo, "age_hi": c.age_hi,
             "wait": c.wait, "drive_min": drive_min, "drive_from": drive_from, "url": c.source_url}
 

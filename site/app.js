@@ -1,7 +1,8 @@
 (function () {
   const app = document.getElementById("app");
   const toggled = new Map();   // card id -> open state he left it in
-  let S = null, plan = null, pos = null, last = "", lastNow = new Date(), lastPosAt = 0;
+  let S = null, plan = null, pos = null, last = "", lastNow = new Date(), lastPosAt = 0, lastLoad = 0;
+  const RELOAD_MS = 5 * 60000;   // an open page fetches a newer plan by itself
 
   function render() {
     if (!S || !plan) return;
@@ -13,11 +14,16 @@
     if (navigator.geolocation) navigator.geolocation.getCurrentPosition(
       p => { pos = {lat: p.coords.latitude, lon: p.coords.longitude}; render(); }, () => {}, {timeout: 10000, maximumAge: 60000});
   }
-  function tick() { render(); if (window.PlanView.shouldRefreshPos(lastPosAt, Date.now())) getPos(); }
+  function tick() {
+    if (Date.now() - lastLoad >= RELOAD_MS) { load(); return; }
+    render(); if (window.PlanView.shouldRefreshPos(lastPosAt, Date.now())) getPos();
+  }
   async function load() {
     try {
-      if (!S) { const j = await (await fetch("strings.json")).json(); S = j[j.lang]; document.title = S.title; if (!plan) app.textContent = S.loading; }
+      const j = await (await fetch("strings.json", {cache: "no-cache"})).json();   // every load: a language change shows at once
+      S = j[j.lang]; document.title = S.title; if (!plan) app.textContent = S.loading;
       plan = await (await fetch("plan.json?t=" + Date.now(), {cache: "no-store"})).json();
+      lastLoad = Date.now();
       render();
     } catch (e) { /* offline or bad fetch: keep what is on screen */ }
     getPos();
@@ -33,6 +39,11 @@
 
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") load(); });
   setInterval(tick, 60000);
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js", {updateViaCache: "none"}).then(r => r.update()).catch(() => {});
+    // a new page version took over (after a deploy): reload once so the new code runs, not just the new plan
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (!reloaded && plan) { reloaded = true; location.reload(); } });
+  }
   load();
 })();

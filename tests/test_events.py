@@ -1,9 +1,9 @@
 import unittest
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 from taxi.model import SYD
 from taxi.net import SourceError
-from taxi.sources.events import fetch_austadiums, fetch_songkick, to_candidates
+from taxi.sources.events import fetch_austadiums, fetch_songkick, same_show, to_candidates
 from tests.helpers import ROOT, TABLE, W
 
 DAYS = [date(2026, 11, d) for d in (23, 24, 25, 26, 27)]
@@ -32,7 +32,8 @@ class TestEvents(unittest.TestCase):
     def test_songkick_parse(self):
         items = {i["id"]: i for i in self.songkick()}
         self.assertNotIn("sk:1002", items)  # cancelled
-        self.assertNotIn("sk:1003", items)  # no start time
+        self.assertEqual((items["sk:1003"]["timed"], items["sk:1003"]["start"]),
+                         (False, datetime(2026, 11, 24, 12, 0, tzinfo=SYD)))  # date only: kept with a placeholder start
         i = items["sk:1007"]
         self.assertEqual((i["name"], i["venue"], i["address"], i["info"]),
                          ("Indie Band", "Oxford Art Factory", "38-46 Oxford St, Sydney", "Concert / indie / pop"))
@@ -50,7 +51,7 @@ class TestEvents(unittest.TestCase):
                 return page1
             raise SourceError("www.songkick.com: HTTP 429")
         with self.assertLogs("taxi.sources.events", "WARNING") as lg:
-            self.assertEqual(len(fetch_songkick(flaky, DAYS, W)), 8)
+            self.assertEqual(len(fetch_songkick(flaky, DAYS, W)), 9)
         self.assertIn("page 2 failed", lg.output[-1])
         with self.assertRaises(SourceError):
             fetch_songkick(lambda u: (_ for _ in ()).throw(SourceError("down")), DAYS, W)
@@ -71,7 +72,7 @@ class TestEvents(unittest.TestCase):
         # dropped: far away (1004), morning (1005), parking/VIP junk (1006), past the window (1009),
         # unknown venue (502), the Austadiums copy of the Songkick show (77), the repeated listing of 501
         # 1010 has no coordinates but its venue does on another listing; 1011's venue cannot be placed
-        self.assertEqual(sorted(c.id for c in cs), ["au:concerts-78", "au:sport-501", "sk:1001", "sk:1007", "sk:1010"])
+        self.assertEqual(sorted(c.id for c in cs), ["au:concerts-78", "au:sport-501", "sk:1001", "sk:1003", "sk:1007", "sk:1010"])
         self.assertIn("Mystery Oval", "\n".join(lg.output))
         self.assertIn("Nowhere Bar", "\n".join(lg.output))
         by = {c.id: c for c in cs}
@@ -83,6 +84,42 @@ class TestEvents(unittest.TestCase):
         self.assertEqual(by["au:concerts-78"].info, "Stadium concert · start time not announced")
         self.assertEqual(by["sk:1007"].address, "38-46 Oxford St, Sydney")
         self.assertEqual((by["sk:1010"].lat, by["sk:1010"].address, by["sk:1010"].area), (by["sk:1007"].lat, "Sydney", "CBD"))
+        self.assertEqual((by["sk:1003"].timed, by["sk:1003"].info), (False, "Concert / rock · start time not announced"))
+        self.assertTrue(by["sk:1001"].timed)
+
+    def item(self, id_, name, venue, start, **kw):
+        return {"id": id_, "name": name, "venue": venue, "address": "", "lat": None, "lon": None, "start": start,
+                "url": "https://example.com/" + id_, "info": "Concert", "timed": True} | kw
+
+    def test_same_show_at_two_venues_keeps_the_venue_most_feeds_agree_on(self):
+        d = datetime(2026, 11, 24, 19, 0, tzinfo=SYD)
+        items = [self.item("ap:1", "Boyz II Men", "Afterpay Arena", d),
+                 self.item("sk:1", "Boyz II Men", "TikTok Entertainment Centre", d),
+                 self.item("tm:1", "BOYZ II MEN - The Hits Tour", "TikTok Entertainment Centre", d + timedelta(minutes=30))]
+        with self.assertLogs("taxi.sources.events", "WARNING") as lg:
+            cs = to_candidates(items, DAYS, TABLE, W)
+        self.assertEqual([(c.id, c.venue) for c in cs], [("tm:1", "TikTok Entertainment Centre")])
+        self.assertIn("keeping TikTok Entertainment Centre", lg.output[0])
+        self.assertTrue(same_show("Hoodoo Gurus", "Hoodoo Gurus: Teenage Kicks"))
+        self.assertFalse(same_show("Ebi", "Ebi Live"))  # one short word is too weak to call it the same show
+        self.assertFalse(same_show("Sydney FC v Melbourne Victory", "Sydney FC v Perth Glory"))
+
+    def test_known_only_and_road_closure_fallbacks(self):
+        d = datetime(2026, 11, 24, 0, 0, tzinfo=SYD)
+        arena = W["events"]["venues"]["Afterpay Arena"]
+        items = [self.item("mt:1", "Pub Gig", "Tiny Bar", d.replace(hour=20), lat=-33.87, lon=151.2, known_only=True),
+                 self.item("mt:2", "Arena Show", "Afterpay Arena", d.replace(hour=20), known_only=True),
+                 # closure beside the arena on the same day: the listing already covers it
+                 self.item("lt:1-a", "Concerts – Sydney Olympic Park", "", d, lat=arena["lat"] + 0.002, lon=arena["lon"],
+                           timed=False, fallback=True),
+                 # closure beside a known venue nothing else lists: kept, named by the venue table
+                 self.item("lt:2-a", "Festival – Sydney", "", d, lat=W["events"]["venues"]["The Domain"]["lat"],
+                           lon=W["events"]["venues"]["The Domain"]["lon"], timed=False, fallback=True),
+                 # closure far from any known venue: dropped
+                 self.item("lt:3-a", "Christmas Fair – Nowhere", "", d, lat=-33.95, lon=150.95, timed=False, fallback=True)]
+        cs = {c.id: c for c in to_candidates(items, DAYS, TABLE, W)}
+        self.assertEqual(sorted(cs), ["lt:2-a", "mt:2"])
+        self.assertEqual((cs["lt:2-a"].venue, cs["lt:2-a"].start.hour, cs["lt:2-a"].timed), ("The Domain", 12, False))
 
 
 if __name__ == "__main__":

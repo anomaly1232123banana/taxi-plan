@@ -110,6 +110,7 @@
     const desc = e.desc ? `<div class="s">${esc(e.desc)}</div>` : "";
     const f = [fill(S.address, {address: e.address})];
     if (e.start) f.push(fill(S.starts_ends, {start: fmtTime(e.start, S), end: fmtTime(e.exit, S)}));
+    else f.push(fill(S.ends_only, {end: fmtTime(e.exit, S)}));
     if (e.size != null) f.push(fill(S.crowd, {size: e.size.toLocaleString("en-US"), lo: e.age_lo, hi: e.age_hi}));
     if (e.wait) f.push(fill(S.wait, {wait: e.wait}));
     if (isNow && pos && e.lat != null && e.lon != null) f.push(fill(S.from_you, {min: minutesFromYou(pos.lat, pos.lon, e.lat, e.lon)}));
@@ -118,7 +119,9 @@
     return `<details${isNow ? ' class="now"' : ""}${open ? " open" : ""} data-id="${esc(e.id)}"><summary>` +
       `<div class="lbl">${esc(blockLabel(e.block, S))}</div>` +
       `<div class="row1"><span class="t">${esc(e.name)}</span><span class="${e.score >= GOOD_SCORE ? "sc" : "sc mid"}">${esc(e.score)}</span></div>` +
-      `<div class="p">${exit}</div>${isNow ? desc : ""}` +
+      `<div class="p">${exit}</div>` +
+      (e.kind ? `<div class="${e.verified ? "ok" : "warn"}">${esc(e.verified ? S.verified : S.unverified)}</div>` : "") +
+      `${isNow ? desc : ""}` +
       `<div class="tap">${esc(open ? S.tap_close : S.tap_open)}</div></summary>` +
       `<div class="more">${isNow ? "" : desc}<div class="f">${f.join("<br>")}</div>` +
       `<a class="go" href="${esc(mapsUrl(e.address, e.lat, e.lon))}" target="_blank" rel="noopener">${esc(S.navigate)}</a></div></details>`;

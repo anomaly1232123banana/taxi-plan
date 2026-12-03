@@ -1,0 +1,124 @@
+{
+ "page": 1,
+ "data": [
+  {
+   "id": 32589,
+   "title": "Top Secret: Licence to Spy",
+   "url": "https://www.sydneyshowground.com.au/whats-on/top-secret-licence-to-spy/?_t_tags=siteid%3a96dbd4bd-270b-41c1-ab70-726579f1b9db%2clanguage%3aen&_t_hit.id=RAS_Web_Sites_SsgSite_Features_Pages_WhatsOnPage_Models_WhatsOnPage/_a3abb6c0-b753-4a2d-b668-f78b7aa7d2cc_en&_t_hit.pos=23",
+   "metadata2": "Opens Thursday 3 December",
+   "childItems": {
+    "VenueId": 22633,
+    "VenueName": "Fever Pavilion",
+    "Capacity": 0,
+    "Size": 0,
+    "VenueType": "",
+    "PromoText": null,
+    "VenueUrl": "https://www.sydneyshowground.com.au/venues/fever-pavilion/"
+   },
+   "extraField1": "12/02/2026 13:00:00",
+   "extraField2": "01/22/2027 13:00:00"
+  },
+  {
+   "id": 30674,
+   "title": "Good Things Festival",
+   "url": "https://www.sydneyshowground.com.au/whats-on/good-things-festival/?_t_tags=siteid%3a96dbd4bd-270b-41c1-ab70-726579f1b9db%2clanguage%3aen&_t_hit.id=RAS_Web_Sites_SsgSite_Features_Pages_WhatsOnPage_Models_WhatsOnPage/_7ec25688-206e-47ab-ac74-b1359a4bcf84_en&_t_hit.pos=12",
+   "metadata2": "Saturday 5 December",
+   "childItems": {
+    "VenueId": 22608,
+    "VenueName": "Sydney Showground",
+    "Capacity": 0,
+    "Size": 0,
+    "VenueType": "",
+    "PromoText": null,
+    "VenueUrl": "https://www.sydneyshowground.com.au/venues/sydney-showground/"
+   },
+   "extraField1": "12/04/2026 13:00:00",
+   "extraField2": "12/05/2026 22:00:00"
+  },
+  {
+   "id": 30260,
+   "title": "Oddities & Curiosities Expo",
+   "url": "https://www.sydneyshowground.com.au/whats-on/oddities--curiosities-expo/?_t_tags=siteid%3a96dbd4bd-270b-41c1-ab70-726579f1b9db%2clanguage%3aen&_t_hit.id=RAS_Web_Sites_SsgSite_Features_Pages_WhatsOnPage_Models_WhatsOnPage/_941a07b3-fb0b-42cb-b3d9-0ef4c04af896_en&_t_hit.pos=18",
+   "metadata2": "Saturday 5 - Sunday 6 December",
+   "childItems": {
+    "VenueId": 22573,
+    "VenueName": "The Dome",
+    "Capacity": 7000,
+    "Size": 7200,
+    "VenueType": "Concert & Festival,Conference,Exhibition,Film & TV,Gala Dinners,Product Launch",
+    "PromoText": null,
+    "VenueUrl": "https://www.sydneyshowground.com.au/venues/the-dome/"
+   },
+   "extraField1": "12/04/2026 13:00:00",
+   "extraField2": "12/06/2026 22:00:00"
+  },
+  {
+   "id": 26419,
+   "title": "Guns N' Roses World Tour",
+   "url": "https://www.sydneyshowground.com.au/whats-on/guns-n-roses-world-tour/?_t_tags=siteid%3a96dbd4bd-270b-41c1-ab70-726579f1b9db%2clanguage%3aen&_t_hit.id=RAS_Web_Sites_SsgSite_Features_Pages_WhatsOnPage_Models_WhatsOnPage/_895862a0-397b-4862-ab32-a3ec6769c0e8_en&_t_hit.pos=13",
+   "metadata2": "Monday 14 December",
+   "childItems": {
+    "VenueId": 22581,
+    "VenueName": "ENGIE Stadium",
+    "Capacity": 46500,
+    "Size": 16630,
+    "VenueType": "Concert & Festival,Film & TV,Sport",
+    "PromoText": null,
+    "VenueUrl": "https://www.sydneyshowground.com.au/venues/engie-stadium/"
+   },
+   "extraField1": "12/13/2026 13:00:00",
+   "extraField2": "12/14/2026 13:00:00"
+  },
+  {
+   "id": 30329,
+   "title": "Sydney Thunder vs Sydney Sixers",
+   "url": "https://www.sydneyshowground.com.au/whats-on/sydney-thunder-vs-sydney-sixers/?_t_tags=siteid%3a96dbd4bd-270b-41c1-ab70-726579f1b9db%2clanguage%3aen&_t_hit.id=RAS_Web_Sites_SsgSite_Features_Pages_WhatsOnPage_Models_WhatsOnPage/_1c5668f1-96c3-49f6-af5a-7b1c846e8379_en&_t_hit.pos=21",
+   "metadata2": "Saturday 19 December",
+   "childItems": {
+    "VenueId": 22581,
+    "VenueName": "ENGIE Stadium",
+    "Capacity": 46500,
+    "Size": 16630,
+    "VenueType": "Concert & Festival,Film & TV,Sport",
+    "PromoText": null,
+    "VenueUrl": "https://www.sydneyshowground.com.au/venues/engie-stadium/"
+   },
+   "extraField1": "12/18/2026 13:00:00",
+   "extraField2": "12/19/2026 22:00:00"
+  },
+  {
+   "id": 32749,
+   "title": "Wekfest Australia",
+   "url": "https://www.sydneyshowground.com.au/whats-on/wekfest-australia/?_t_tags=siteid%3a96dbd4bd-270b-41c1-ab70-726579f1b9db%2clanguage%3aen&_t_hit.id=RAS_Web_Sites_SsgSite_Features_Pages_WhatsOnPage_Models_WhatsOnPage/_f613baff-f795-4027-ad61-f865c3a8756f_en&_t_hit.pos=24",
+   "metadata2": "Saturday 15 \u2013 Sunday 16 May",
+   "childItems": {
+    "VenueId": 22573,
+    "VenueName": "The Dome",
+    "Capacity": 7000,
+    "Size": 7200,
+    "VenueType": "Concert & Festival,Conference,Exhibition,Film & TV,Gala Dinners,Product Launch",
+    "PromoText": null,
+    "VenueUrl": "https://www.sydneyshowground.com.au/venues/the-dome/"
+   },
+   "extraField1": "05/14/2027 14:00:00",
+   "extraField2": "05/15/2027 14:00:00"
+  },
+  {
+   "id": 32711,
+   "title": "GIANTS vs Carlton",
+   "url": "https://www.sydneyshowground.com.au/whats-on/giants-vs-carlton2/?_t_tags=siteid%3a96dbd4bd-270b-41c1-ab70-726579f1b9db%2clanguage%3aen&_t_hit.id=RAS_Web_Sites_SsgSite_Features_Pages_WhatsOnPage_Models_WhatsOnPage/_9a5812ee-ae83-4a2f-a950-8d096e6dd129_en&_t_hit.pos=4",
+   "metadata2": "Date TBC (Week of Monday 5 July)",
+   "childItems": {
+    "VenueId": 22581,
+    "VenueName": "ENGIE Stadium",
+    "Capacity": 46500,
+    "Size": 16630,
+    "VenueType": "Concert & Festival,Film & TV,Sport",
+    "PromoText": null,
+    "VenueUrl": "https://www.sydneyshowground.com.au/venues/engie-stadium/"
+   },
+   "extraField1": "07/08/2027 14:00:00",
+   "extraField2": "07/10/2027 14:00:00"
+  }
+ ]
+}

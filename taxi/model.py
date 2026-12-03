@@ -32,6 +32,8 @@ class Candidate:
     wait: str = ""
     desc: str = ""
     score: int = 0
+    timed: bool = True  # False: the listing gave a date only; start is a 12:00 placeholder
+    verified: bool | None = None  # end-of-scan review: True confirmed, None not checked or unsure
 
 
 def shift_slot(t: datetime) -> tuple[date, int] | None:

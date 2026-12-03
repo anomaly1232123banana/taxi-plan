@@ -76,3 +76,11 @@ test("J6 navigate uses lat/lon when present", () => {
   e.lat = -33.86; e.lon = 151.2;
   assert.ok(renderPage(p, S, five, null, new Map()).includes("destination=-33.86%2C151.2"));
 });
+
+test("stops say whether the end-of-scan check confirmed them; date-only events say the start is unknown", () => {
+  const h = renderPage(P, S, five, null, new Map());
+  assert.ok(h.includes(`<div class="ok">${S.verified}</div>`));
+  assert.ok(h.includes(`<div class="warn">${S.unverified}</div>`));
+  assert.ok(h.includes("Start time not announced · ends ~"));
+  assert.ok(!h.includes('class="quiet"><div class="ok"'));   // quiet boxes carry no badge
+});

@@ -1,0 +1,91 @@
+[
+ {
+  "id": 52884,
+  "slug": "boyz-ii-men",
+  "title": {
+   "rendered": "Boyz II Men"
+  },
+  "link": "https://afterpayarena.com.au/event/boyz-ii-men",
+  "acf": {
+   "dates": "Friday 4 December 2026",
+   "end_date": "20261205",
+   "event-times": "<strong>Box Office:</strong> 5:15pm\r\n\r\n<strong>External Doors:</strong> 5:45pm\r\n\r\n<strong>Internal Doors:</strong> 6:15pm\r\n\r\n<strong>Bell Biv DeVoe:</strong> 7:00pm\r\n\r\n<strong>Salt-N-Pepa:</strong> 7:55pm\r\n\r\n<strong>Boyz II Men:</strong> 9:15pm\r\n\r\n*All times are approximate only and subject to change."
+  }
+ },
+ {
+  "id": 52624,
+  "slug": "gabriel-iglesias",
+  "title": {
+   "rendered": "Gabriel Iglesias"
+  },
+  "link": "https://afterpayarena.com.au/event/gabriel-iglesias",
+  "acf": {
+   "dates": "Saturday 5 December 2026",
+   "end_date": "20261206",
+   "event-times": "Box Office: 6:00pm\r\n\r\nExternal Doors: 6:00pm\r\n\r\nInternal Doors: 7:00pm\r\n\r\nShow Start: 8:00pm\r\n\r\n*All times are approximate only and subject to change."
+  }
+ },
+ {
+  "id": 53054,
+  "slug": "aap-rocky",
+  "title": {
+   "rendered": "A$AP Rocky"
+  },
+  "link": "https://afterpayarena.com.au/event/aap-rocky",
+  "acf": {
+   "dates": "Wednesday 9 &amp; Thursday 10 December 2026",
+   "end_date": "20261211",
+   "event-times": "Ticketed Start Time: 7:00pm"
+  }
+ },
+ {
+  "id": 52549,
+  "slug": "the-wiggles-2",
+  "title": {
+   "rendered": "The Wiggles"
+  },
+  "link": "https://afterpayarena.com.au/event/the-wiggles-2",
+  "acf": {
+   "dates": "Saturday 19 December 2026",
+   "end_date": "20261220",
+   "event-times": "10:00am, 1:30pm &amp; 4:30pm"
+  }
+ },
+ {
+  "id": 53038,
+  "slug": "brooks-dunn",
+  "title": {
+   "rendered": "Brooks &amp; Dunn"
+  },
+  "link": "https://afterpayarena.com.au/event/brooks-dunn",
+  "acf": {
+   "dates": "Wednesday 24 &amp; Thursday 25 March 2027",
+   "end_date": "20270326",
+   "event-times": "Ticketed Start Time: 7:00pm"
+  }
+ },
+ {
+  "id": 53089,
+  "slug": "netball-world-cup",
+  "title": {
+   "rendered": "Netball World Cup"
+  },
+  "link": "https://afterpayarena.com.au/event/netball-world-cup",
+  "acf": {
+   "dates": "Wednesday 25 August - Sunday 5 September 2027",
+   "end_date": "20270906",
+   "event-times": "Ticketed Start Times TBC.&nbsp;"
+  }
+ },
+ {
+  "id": 1,
+  "slug": "bad",
+  "title": {
+   "rendered": "No dates"
+  },
+  "link": "https://afterpayarena.com.au/event/bad",
+  "acf": {
+   "dates": "TBC"
+  }
+ }
+]

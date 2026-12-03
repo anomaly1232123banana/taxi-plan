@@ -39,7 +39,8 @@
      "name": "KPMG Barangaroo",
      "score": 60,
      "exit": "17:30",
-     "address": "Tower 3, 300 Barangaroo Ave, Barangaroo NSW 2000"
+     "address": "Tower 3, 300 Barangaroo Ave, Barangaroo NSW 2000",
+     "verified": true
     },
     {
      "type": "stop",
@@ -63,7 +64,8 @@
      "name": "ICC Sydney conference",
      "score": 58,
      "exit": "18:30",
-     "address": "14 Darling Dr, Sydney NSW 2000"
+     "address": "14 Darling Dr, Sydney NSW 2000",
+     "verified": null
     },
     {
      "type": "quiet",
@@ -116,7 +118,8 @@
      "name": "Opera House",
      "score": 66,
      "exit": "22:15",
-     "address": "Bennelong Point, Sydney NSW 2000"
+     "address": "Bennelong Point, Sydney NSW 2000",
+     "verified": true
     },
     {
      "type": "quiet",
@@ -155,7 +158,8 @@
      "name": "Cruise ship boarding",
      "score": 45,
      "exit": "15:00",
-     "address": "Circular Quay West, The Rocks NSW 2000"
+     "address": "Circular Quay West, The Rocks NSW 2000",
+     "verified": null
     },
     {
      "type": "quiet",
@@ -202,7 +206,8 @@
      "name": "Deloitte · Quay Quarter",
      "score": 57,
      "exit": "17:30",
-     "address": "50 Bridge St, Sydney NSW 2000"
+     "address": "50 Bridge St, Sydney NSW 2000",
+     "verified": true
     },
     {
      "type": "quiet",
@@ -251,7 +256,8 @@
      "name": "Concert · Qudos Arena",
      "score": 72,
      "exit": "22:45",
-     "address": "Olympic Blvd, Sydney Olympic Park NSW 2127"
+     "address": "Olympic Blvd, Sydney Olympic Park NSW 2127",
+     "verified": null
     },
     {
      "type": "quiet",

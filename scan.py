@@ -8,15 +8,21 @@ import traceback
 from datetime import date, datetime
 from pathlib import Path
 
-from taxi import cache as cache_mod, claude, data, estimate as est_mod, gapfill as gf_mod, net, plan as planner, publish as pub_mod
+from taxi import cache as cache_mod, claude, data, estimate as est_mod, gapfill as gf_mod, net, plan as planner, publish as pub_mod, review as rv_mod
 from taxi.model import SYD, shift_date, shift_slot, working_days
 from taxi.score import score_candidate
-from taxi.sources import events, weather
+from taxi.sources import airport, arts, events, livetraffic, tickets, venues, weather
 
 log = logging.getLogger("scan")
 
 ERR_MAX = 120
 LOG_FILE = "scan.log"
+# feeds in trust order; a failure of a CORE feed turns the header amber, the rest only log
+FEEDS = {"songkick": events.fetch_songkick, "austadiums": events.fetch_austadiums, "ticketmaster": tickets.fetch_ticketmaster,
+         "venuesnsw": venues.fetch_venuesnsw, "afterpay": venues.fetch_afterpay, "showground": venues.fetch_showground,
+         "operahouse": arts.fetch_opera_house, "icc": arts.fetch_icc, "moshtix": tickets.fetch_moshtix,
+         "livetraffic": livetraffic.fetch_livetraffic, "airport": airport.fetch_airport}
+CORE = ("songkick", "austadiums", "ticketmaster")
 SECRET_ENV = {"claude_oauth_token": "CLAUDE_CODE_OAUTH_TOKEN"}
 
 
@@ -74,18 +80,20 @@ def run(now: datetime, root: Path, get_text=None, call_claude=None, publish_fn=N
             results[name], sources[name] = [], _err(e)
             log.warning("%s: %s", name, sources[name])
 
-    collect("songkick", lambda: events.fetch_songkick(get_text, days, w))
-    collect("austadiums", lambda: events.fetch_austadiums(get_text, days, w))
+    for name, fetch in FEEDS.items():
+        collect(name, lambda fetch=fetch: fetch(get_text, days, w))
     collect("weather", lambda: weather.fetch_rain(get_text, w))
     rain = results["weather"] or set()
 
-    est_call = gf_call = None
+    est_call = gf_call = rv_call = None
     if use_claude:
         est_call = lambda p: call_claude(p, claude.claude_args([], cw["estimate_max_turns"]), cw["estimate_timeout_s"])
         gf_call = lambda p: call_claude(p, claude.claude_args(["WebSearch", "WebFetch"], cw["gapfill_max_turns"]),
                                         cw["gapfill_timeout_s"])
+        rv_call = lambda p: call_claude(p, claude.claude_args(["WebSearch", "WebFetch"], cw["review_max_turns"]),
+                                        cw["review_timeout_s"])
 
-    ev_cands = drop_sunday_shift(events.to_candidates(results["songkick"] + results["austadiums"], days, t, w))
+    ev_cands = drop_sunday_shift(events.to_candidates([i for n in FEEDS for i in results[n]], days, t, w))
     try:
         ev_est, sources["estimate"] = est_mod.estimate_events(ev_cands, cache, est_call, w, today, language)
     except Exception as e:  # events without an estimate are dropped: scoring them would crash
@@ -101,25 +109,49 @@ def run(now: datetime, root: Path, get_text=None, call_claude=None, publish_fn=N
         log.warning("gapfill: %s", sources["gapfill"])
     log.info("gapfill: %s, %d events, %d disruptions", sources["gapfill"], len(gf_cands), len(disruptions))
 
+    pool = ev_est + gf_cands
+
+    def plan_all() -> dict:
+        by_day: dict[date, list] = {d: [] for d in days}
+        for c in pool:
+            slot = shift_slot(c.exit)
+            if slot and slot[0] in by_day:
+                score_candidate(c, w, rain, disruptions)
+                by_day[slot[0]].append(c)
+        return {d: planner.plan_day(by_day[d], steady, t, w) for d in days}
+
+    # end-of-scan review: every stop the driver would be sent to is checked on the web; corrections or drops re-plan,
+    # and stops the new plan promotes are checked in the next round
+    entries, checked, sources["review"] = plan_all(), set(), "skipped"
+    for _ in range(cw["review_rounds"]):
+        shown = {e["id"] for d in days for e in entries[d] if e["type"] == "stop"}
+        todo = [c for c in pool if c.id in shown and c.id not in checked]
+        if not todo:
+            break
+        try:
+            verdicts, status = rv_mod.review(todo, rv_call, cache, today, w)
+        except Exception as e:
+            verdicts, status = {}, _err(e)
+        if not sources["review"].startswith("error"):
+            sources["review"] = status
+        log.info("review: %s, %d verdicts for %d stops", status, len(verdicts), len(todo))
+        checked |= {c.id for c in todo}
+        drop = {c.id for c in todo if c.id in verdicts and not rv_mod.apply_verdict(c, verdicts[c.id], w, t, events._known_venue)}
+        pool = [c for c in pool if c.id not in drop]
+        entries = plan_all()
+
     try:
         cache_mod.prune(cache, today, w["cache_keep_days"])
         cache_mod.save_cache(cache, cache_path)
     except Exception as e:  # a locked OneDrive file must not lose the plan
         log.warning("estimate cache not pruned or saved: %s", net.clean(str(e)))
 
-    by_day: dict[date, list] = {d: [] for d in days}
-    for c in ev_est + gf_cands:
-        slot = shift_slot(c.exit)
-        if slot and slot[0] in by_day:
-            score_candidate(c, w, rain, disruptions)
-            by_day[slot[0]].append(c)
-
     sources = {k: net.clean(v)[:ERR_MAX] for k, v in sources.items()}
     # a weather error alone stays "ok": rain is only a score boost, a red header would cry wolf
-    healthy = (sources["songkick"] == "ok" and sources["austadiums"] == "ok" and sources["estimate"] == "ok"
-               and not sources["gapfill"].startswith("error"))
+    healthy = (all(sources[n] == "ok" for n in CORE) and sources["estimate"] == "ok"
+               and not sources["gapfill"].startswith("error") and not sources["review"].startswith("error"))
     plan = {"schema": 1, "generated_at": now.isoformat(timespec="seconds"), "status": "ok" if healthy else "partial", "sources": sources,
-            "days": [{"date": d.isoformat(), "entries": planner.plan_day(by_day[d], steady, t, w)} for d in days]}
+            "days": [{"date": d.isoformat(), "entries": entries[d]} for d in days]}
     pub_mod.write_plan(plan, root / "site" / "plan.json")
     if do_publish:
         result = publish_fn(root, today)

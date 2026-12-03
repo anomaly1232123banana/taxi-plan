@@ -18,6 +18,9 @@ summary::-webkit-details-marker{display:none}
 .sc{flex:none;font-size:24px;font-weight:800;background:#30d158;color:#000;border-radius:10px;padding:2px 10px}
 .sc.mid{background:#ffd60a}
 .p{font-size:24px;font-weight:800;margin-top:4px}
+.ok,.warn{font-size:18px;font-weight:700;margin-top:4px}
+.ok{color:#30d158}
+.warn{color:#ffd60a}
 .s{font-size:21px;color:#ddd;margin-top:6px;line-height:1.35}
 .f{font-size:21px;line-height:1.6;margin-top:8px}
 .more{padding:0 16px 16px}
