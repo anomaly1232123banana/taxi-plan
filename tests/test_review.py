@@ -39,6 +39,11 @@ class TestReview(unittest.TestCase):
         self.assertTrue(c.timed)
         self.assertEqual((f"{c.start:%H:%M}", f"{c.exit:%d %H:%M}"), ("11:00", "24 23:15"))
 
+    def test_start_found_for_an_untimed_event_keeps_its_estimated_exit(self):
+        c = stop(timed=False, start=datetime(2026, 11, 24, 12, 0, tzinfo=SYD), exit=datetime(2026, 11, 24, 22, 30, tzinfo=SYD))
+        self.assertTrue(self.apply(c, verdict="corrected", start="19:30"))
+        self.assertEqual((f"{c.start:%H:%M}", f"{c.exit:%d %H:%M}", c.timed), ("19:30", "24 22:30", True))
+
     def test_exit_after_midnight_rolls_to_next_day(self):
         c = stop()
         self.apply(c, exit="01:30")
@@ -65,18 +70,16 @@ class TestReview(unittest.TestCase):
         v = validate_verdict(verdict(start="7pm", date="soon"))
         self.assertEqual((v["start"], v["date"]), (None, None))
 
-    def test_review_calls_once_caches_for_the_day_and_trusts_airport_data(self):
+    def test_review_calls_once_and_caches_for_the_day(self):
         calls = []
 
         def call(prompt):
             calls.append(prompt)
             return json.dumps([verdict(), {"id": "zz", "verdict": "ok"}])
         cache = {}
-        air = stop(id="air:int-20261124", name="Sydney Airport international late arrivals")
-        out, status = review([stop(), air], call, cache, TODAY, W)
-        self.assertEqual((status, sorted(out), len(calls)), ("ok", ["air:int-20261124", "sk:1"], 1))
+        out, status = review([stop()], call, cache, TODAY, W)
+        self.assertEqual((status, sorted(out), len(calls)), ("ok", ["sk:1"], 1))
         self.assertIn("Rock Band | Afterpay Arena", calls[0])
-        self.assertNotIn("Sydney Airport", calls[0])
         out, status = review([stop()], call, cache, TODAY, W)  # same day: from the cache
         self.assertEqual((status, len(calls), out["sk:1"]["verdict"]), ("ok", 1, "ok"))
         review([stop()], call, cache, date(2026, 11, 24), W)  # next day: checked again

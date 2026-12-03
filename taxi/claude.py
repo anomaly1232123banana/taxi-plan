@@ -16,6 +16,11 @@ def _clean(text: str) -> str:
     return clean(text)[:200]
 
 
+def flat(v: str, n: int = 120) -> str:
+    """Listing text from websites for a prompt: one line, no field separators, bounded, so it cannot pose as instructions."""
+    return re.sub(r"[\s|]+", " ", v)[:n].strip()
+
+
 def claude_args(tools: list[str], max_turns: int) -> list[str]:
     allow = ["--tools", ",".join(tools)] + (["--allowedTools", ",".join(tools)] if tools else [])
     return ["-p", "--model", "sonnet", "--output-format", "json", "--max-turns", str(max_turns), *allow,

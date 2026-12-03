@@ -91,15 +91,22 @@ class TestEvents(unittest.TestCase):
         return {"id": id_, "name": name, "venue": venue, "address": "", "lat": None, "lon": None, "start": start,
                 "url": "https://example.com/" + id_, "info": "Concert", "timed": True} | kw
 
-    def test_same_show_at_two_venues_keeps_the_venue_most_feeds_agree_on(self):
+    def test_same_show_at_two_venues_drops_only_a_venue_whose_own_calendar_lacks_it(self):
         d = datetime(2026, 11, 24, 19, 0, tzinfo=SYD)
-        items = [self.item("ap:1", "Boyz II Men", "Afterpay Arena", d),
-                 self.item("sk:1", "Boyz II Men", "TikTok Entertainment Centre", d),
-                 self.item("tm:1", "BOYZ II MEN - The Hits Tour", "TikTok Entertainment Centre", d + timedelta(minutes=30))]
+        boyz = [self.item("ap:1", "Boyz II Men", "Afterpay Arena", d),
+                self.item("sk:1", "Boyz II Men", "TikTok Entertainment Centre", d),
+                self.item("tm:1", "BOYZ II MEN - The Hits Tour", "TikTok Entertainment Centre", d + timedelta(minutes=30))]
+        other = self.item("icc:conf-20261124", "Big Conference", "ICC Sydney", d, timed=False)  # the ICC/TikTok calendar ran
         with self.assertLogs("taxi.sources.events", "WARNING") as lg:
-            cs = to_candidates(items, DAYS, TABLE, W)
-        self.assertEqual([(c.id, c.venue) for c in cs], [("tm:1", "TikTok Entertainment Centre")])
-        self.assertIn("keeping TikTok Entertainment Centre", lg.output[0])
+            cs = to_candidates(boyz + [other], DAYS, TABLE, W)
+        self.assertEqual([(c.id, c.venue) for c in cs if c.id != other["id"]], [("ap:1", "Afterpay Arena")])
+        self.assertIn("keeping Afterpay Arena", lg.output[0])
+        # without that calendar nothing proves either venue wrong: both stay (the web check decides)
+        self.assertEqual(len(to_candidates(boyz, DAYS, TABLE, W)), 2)
+        # two companies staging the same title: the Capitol has no calendar feed, so its show is kept
+        nut = [self.item("oh:nut-20261124", "The Nutcracker", "Sydney Opera House", d),
+               self.item("tm:2", "The Nutcracker", "Capitol Theatre", d)]
+        self.assertEqual(sorted(c.venue for c in to_candidates(nut, DAYS, TABLE, W)), ["Capitol Theatre", "Sydney Opera House"])
         self.assertTrue(same_show("Hoodoo Gurus", "Hoodoo Gurus: Teenage Kicks"))
         self.assertFalse(same_show("Ebi", "Ebi Live"))  # one short word is too weak to call it the same show
         self.assertFalse(same_show("Sydney FC v Melbourne Victory", "Sydney FC v Perth Glory"))

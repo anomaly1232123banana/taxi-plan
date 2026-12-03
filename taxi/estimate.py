@@ -1,15 +1,13 @@
 import logging
-import re
 from collections.abc import Callable
 from datetime import date
 
-from taxi.claude import ClaudeError, extract_json
-from taxi.model import Candidate, exit_after
+from taxi.claude import ClaudeError, extract_json, flat
+from taxi.model import Candidate, exit_after, is_hm
 
 log = logging.getLogger(__name__)
 
 EST_KEYS = ("median_age", "age_lo", "age_hi", "size", "pays", "spend", "exit", "wait", "desc")
-_HM = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 
 
 def _num(v, lo, hi) -> bool:
@@ -30,7 +28,7 @@ def validate_estimate(obj: dict) -> dict | None:
     ok = (_num(obj["median_age"], 5, 95) and _int(obj["age_lo"], 0, 100) and _int(obj["age_hi"], 0, 100)
           and obj["age_lo"] <= obj["median_age"] <= obj["age_hi"] and _int(obj["size"], 20, 150000)
           and _num(obj["pays"], 0, 1) and _num(obj["spend"], 0, 1)
-          and isinstance(obj["exit"], str) and bool(_HM.match(obj["exit"]))
+          and is_hm(obj["exit"])
           and _text(obj["wait"], 120) and _text(obj["desc"], 200))
     return {k: obj[k] for k in EST_KEYS} if ok else None
 
@@ -43,7 +41,7 @@ def apply_estimate(c: Candidate, e: dict) -> None:
 
 
 def estimate_prompt(events: list[Candidate], language: str) -> str:
-    lines = "\n".join(f"{c.id} | {c.name} | {c.venue} | {c.start:%Y-%m-%d %H:%M} | {c.info}" for c in events)
+    lines = "\n".join(f"{flat(c.id)} | {flat(c.name)} | {flat(c.venue)} | {c.start:%Y-%m-%d %H:%M} | {flat(c.info)}" for c in events)
     return (
         "Estimate the crowd for each of these Sydney events, for a taxi driver deciding where to be.\n"
         "One event per line as: id | name | venue | YYYY-MM-DD HH:MM | info\n\n"
@@ -74,10 +72,16 @@ def _ask(call, events, language, got: dict) -> None:
             got[item["id"]] = e
 
 
+def _start(c: Candidate) -> str:
+    return f"{c.start:%Y-%m-%dT%H:%M}"
+
+
 def estimate_events(events: list[Candidate], cache: dict, call: Callable[[str], str] | None, w: dict,
                     today: date, language: str) -> tuple[list[Candidate], str]:
     store = cache["estimates"]
-    todo = sorted((c for c in events if c.id not in store), key=lambda c: c.start)
+    # the exit is a clock time judged from the start: a listing whose start changed needs a new estimate
+    fresh = lambda c: c.id in store and store[c.id].get("start") == _start(c)
+    todo = sorted((c for c in events if not fresh(c)), key=lambda c: c.start)
     status = "ok"
     cap = w["claude"]["estimate_batch_max"]
     if len(todo) > cap:
@@ -96,11 +100,12 @@ def estimate_events(events: list[Candidate], cache: dict, call: Callable[[str], 
             status = f"error: {e}"
         if not got and status == "ok":
             status = "error: no valid estimates"
+        starts = {c.id: _start(c) for c in todo}
         for i, e in got.items():
-            store[i] = {"est": e, "seen": today.isoformat()}
+            store[i] = {"est": e, "seen": today.isoformat(), "start": starts[i]}
     done = []
     for c in events:
-        if c.id in store:
+        if fresh(c):
             store[c.id]["seen"] = today.isoformat()
             apply_estimate(c, store[c.id]["est"])
             done.append(c)

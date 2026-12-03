@@ -4,9 +4,9 @@ from collections.abc import Callable
 from datetime import date, datetime, timedelta
 from html import unescape
 
-from taxi.claude import ClaudeError, extract_json
+from taxi.claude import ClaudeError, extract_json, flat
 from taxi.estimate import apply_estimate, validate_estimate
-from taxi.model import SYD, Candidate, slug
+from taxi.model import SYD, Candidate, is_hm, slug
 
 log = logging.getLogger(__name__)
 
@@ -14,7 +14,6 @@ OVERLAP_MIN = 60  # a found event starting this close to a known one in the same
 MAX_STR = 120
 EVENT_KINDS = ("event", "race")
 DISRUPTION_KINDS = ("trackwork", "strike")
-_HM = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
 
 
 def _s(v) -> bool:
@@ -30,10 +29,6 @@ def _day(v, days: set[date]) -> bool:
         return isinstance(v, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", v) is not None and date.fromisoformat(v) in days
     except ValueError:
         return False
-
-
-def _hm(v) -> bool:
-    return isinstance(v, str) and _HM.match(v) is not None
 
 
 _MONTHS = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december")
@@ -139,7 +134,7 @@ def validate_event(obj: dict, days: set[date], area_names: set[str]) -> dict | N
         return None
     est = validate_estimate(obj)
     ok = (est is not None and all(_s(obj.get(k)) for k in ("name", "venue", "address")) and isinstance(obj.get("area"), str) and obj["area"] in area_names
-          and obj.get("kind") in EVENT_KINDS and _day(obj.get("date"), days) and _hm(obj.get("start"))
+          and obj.get("kind") in EVENT_KINDS and _day(obj.get("date"), days) and is_hm(obj.get("start"))
           and _url(obj.get("source_url")))
     if not ok:
         return None
@@ -152,8 +147,8 @@ def validate_event(obj: dict, days: set[date], area_names: set[str]) -> dict | N
 def validate_disruption(obj: dict, days: set[date], area_names: set[str]) -> dict | None:
     if not isinstance(obj, dict):
         return None
-    ok = (isinstance(obj.get("area"), str) and obj["area"] in area_names | {"ALL"} and _day(obj.get("date"), days) and _hm(obj.get("from"))
-          and _hm(obj.get("to")) and obj["from"] <= obj["to"] and obj.get("what") in DISRUPTION_KINDS
+    ok = (isinstance(obj.get("area"), str) and obj["area"] in area_names | {"ALL"} and _day(obj.get("date"), days) and is_hm(obj.get("from"))
+          and is_hm(obj.get("to")) and obj["from"] <= obj["to"] and obj.get("what") in DISRUPTION_KINDS
           and (obj["area"] != "ALL" or obj["what"] == "strike")  # network-wide trackwork would boost every stop
           and _url(obj.get("source_url")))
     return {k: obj[k] for k in ("area", "date", "from", "to", "what", "source_url")} if ok else None
@@ -199,7 +194,7 @@ def gapfill(call: Callable[[str], str] | None, venues: list[dict], days: list[da
     else:
         names = set(t["areas"])
         pool = existing + cached()
-        known = sorted({f"{e.venue} | {e.start:%Y-%m-%d}" for e in pool if e.start})
+        known = sorted({f"{flat(e.venue)} | {e.start:%Y-%m-%d}" for e in pool if e.start})
         cw = w["claude"]
         try:
             obj = extract_json(call(gapfill_prompt(venues, days, known, sorted(names), cw["gapfill_max_searches"], language)))

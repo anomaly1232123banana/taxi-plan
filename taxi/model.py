@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 SYD = ZoneInfo("Australia/Sydney")
 # Shift minutes = minutes since 12:00 on the shift date (0..900); the last block includes 900.
 BLOCKS = [(0, 120), (120, 240), (240, 360), (360, 480), (480, 600), (600, 720), (720, 840), (840, 900)]
-SHIFT_END = 900
+_HM = re.compile(r"([01]\d|2[0-3]):[0-5]\d")
 
 
 @dataclass
@@ -67,9 +67,9 @@ def working_days(start: date, n: int = 5) -> list[date]:
     return days
 
 
-def at_shift(d: date, hm: str) -> datetime:
-    h, m = map(int, hm.split(":"))
-    return datetime(d.year, d.month, d.day, h, m, tzinfo=SYD) + (timedelta(days=1) if h < 12 else timedelta())
+def is_hm(v) -> bool:
+    """A 24-hour "HH:MM" string."""
+    return isinstance(v, str) and _HM.fullmatch(v) is not None
 
 
 def exit_after(start: datetime, hm: str) -> datetime:
@@ -86,12 +86,6 @@ def shift_minute(hm: str) -> int:
 
 def hm_of(minute: int) -> str:
     return f"{(minute + 720) // 60 % 24:02d}:{minute % 60:02d}"
-
-
-def fmt12(hm: str, S: dict) -> str:
-    h, m = map(int, hm.split(":"))
-    suffix = S["pm"] if h >= 12 else S["am"]
-    return f"{h % 12 or 12}{'' if m == 0 else f':{m:02d}'}{suffix}"
 
 
 def slug(s: str) -> str:

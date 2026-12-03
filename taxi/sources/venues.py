@@ -7,7 +7,7 @@ from html import unescape
 
 from taxi.model import SYD
 from taxi.net import clean
-from taxi.sources.events import _text, _window
+from taxi.sources.events import MONTHS, _text, _window, ampm
 
 VENUES_NSW = {  # site -> (id key, venue name)
     "accorstadium.com.au": ("accor", "Accor Stadium"),
@@ -23,11 +23,10 @@ MORNING_LOOKBACK = 60  # a year-less date may be up to this many days before the
 log = logging.getLogger(__name__)
 
 _ARTICLE = re.compile(r"(?is)<article\b[^>]*>(.*?)</article>")
-_MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
 
 
 def _month(s: str) -> int:
-    return _MONTHS[s[:3].lower()]
+    return MONTHS[s[:3].lower()]
 
 
 def _infer(days, month: int, day: int) -> date:
@@ -60,10 +59,7 @@ def _items(days, key, name, venue, info, url, dates, when, extra=None) -> list[d
 
 def _clock(s: str) -> dtime | None:
     m = re.fullmatch(r"(\d{1,2})(?::(\d\d))?\s*([ap])m", s.strip(), re.I)
-    if not m:
-        return None
-    h = int(m[1]) % 12 + (12 if m[3].lower() == "p" else 0)
-    return dtime(h, int(m[2] or 0))
+    return ampm(m) if m else None
 
 
 # --- Venues NSW stadiums -------------------------------------------------------------------------------------------

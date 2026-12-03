@@ -3,12 +3,11 @@ ICC Sydney / TikTok Entertainment Centre (the ICC what's-on list). Same item con
 import logging
 import re
 from datetime import date, datetime, time as dtime, timezone
-from html import unescape
 from urllib.parse import urlsplit
 
 from taxi.model import SYD
 from taxi.net import SourceError, clean
-from taxi.sources.events import _ld_events, _text, _window
+from taxi.sources.events import MONTHS, _ld_events, _text, _window, ampm
 
 OH = "https://www.sydneyoperahouse.com"
 OH_MAX_PAGES = 15  # the list is not date-ordered (long runs sit on later pages), so every page up to the cap is read
@@ -28,7 +27,6 @@ MAX_EXHIBITION_DAYS = 14
 DEAD_WORDS = ("cancelled", "canceled", "postponed", "relocated")
 log = logging.getLogger(__name__)
 
-_MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
 _PART = re.compile(r"(\d{1,2})(?:\s+([A-Za-z]{3,9}))?(?:\s+(\d{4}))?")
 _TIME = re.compile(r"(\d{1,2})(?:[:.](\d\d))?\s*([ap])\.?m", re.I)
 _COMMENT = re.compile(r"(?s)<!--.*?-->")
@@ -48,7 +46,7 @@ def _dates(text: str) -> list[date]:
     month = year = None
     out = []
     for m in reversed(parts):  # months and years are written once, on the last part
-        month = _MONTHS[m[2][:3].lower()] if m[2] else month
+        month = MONTHS[m[2][:3].lower()] if m[2] else month
         year = int(m[3]) if m[3] else year
         out.append(date(year, month, int(m[1])))
     out.reverse()
@@ -114,7 +112,7 @@ def _oh_times(html: str) -> dict[date, datetime | None]:
         except (IndexError, TypeError, ValueError):
             continue
         t = _TIME.search(cells[1]) if len(cells) > 1 else None
-        s = datetime.combine(d, dtime(int(t[1]) % 12 + 12 * (t[3].lower() == "p"), int(t[2] or 0)), tzinfo=SYD) if t else None
+        s = datetime.combine(d, ampm(t), tzinfo=SYD) if t else None
         out[d] = max((x for x in (out.get(d), s) if x), default=None)
     return out
 

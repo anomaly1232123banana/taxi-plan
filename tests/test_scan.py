@@ -48,8 +48,7 @@ def make_root(tmp: Path) -> Path:
 
 ROUTES = {"songkick": "songkick.html", "austadiums": "austadiums.html", "open-meteo": "weather_dry.json",
           "ticketmaster": "ticketmaster.html", "moshtix": "moshtix.html", "afterpayarena": "venues_afterpay.json",
-          "sydneyshowground": "venues_showground.json", "livetraffic": "lt_majorevent.json",
-          "terminalType=international": "air_international.json", "terminalType=domestic": "air_domestic.json"}
+          "sydneyshowground": "venues_showground.json", "livetraffic": "lt_majorevent.json"}
 EMPTY_HTML = ("accorstadium", "allianzstadium", "commbankstadium", "sydneycricketground", "sydneyoperahouse", "iccsydney")
 
 

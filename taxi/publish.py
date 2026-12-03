@@ -44,6 +44,9 @@ def publish(root: Path, today: date, run=subprocess.run) -> str:
             log.warning("%s: %s", argv[1], type(e).__name__)
             return None
 
+    r = step(["git", "rev-parse", "--abbrev-ref", "HEAD"])
+    if r is None or r.returncode != 0 or r.stdout.strip() != BRANCH:  # pushing HEAD from a work branch would put it live
+        return f"error: not on {BRANCH}"
     r = step(["git", "add", PLAN_PATH])
     if r is None or r.returncode != 0:
         return "error: add failed"

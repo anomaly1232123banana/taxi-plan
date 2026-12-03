@@ -62,10 +62,6 @@
   "Pyrmont": {
    "lat": -33.8697,
    "lon": 151.194
-  },
-  "Airport": {
-   "lat": -33.9366,
-   "lon": 151.1655
   }
  },
  "pairs": [
@@ -593,81 +589,6 @@
    "Canterbury",
    "Pyrmont",
    22
-  ],
-  [
-   "CBD",
-   "Airport",
-   20
-  ],
-  [
-   "Barangaroo",
-   "Airport",
-   22
-  ],
-  [
-   "Darling Harbour",
-   "Airport",
-   20
-  ],
-  [
-   "Circular Quay/The Rocks",
-   "Airport",
-   22
-  ],
-  [
-   "Moore Park",
-   "Airport",
-   14
-  ],
-  [
-   "Randwick",
-   "Airport",
-   15
-  ],
-  [
-   "Olympic Park",
-   "Airport",
-   32
-  ],
-  [
-   "Parramatta",
-   "Airport",
-   38
-  ],
-  [
-   "Rosehill",
-   "Airport",
-   35
-  ],
-  [
-   "North Sydney",
-   "Airport",
-   25
-  ],
-  [
-   "Chatswood",
-   "Airport",
-   32
-  ],
-  [
-   "Macquarie Park",
-   "Airport",
-   38
-  ],
-  [
-   "Rooty Hill",
-   "Airport",
-   48
-  ],
-  [
-   "Canterbury",
-   "Airport",
-   15
-  ],
-  [
-   "Pyrmont",
-   "Airport",
-   20
   ]
  ],
  "same_area_min": 5,

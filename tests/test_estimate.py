@@ -40,9 +40,9 @@ class EstimateTests(unittest.TestCase):
         self.B = cand(id="tm:B", name="Opera B", start=datetime(2026, 11, 24, 20, 0, tzinfo=SYD))
 
     def cached(self, *ids):
-        cache = empty()
+        cache, start = empty(), {c.id: c.start for c in (self.A, self.B)}
         for i in ids:
-            cache["estimates"][i] = {"est": validate_estimate(est(i)), "seen": "2026-11-01"}
+            cache["estimates"][i] = {"est": validate_estimate(est(i)), "seen": "2026-11-01", "start": f"{start[i]:%Y-%m-%dT%H:%M}"}
         return cache
 
     def test_one_call_for_uncached(self):
@@ -67,6 +67,14 @@ class EstimateTests(unittest.TestCase):
         self.assertEqual((self.A.size, self.A.desc), (2000, "Opera night."))
         self.assertEqual(cache["estimates"]["tm:A"]["seen"], "2026-11-23")
         self.assertEqual(cache["estimates"]["tm:B"]["seen"], "2026-11-23")
+
+    def test_new_start_time_is_estimated_again(self):
+        cache = self.cached("tm:A")
+        self.A.start = datetime(2026, 11, 23, 23, 0, tzinfo=SYD)  # listed later than when it was estimated
+        call = fake(json.dumps([est("tm:A", exit="01:30")]))
+        got, _ = estimate_events([self.A], cache, call, W, TODAY, "English")
+        self.assertEqual((len(call.prompts), self.A.exit), (1, datetime(2026, 11, 24, 1, 30, tzinfo=SYD)))
+        self.assertEqual(cache["estimates"]["tm:A"]["start"], "2026-11-23T23:00")
 
     def test_retry_missing_once(self):
         call = fake(json.dumps([est("tm:A")]), json.dumps([est("tm:B")]))

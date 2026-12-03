@@ -6,7 +6,7 @@ from datetime import datetime, time as dtime, timedelta
 
 from taxi.model import SYD
 from taxi.net import clean
-from taxi.sources.events import _text, _window
+from taxi.sources.events import _text, _window, ampm
 
 URL = "https://www.livetraffic.com/traffic/hazards/majorevent.json"
 HOME = "https://www.livetraffic.com/"
@@ -17,10 +17,6 @@ log = logging.getLogger(__name__)
 _CLOCK = r"(\d{1,2})(?::(\d\d))?\s*([ap])m"
 _PERIOD = re.compile(r"(?i)^\s*" + _CLOCK + r"\s*$")
 _STARTS = re.compile(r"(?i)\b(?:start(?:s|ing)?|begin(?:s|ning)?|kick[- ]?off|commenc\w+)\b[^.<]{0,20}?\b(?:at\s+)?" + _CLOCK)
-
-
-def _clock(m) -> dtime:
-    return dtime(int(m[1]) % 12 + (12 if m[3].lower() == "p" else 0), int(m[2] or 0))
 
 
 def _points(c):
@@ -54,10 +50,10 @@ def _feature_items(f: dict, wanted: set, first, last) -> list[dict]:
     base = p.get("displayName") or "Special event"
     links = [l.get("linkURL") or "" for l in p.get("webLinks") or []]
     url = next((u.split("?")[0] for u in links if u.startswith(("http://", "https://"))), HOME)
-    starts = [_clock(m) for q in p.get("periods") or [] if (m := _PERIOD.match(q.get("startTime") or ""))]
+    starts = [ampm(m) for q in p.get("periods") or [] if (m := _PERIOD.match(q.get("startTime") or ""))]
     if not starts and (m := _STARTS.search(_text(p.get("otherAdvice") or ""))):
-        starts = [_clock(m)]
-    ends = [_clock(m) for q in p.get("periods") or [] if (m := _PERIOD.match(q.get("finishTime") or ""))]
+        starts = [ampm(m)]
+    ends = [ampm(m) for q in p.get("periods") or [] if (m := _PERIOD.match(q.get("finishTime") or ""))]
     out, d = [], a.date()
     while d <= b.date():
         noon = datetime.combine(d, dtime(12, 0), tzinfo=SYD)

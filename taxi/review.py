@@ -2,28 +2,20 @@
 event is on, at that venue, on that date, at that time. Wrong details are corrected; events that are cancelled or
 cannot be found anywhere are dropped, because a wasted trip to an empty venue costs the driver most."""
 import logging
-import re
 from collections.abc import Callable
 from datetime import date, datetime, timedelta
 
-from taxi.claude import ClaudeError, extract_json
+from taxi.claude import ClaudeError, extract_json, flat
 from taxi.drive import nearest_area
-from taxi.model import SYD, Candidate
+from taxi.model import SYD, Candidate, is_hm
 
 log = logging.getLogger(__name__)
 
 VERDICTS = ("ok", "corrected", "cancelled", "not_found", "unsure")
-TRUSTED = ("air",)  # computed from the operator's own live data: nothing for a web search to add
-_HM = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
-
-
-def _flat(v: str, n: int = 120) -> str:
-    """Listing text from websites: one line, no field separators, bounded, so it cannot pose as instructions."""
-    return re.sub(r"[\s|]+", " ", v)[:n].strip()
 
 
 def review_prompt(cands: list[Candidate], max_searches: int) -> str:
-    lines = "\n".join(f"{_flat(c.id)} | {_flat(c.name)} | {_flat(c.venue)}, {_flat(c.address)} | {c.start:%Y-%m-%d} | "
+    lines = "\n".join(f"{flat(c.id)} | {flat(c.name)} | {flat(c.venue)}, {flat(c.address)} | {c.start:%Y-%m-%d} | "
                       + (f"{c.start:%H:%M}" if c.timed else "start time not announced") for c in cands)
     return (
         "A Sydney taxi driver will drive to each of these events to pick up the crowd. A wrong venue, date or time "
@@ -53,7 +45,7 @@ def validate_verdict(obj) -> dict | None:
     out = {"id": obj["id"], "verdict": obj["verdict"]}
     for k in ("start", "exit"):
         v = obj.get(k)
-        out[k] = v if isinstance(v, str) and _HM.match(v) else None
+        out[k] = v if is_hm(v) else None
     out["venue"] = obj["venue"][:120] if isinstance(obj.get("venue"), str) and obj["venue"].strip() else None
     try:
         out["date"] = date.fromisoformat(obj["date"]).isoformat() if isinstance(obj.get("date"), str) else None
@@ -92,8 +84,8 @@ def apply_verdict(c: Candidate, v: dict, w: dict, t: dict, known_venue: Callable
             return False
     if v["start"]:
         new = _at(c.start.date(), v["start"])
-        if c.exit and not v["exit"]:
-            c.exit += new - c.start  # same show length from the new start
+        if c.exit and not v["exit"] and c.timed:
+            c.exit += new - c.start  # same show length from the new start; a 12:00 placeholder start keeps the estimated exit
         c.start, c.timed = new, True
     if v["exit"]:
         c.exit = _at(c.start.date(), v["exit"], after=c.start)
@@ -109,9 +101,7 @@ def review(cands: list[Candidate], call: Callable[[str], str] | None, cache: dic
     out, todo = {}, []
     for c in cands:
         hit = store.get(key(c))
-        if c.id.split(":")[0] in TRUSTED:
-            out[c.id] = {"id": c.id, "verdict": "ok", "start": None, "exit": None, "venue": None, "date": None, "note": ""}
-        elif hit and hit["day"] == today.isoformat():
+        if hit and hit["day"] == today.isoformat():
             out[c.id] = hit["v"]
         else:
             todo.append(c)

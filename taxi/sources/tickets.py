@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 from taxi.model import SYD
 from taxi.net import clean
-from taxi.sources.events import DEAD_STATUS, _ld_events, _local, _window
+from taxi.sources.events import DEAD_STATUS, _ld_events, _local, _window, ampm
 
 TICKETMASTER = "https://www.ticketmaster.com.au/discover/sydney?page={}"
 MOSHTIX = "https://www.moshtix.com.au/v2/search?StateId=2&Page={}"
@@ -28,7 +28,7 @@ def _start(e: dict) -> tuple[datetime, bool]:
     day = datetime.fromisoformat(s[:10]).date()
     m = _CLOCK.search(str(e.get("description", "")))  # Ticketmaster: "Friday 4 Dec 2026, 9:30 pm"
     if m:
-        return datetime.combine(day, dtime(int(m[1]) % 12 + 12 * (m[3].lower() == "p"), int(m[2])), tzinfo=SYD), True
+        return datetime.combine(day, ampm(m), tzinfo=SYD), True
     return datetime.combine(day, dtime(12, 0), tzinfo=SYD), False
 
 

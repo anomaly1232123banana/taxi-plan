@@ -44,9 +44,7 @@
      "Entertainment Quarter": {"address": "122 Lang Rd, Moore Park NSW 2021", "lat": -33.893, "lon": 151.226, "aliases": ["The Entertainment Quarter"]},
      "Big Top Luna Park": {"address": "1 Olympic Dr, Milsons Point NSW 2061", "lat": -33.8478, "lon": 151.2101, "aliases": ["Big Top Sydney", "Luna Park Sydney"]},
      "Sydney Town Hall": {"address": "483 George St, Sydney NSW 2000", "lat": -33.8732, "lon": 151.2061},
-     "UNSW Roundhouse": {"address": "Anzac Pde, Kensington NSW 2033", "lat": -33.9165, "lon": 151.2272, "aliases": ["Roundhouse", "The Roundhouse"]},
-     "Sydney Airport T1": {"address": "Sydney International Airport T1, Mascot NSW 2020", "lat": -33.9366, "lon": 151.1655},
-     "Sydney Airport T2/T3": {"address": "Sydney Domestic Airport T2/T3, Mascot NSW 2020", "lat": -33.933, "lon": 151.18}}},
+     "UNSW Roundhouse": {"address": "Anzac Pde, Kensington NSW 2033", "lat": -33.9165, "lon": 151.2272, "aliases": ["Roundhouse", "The Roundhouse"]}}},
  "claude": {"estimate_batch_max": 150, "estimate_timeout_s": 300, "estimate_max_turns": 2, "gapfill_timeout_s": 900, "gapfill_max_turns": 30, "gapfill_max_searches": 22, "gapfill_max_events": 40, "review_timeout_s": 900, "review_max_turns": 40, "review_max_searches": 30, "review_rounds": 3},
  "cache_keep_days": 30
 }

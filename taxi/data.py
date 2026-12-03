@@ -1,10 +1,9 @@
 import json
-import re
 from itertools import combinations
 from pathlib import Path
 from typing import Any
 
-from taxi.model import shift_minute
+from taxi.model import is_hm, shift_minute
 
 WEIGHT_KEYS = ("points", "age_curve", "size", "late", "boost", "rain", "plan",
                "events", "claude", "cache_keep_days")
@@ -21,10 +20,6 @@ def load_json(path) -> Any:
         return json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
         raise DataError(f"{Path(path).name}: cannot read ({e})") from e
-
-
-def _hm(v) -> bool:
-    return isinstance(v, str) and re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", v) is not None
 
 
 def _num(v, lo, hi) -> bool:
@@ -102,9 +97,9 @@ def parse_areas(obj: dict) -> dict:
         if (a, b) not in minutes:
             raise DataError(f"{f}: missing pair {a} - {b}")
     peak, late = obj.get("peak"), obj.get("late")
-    if not (isinstance(peak, dict) and _hm(peak.get("from")) and _hm(peak.get("to")) and _num(peak.get("factor"), 0.1, 10)):
+    if not (isinstance(peak, dict) and is_hm(peak.get("from")) and is_hm(peak.get("to")) and _num(peak.get("factor"), 0.1, 10)):
         raise DataError(f"{f}: bad \"peak\"")
-    if not (isinstance(late, dict) and _hm(late.get("from")) and _num(late.get("factor"), 0.1, 10)):
+    if not (isinstance(late, dict) and is_hm(late.get("from")) and _num(late.get("factor"), 0.1, 10)):
         raise DataError(f"{f}: bad \"late\"")
     if not _int(obj.get("same_area_min"), 1, 120):
         raise DataError(f"{f}: bad \"same_area_min\"")
@@ -123,7 +118,7 @@ def _steady_problems(r) -> list[str]:
     checks = {"kind": r.get("kind") in STEADY_KINDS, "name": _str(r.get("name")), "address": _str(r.get("address")),
               "lat/lon": _geo(r),
               "busy": isinstance(busy, list) and bool(busy)
-              and all(isinstance(b, list) and len(b) == 2 and _hm(b[0]) and _hm(b[1]) for b in busy),
+              and all(isinstance(b, list) and len(b) == 2 and is_hm(b[0]) and is_hm(b[1]) for b in busy),
               "wait": isinstance(r.get("wait"), str)}
     return [k for k, ok in checks.items() if not ok]
 

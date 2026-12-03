@@ -23,6 +23,14 @@ _ARTICLE = re.compile(r"(?is)<article\b[^>]*>(.*?)</article>")
 _TAG = re.compile(r"<[^>]+>")
 
 
+MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
+
+
+def ampm(m) -> dtime:
+    """Clock time from a match whose groups are hour, optional minutes and "a"/"p"."""
+    return dtime(int(m[1]) % 12 + (12 if m[3].lower() == "p" else 0), int(m[2] or 0))
+
+
 def _window(days) -> tuple[datetime, datetime]:
     return (datetime.combine(min(days), dtime(0, 0), tzinfo=SYD),
             datetime.combine(max(days) + timedelta(days=1), dtime(RANGE_END_HOUR, 0), tzinfo=SYD))
@@ -121,8 +129,11 @@ def fetch_austadiums(get_text, days, w) -> list[dict]:
     return out
 
 
-FEED_RANK = {"vn": 0, "ap": 0, "sg": 0, "oh": 0, "icc": 0, "air": 0, "tm": 1, "sk": 2, "mt": 3, "au": 4, "lt": 9}
-TRUSTED_FEEDS = ("air",)  # the operator's own live data: shown as checked without a web search
+FEED_RANK = {"vn": 0, "ap": 0, "sg": 0, "oh": 0, "icc": 0, "tm": 1, "sk": 2, "mt": 3, "au": 4, "lt": 9}
+# venues with their own calendar feed: a show that calendar does not list is not on there
+VENUE_FEED = {"Accor Stadium": "vn", "Allianz Stadium": "vn", "CommBank Stadium": "vn", "Sydney Cricket Ground": "vn",
+              "Afterpay Arena": "ap", "Sydney Showground": "sg", "Engie Stadium": "sg", "Sydney Opera House": "oh",
+              "Sydney Opera House Forecourt": "oh", "ICC Sydney": "icc", "TikTok Entertainment Centre": "icc"}
 KNOWN_ONLY = ("tm",)  # Ticketmaster's value is the big venues; its pub gigs and pop-up exhibitions are noise
 FALLBACK_KM = 1.5  # a road-closure point this close to a known venue is that venue's event
 UNTIMED_HOUR = 12  # placeholder start for date-only listings (shift start); the estimate supplies the exit
@@ -174,9 +185,9 @@ def _place(it: dict, w, placed: dict):
     return None
 
 
-def _settle_venues(rows: list[tuple]) -> list[tuple]:
-    """The same show on the same date at two venues (one listing is stale, e.g. a relocated concert): keep the venue
-    that more feeds agree on, then the more trusted feed's."""
+def _settle_venues(rows: list[tuple], ran: set[str]) -> list[tuple]:
+    """The same show on the same date at two venues. A venue whose own calendar ran but does not list it is a stale
+    listing (a relocated concert) and is dropped; otherwise both are kept: two companies can stage the same title."""
     groups: list[list[tuple]] = []
     for r in rows:
         for g in groups:
@@ -188,13 +199,11 @@ def _settle_venues(rows: list[tuple]) -> list[tuple]:
     out = []
     for g in groups:
         venues = {r[1][0] for r in g}
-        if len(venues) > 1:
-            def support(v):
-                feeds = {_feed(r[0]) for r in g if r[1][0] == v}
-                return (-len(feeds), min(FEED_RANK.get(f, 5) for f in feeds))
-            best = min(venues, key=support)
-            log.warning("events: %s listed at %s; keeping %s", g[0][0]["name"], ", ".join(sorted(venues)), best)
-            g = [r for r in g if r[1][0] == best]
+        stale = {v for v in venues if VENUE_FEED.get(v) in ran and all(_feed(r[0]) != VENUE_FEED[v] for r in g if r[1][0] == v)}
+        if len(venues) > 1 and stale and stale != venues:
+            log.warning("events: %s listed at %s; not in the calendar of %s, keeping %s", g[0][0]["name"],
+                        ", ".join(sorted(venues)), ", ".join(sorted(stale)), ", ".join(sorted(venues - stale)))
+            g = [r for r in g if r[1][0] not in stale]
         out += g
     return out
 
@@ -220,7 +229,7 @@ def to_candidates(items: list[dict], days, t, w) -> list[Candidate]:
             rows.append((it, where, area))
     for v in sorted(unknown):
         log.info("events: unknown venue %r; add it to weights.json events.venues", v)
-    regular = _settle_venues([r for r in rows if not r[0].get("fallback")])
+    regular = _settle_venues([r for r in rows if not r[0].get("fallback")], {_feed(i) for i in items})
     # a listing with a real start time, then the more trusted feed, wins over another feed's copy of the same show
     regular.sort(key=lambda r: (not r[0]["timed"], FEED_RANK.get(_feed(r[0]), 5), r[0]["id"]))
     out, ids, slot_feed = [], set(), {}
@@ -236,6 +245,5 @@ def to_candidates(items: list[dict], days, t, w) -> list[Candidate]:
         ids.add(it["id"])
         info = it["info"] + ("" if it["timed"] else " · start time not announced")
         out.append(Candidate(id=it["id"], kind="event", name=it["name"], venue=venue, address=address, area=area,
-                             lat=lat, lon=lon, source_url=it["url"], start=s, info=info, timed=it["timed"],
-                             verified=True if feed in TRUSTED_FEEDS else None))
+                             lat=lat, lon=lon, source_url=it["url"], start=s, info=info, timed=it["timed"]))
     return out

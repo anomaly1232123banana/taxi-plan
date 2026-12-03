@@ -11,7 +11,7 @@ from pathlib import Path
 from taxi import cache as cache_mod, claude, data, estimate as est_mod, gapfill as gf_mod, net, plan as planner, publish as pub_mod, review as rv_mod
 from taxi.model import SYD, shift_date, shift_slot, working_days
 from taxi.score import score_candidate
-from taxi.sources import airport, arts, events, livetraffic, tickets, venues, weather
+from taxi.sources import arts, events, livetraffic, tickets, venues, weather
 
 log = logging.getLogger("scan")
 
@@ -21,7 +21,7 @@ LOG_FILE = "scan.log"
 FEEDS = {"songkick": events.fetch_songkick, "austadiums": events.fetch_austadiums, "ticketmaster": tickets.fetch_ticketmaster,
          "venuesnsw": venues.fetch_venuesnsw, "afterpay": venues.fetch_afterpay, "showground": venues.fetch_showground,
          "operahouse": arts.fetch_opera_house, "icc": arts.fetch_icc, "moshtix": tickets.fetch_moshtix,
-         "livetraffic": livetraffic.fetch_livetraffic, "airport": airport.fetch_airport}
+         "livetraffic": livetraffic.fetch_livetraffic}
 CORE = ("songkick", "austadiums", "ticketmaster")
 SECRET_ENV = {"claude_oauth_token": "CLAUDE_CODE_OAUTH_TOKEN"}
 

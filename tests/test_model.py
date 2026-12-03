@@ -1,8 +1,8 @@
 import unittest
 from datetime import date, datetime, timezone
 
-from taxi.model import (SYD, at_shift, block_index, exit_after, fmt12, hm_of, shift_minute,
-                        shift_slot, slug, working_days)
+from taxi.model import (SYD, block_index, exit_after, hm_of, is_hm, shift_minute, shift_slot, slug,
+                        working_days)
 
 
 def dt(*a):
@@ -37,15 +37,13 @@ class TestModel(unittest.TestCase):
         self.assertEqual(working_days(date(2026, 11, 29)), [date(2026, 11, 30)] + [date(2026, 12, d) for d in (1, 2, 3, 4)])
 
     def test_time_helpers(self):
-        self.assertEqual(at_shift(date(2026, 11, 23), "17:30"), dt(2026, 11, 23, 17, 30))
-        self.assertEqual(at_shift(date(2026, 11, 23), "01:00"), dt(2026, 11, 24, 1, 0))
         self.assertEqual(exit_after(dt(2026, 11, 23, 19, 30), "22:15"), dt(2026, 11, 23, 22, 15))
         self.assertEqual(exit_after(dt(2026, 11, 23, 19, 30), "01:00"), dt(2026, 11, 24, 1, 0))
         self.assertEqual(exit_after(dt(2026, 11, 23, 10, 0), "11:30"), dt(2026, 11, 23, 11, 30))
         self.assertEqual([shift_minute(h) for h in ("12:00", "02:00", "03:00", "23:00")], [0, 840, 900, 660])
         self.assertEqual((hm_of(615), hm_of(780)), ("22:15", "01:00"))
-        S = {"am": "am", "pm": "pm"}
-        self.assertEqual([fmt12(h, S) for h in ("18:00", "16:45", "00:00", "12:30")], ["6pm", "4:45pm", "12am", "12:30pm"])
+        self.assertEqual([is_hm(v) for v in ("19:30", "00:00", "23:59", "24:00", "7:30", "19:30\n", None)],
+                         [True, True, True, False, False, False, False])
         self.assertEqual(slug("Anthem of the Seas"), "anthem-of-the-seas")
         self.assertEqual(slug("ICC Sydney – Day 1!"), "icc-sydney-day-1")
 
