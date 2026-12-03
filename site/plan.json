@@ -1,13 +1,23 @@
 {
  "schema": 1,
- "generated_at": "2026-12-03T12:20:45+11:00",
+ "generated_at": "2026-12-03T13:29:33+11:00",
  "status": "ok",
  "sources": {
   "songkick": "ok",
   "austadiums": "ok",
+  "ticketmaster": "ok",
+  "venuesnsw": "ok",
+  "afterpay": "ok",
+  "showground": "ok",
+  "operahouse": "ok",
+  "icc": "ok",
+  "moshtix": "ok",
+  "livetraffic": "ok",
+  "airport": "ok",
   "weather": "ok",
   "estimate": "ok",
-  "gapfill": "ok"
+  "gapfill": "cached",
+  "review": "ok"
  },
  "days": [
   {
@@ -17,62 +27,82 @@
      "type": "quiet",
      "block": [
       0,
-      900
+      240
      ],
-     "until": null,
-     "next": null,
+     "until": "17:18",
+     "next": "Sheffield Shield (M): NSW v Western Australia",
      "nearby": [
       {
-       "name": "Four Seasons Hotel Sydney",
-       "address": "199 George St, Sydney NSW 2000",
-       "lat": -33.8617,
-       "lon": 151.2076
+       "name": "St Vincent's Private Hospital Sydney",
+       "address": "406 Victoria St, Darlinghurst NSW 2010",
+       "lat": -33.8809,
+       "lon": 151.2198
       },
       {
-       "name": "Hilton Sydney",
-       "address": "488 George St, Sydney NSW 2000",
-       "lat": -33.8718,
-       "lon": 151.2076
+       "name": "Easts Leagues Club",
+       "address": "93-97 Spring St, Bondi Junction NSW 2022",
+       "lat": -33.8915,
+       "lon": 151.253
       },
       {
-       "name": "InterContinental Sydney",
-       "address": "117 Macquarie St, Sydney NSW 2000",
-       "lat": -33.8629,
-       "lon": 151.2124
+       "name": "Souths Juniors",
+       "address": "558A Anzac Pde, Kingsford NSW 2032",
+       "lat": -33.921,
+       "lon": 151.2269
       }
      ]
-    }
-   ]
-  },
-  {
-   "date": "2026-12-04",
-   "entries": [
+    },
+    {
+     "type": "stop",
+     "block": [
+      240,
+      360
+     ],
+     "id": "vn:scg-sheffield_shield_26_nsw_v_western_australia-20261203",
+     "kind": "event",
+     "name": "Sheffield Shield (M): NSW v Western Australia",
+     "score": 48,
+     "exit": "17:30",
+     "start": "10:30",
+     "desc": "四日赛第一天，观众少且年长，散场分散，出租车需求很低。",
+     "verified": true,
+     "address": "Driver Ave, Moore Park NSW 2021",
+     "lat": -33.8915,
+     "lon": 151.2247,
+     "size": 2000,
+     "age_lo": 35,
+     "age_hi": 75,
+     "wait": "SCG外Driver Avenue或Moore Park路边候客点",
+     "drive_min": 12,
+     "drive_from": null,
+     "url": "https://www.sydneycricketground.com.au/events/sheffield_shield_26_nsw_v_western_australia"
+    },
     {
      "type": "quiet",
      "block": [
-      0,
+      360,
       480
      ],
-     "until": "21:39",
-     "next": "Boyz II Men",
+     "until": "20:54",
+     "next": "Sydney Airport domestic late arrivals",
      "nearby": [
       {
-       "name": "The Star Sydney",
-       "address": "80 Pyrmont St, Pyrmont NSW 2009",
-       "lat": -33.8687,
-       "lon": 151.1956
+       "name": "Bankstown Sports Club",
+       "address": "8 Greenfield Pde, Bankstown NSW 2200",
+       "lat": -33.92,
+       "lon": 151.0339
       },
       {
-       "name": "Hyatt Regency Sydney",
-       "address": "161 Sussex St, Sydney NSW 2000",
-       "lat": -33.8697,
-       "lon": 151.2033
+       "name": "Canterbury League Club",
+       "address": "Gladstone St, Belmore NSW 2192",
+       "lat": -33.9186,
+       "lon": 151.0875
       },
       {
-       "name": "Novotel Sydney Darling Harbour",
-       "address": "100 Murray St, Pyrmont NSW 2009",
-       "lat": -33.872,
-       "lon": 151.1978
+       "name": "Club Burwood RSL",
+       "address": "96 Shaftesbury Rd, Burwood NSW 2134",
+       "lat": -33.8806,
+       "lon": 151.1062
       }
      ]
     },
@@ -82,28 +112,54 @@
       480,
       600
      ],
-     "id": "sk:43315920",
+     "id": "air:dom-20261203",
      "kind": "event",
-     "name": "Boyz II Men",
-     "score": 47,
-     "exit": "21:45",
-     "start": "19:00",
-     "desc": "Boyz II Men演出观众以30至50岁为主,消费能力不错,散场在21:45左右,是当晚大单来源。",
-     "address": "Darling Dr, Sydney NSW 2000",
-     "lat": -33.8758,
-     "lon": 151.1991,
-     "size": 6500,
-     "age_lo": 28,
-     "age_hi": 58,
-     "wait": "TikTok娱乐中心旁的Darling Drive或Haymarket",
-     "drive_min": 6,
-     "drive_from": null,
-     "url": "https://www.songkick.com/concerts/43315920-boyz-ii-men-at-tiktok-entertainment-centre"
+     "name": "Sydney Airport domestic late arrivals",
+     "score": 48,
+     "exit": "21:15",
+     "start": "20:05",
+     "desc": "晚间国内航班密集抵达，商务客较多，适合排队等长短途客人。",
+     "verified": null,
+     "address": "Sydney Domestic Airport T2/T3, Mascot NSW 2020",
+     "lat": -33.933,
+     "lon": 151.18,
+     "size": 5000,
+     "age_lo": 22,
+     "age_hi": 65,
+     "wait": "机场T2/T3出租车候车区",
+     "drive_min": 21,
+     "drive_from": "Sheffield Shield (M): NSW v Western Australia",
+     "url": "https://www.sydneyairport.com.au/flights"
+    },
+    {
+     "type": "stop",
+     "block": [
+      600,
+      720
+     ],
+     "id": "sk:43016472",
+     "kind": "event",
+     "name": "Fischer-Z",
+     "score": 55,
+     "exit": "22:00",
+     "start": "19:30",
+     "desc": "英国新浪潮老牌乐队演出，中年观众为主，晚间散场有零星打车需求。",
+     "verified": true,
+     "address": "105 Victoria Road, Sydney",
+     "lat": -33.90571,
+     "lon": 151.16522,
+     "size": 700,
+     "age_lo": 38,
+     "age_hi": 65,
+     "wait": "Marrickville Factory Theatre门外Victoria Road一带",
+     "drive_min": 5,
+     "drive_from": "Sydney Airport domestic late arrivals",
+     "url": "https://www.songkick.com/concerts/43016472-fischerz-at-factory-theatre"
     },
     {
      "type": "quiet",
      "block": [
-      600,
+      720,
       900
      ],
      "until": null,
@@ -120,12 +176,163 @@
        "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
        "lat": -33.8624,
        "lon": 151.2011
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "entries": [
+    {
+     "type": "quiet",
+     "block": [
+      0,
+      240
+     ],
+     "until": "17:18",
+     "next": "Sheffield Shield (M): NSW v Western Australia",
+     "nearby": [
+      {
+       "name": "St Vincent's Private Hospital Sydney",
+       "address": "406 Victoria St, Darlinghurst NSW 2010",
+       "lat": -33.8809,
+       "lon": 151.2198
       },
       {
-       "name": "Hyatt Regency Sydney",
-       "address": "161 Sussex St, Sydney NSW 2000",
-       "lat": -33.8697,
-       "lon": 151.2033
+       "name": "Easts Leagues Club",
+       "address": "93-97 Spring St, Bondi Junction NSW 2022",
+       "lat": -33.8915,
+       "lon": 151.253
+      },
+      {
+       "name": "Souths Juniors",
+       "address": "558A Anzac Pde, Kingsford NSW 2032",
+       "lat": -33.921,
+       "lon": 151.2269
+      }
+     ]
+    },
+    {
+     "type": "stop",
+     "block": [
+      240,
+      360
+     ],
+     "id": "vn:scg-sheffield_shield_26_nsw_v_western_australia-20261204",
+     "kind": "event",
+     "name": "Sheffield Shield (M): NSW v Western Australia",
+     "score": 55,
+     "exit": "17:30",
+     "start": "10:30",
+     "desc": "板球第二天，观众稀少，需求很低。",
+     "verified": true,
+     "address": "Driver Ave, Moore Park NSW 2021",
+     "lat": -33.8915,
+     "lon": 151.2247,
+     "size": 1800,
+     "age_lo": 35,
+     "age_hi": 75,
+     "wait": "SCG外Driver Avenue或Moore Park路边候客点",
+     "drive_min": 12,
+     "drive_from": null,
+     "url": "https://www.sydneycricketground.com.au/events/sheffield_shield_26_nsw_v_western_australia"
+    },
+    {
+     "type": "stop",
+     "block": [
+      360,
+      480
+     ],
+     "id": "lt:294703-20261204",
+     "kind": "event",
+     "name": "Christmas Race Day – Randwick",
+     "score": 61,
+     "exit": "18:30",
+     "start": "14:45",
+     "desc": "圣诞赛马日，盛装观众多、饮酒多，傍晚散场时打车需求大，但周边封路。",
+     "verified": true,
+     "address": "Alison Rd, Randwick NSW 2031",
+     "lat": -33.905,
+     "lon": 151.229,
+     "size": 20000,
+     "age_lo": 22,
+     "age_hi": 70,
+     "wait": "Randwick赛马场外Alison Road或Doncaster Avenue",
+     "drive_min": 12,
+     "drive_from": "Sheffield Shield (M): NSW v Western Australia",
+     "url": "https://www.livetraffic.com/"
+    },
+    {
+     "type": "stop",
+     "block": [
+      480,
+      600
+     ],
+     "id": "oh:-the-nutcracker-20261204",
+     "kind": "event",
+     "name": "The Nutcracker",
+     "score": 51,
+     "exit": "21:35",
+     "start": "19:30",
+     "desc": "周五晚芭蕾演出，观众消费力较好，散场较集中。",
+     "verified": true,
+     "address": "Bennelong Point, Sydney NSW 2000",
+     "lat": -33.8568,
+     "lon": 151.2153,
+     "size": 1500,
+     "age_lo": 6,
+     "age_hi": 70,
+     "wait": "歌剧院Macquarie Street或Circular Quay",
+     "drive_min": 30,
+     "drive_from": "Christmas Race Day – Randwick",
+     "url": "https://www.sydneyoperahouse.com/the-australian-ballet/2026-season/-the-nutcracker"
+    },
+    {
+     "type": "stop",
+     "block": [
+      600,
+      720
+     ],
+     "id": "ap:52884-20261204",
+     "kind": "event",
+     "name": "Boyz II Men",
+     "score": 51,
+     "exit": "23:30",
+     "start": "19:00",
+     "desc": "90年代R&B组合演唱会，中年观众为主，散场集中，值得在场外等候。",
+     "verified": true,
+     "address": "19 Edwin Flack Ave, Sydney Olympic Park NSW 2127",
+     "lat": -33.8514,
+     "lon": 151.0682,
+     "size": 6000,
+     "age_lo": 28,
+     "age_hi": 58,
+     "wait": "Olympic Park站附近Olympic Boulevard或Sarah Durack Avenue",
+     "drive_min": 24,
+     "drive_from": "The Nutcracker",
+     "url": "https://afterpayarena.com.au/event/boyz-ii-men"
+    },
+    {
+     "type": "quiet",
+     "block": [
+      720,
+      900
+     ],
+     "until": null,
+     "next": null,
+     "nearby": [
+      {
+       "name": "The Star Sydney",
+       "address": "80 Pyrmont St, Pyrmont NSW 2009",
+       "lat": -33.8687,
+       "lon": 151.1956
+      },
+      {
+       "name": "Crown Sydney",
+       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
+       "lat": -33.8624,
+       "lon": 151.2011
       }
      ]
     }
@@ -138,30 +345,80 @@
      "type": "quiet",
      "block": [
       0,
-      480
+      240
      ],
-     "until": "21:25",
-     "next": "Hoodoo Gurus",
+     "until": "16:22",
+     "next": "A Beautiful Noise",
      "nearby": [
       {
-       "name": "Four Seasons Hotel Sydney",
-       "address": "199 George St, Sydney NSW 2000",
-       "lat": -33.8617,
-       "lon": 151.2076
+       "name": "Hyatt Regency Sydney",
+       "address": "161 Sussex St, Sydney NSW 2000",
+       "lat": -33.8697,
+       "lon": 151.2033
       },
       {
-       "name": "Hilton Sydney",
-       "address": "488 George St, Sydney NSW 2000",
-       "lat": -33.8718,
-       "lon": 151.2076
+       "name": "Novotel Sydney Darling Harbour",
+       "address": "100 Murray St, Pyrmont NSW 2009",
+       "lat": -33.872,
+       "lon": 151.1978
       },
       {
-       "name": "InterContinental Sydney",
-       "address": "117 Macquarie St, Sydney NSW 2000",
-       "lat": -33.8629,
-       "lon": 151.2124
+       "name": "Sofitel Sydney Darling Harbour",
+       "address": "12 Darling Dr, Sydney NSW 2000",
+       "lat": -33.8726,
+       "lon": 151.1986
       }
      ]
+    },
+    {
+     "type": "stop",
+     "block": [
+      240,
+      360
+     ],
+     "id": "tm:130064BD99F048E4",
+     "kind": "event",
+     "name": "A Beautiful Noise",
+     "score": 50,
+     "exit": "16:30",
+     "start": "14:00",
+     "desc": "日场音乐剧，中老年观众，散场后可接去酒店或回家的客人。",
+     "verified": true,
+     "address": "55 Pirrama Rd, Pyrmont NSW 2009",
+     "lat": -33.868,
+     "lon": 151.1945,
+     "size": 1500,
+     "age_lo": 30,
+     "age_hi": 72,
+     "wait": "Lyric Theatre门外Pirrama Road或The Star酒店门口",
+     "drive_min": 8,
+     "drive_from": null,
+     "url": "https://www.ticketmaster.com.au/a-beautiful-noise-pyrmont-05-12-2026/event/130064BD99F048E4"
+    },
+    {
+     "type": "stop",
+     "block": [
+      360,
+      480
+     ],
+     "id": "lt:294706-20261205",
+     "kind": "event",
+     "name": "Race Day – Rosehill",
+     "score": 45,
+     "exit": "18:00",
+     "start": "12:20",
+     "desc": "周六赛马日，盛装观众饮酒多，傍晚散场有不错的打车需求，周边封路。",
+     "verified": true,
+     "address": "James Ruse Dr, Rosehill NSW 2142",
+     "lat": -33.8236,
+     "lon": 151.023,
+     "size": 12000,
+     "age_lo": 22,
+     "age_hi": 70,
+     "wait": "Rosehill赛马场外James Ruse Drive或Grand Avenue",
+     "drive_min": 42,
+     "drive_from": "A Beautiful Noise",
+     "url": "https://www.livetraffic.com/"
     },
     {
      "type": "stop",
@@ -176,15 +433,16 @@
      "exit": "21:30",
      "start": "18:00",
      "desc": "Hoodoo Gurus老牌摇滚乐队,观众中年为主,消费能力不错,散场后打车意愿强。",
-     "address": "Sydney",
-     "lat": -33.86882,
-     "lon": 151.2093,
+     "verified": true,
+     "address": "Tumbalong Park, Darling Harbour NSW 2000",
+     "lat": -33.8755,
+     "lon": 151.2008,
      "size": 5000,
      "age_lo": 32,
      "age_hi": 62,
      "wait": "达令港Tumbalong公园旁的Day St",
-     "drive_min": 5,
-     "drive_from": null,
+     "drive_min": 44,
+     "drive_from": "Race Day – Rosehill",
      "url": "https://www.songkick.com/concerts/43277442-hoodoo-gurus-at-tumbalong-park"
     },
     {
@@ -193,23 +451,24 @@
       600,
       720
      ],
-     "id": "gf:afterpay-arena-formerly-qudos-bank-arena-2026-12-05-gabriel-iglesias",
+     "id": "tm:130064BD99F148FA",
      "kind": "event",
-     "name": "Gabriel Iglesias",
-     "score": 43,
-     "exit": "22:30",
-     "start": "20:00",
-     "desc": "喜剧演员Gabriel Iglesias的专场,约22:30散场,与Good Things音乐节同晚,奥林匹克公园当晚车流大。",
-     "address": "19 Edwin Flack Ave, Sydney Olympic Park NSW 2127",
-     "lat": -33.8474,
-     "lon": 151.0636,
-     "size": 8000,
-     "age_lo": 22,
-     "age_hi": 55,
-     "wait": "Edwin Flack Ave near Afterpay Arena",
-     "drive_min": 22,
+     "name": "A Beautiful Noise",
+     "score": 61,
+     "exit": "22:00",
+     "start": "19:30",
+     "desc": "周六晚音乐剧，观众多，散场后去酒店或回家的客人较多。",
+     "verified": true,
+     "address": "55 Pirrama Rd, Pyrmont NSW 2009",
+     "lat": -33.868,
+     "lon": 151.1945,
+     "size": 1800,
+     "age_lo": 28,
+     "age_hi": 70,
+     "wait": "Lyric Theatre门外Pirrama Road或The Star酒店门口",
+     "drive_min": 3,
      "drive_from": "Hoodoo Gurus",
-     "url": "https://transportnsw.info/events/2026/12/gabriel-iglesias"
+     "url": "https://www.ticketmaster.com.au/a-beautiful-noise-pyrmont-05-12-2026/event/130064BD99F148FA"
     },
     {
      "type": "quiet",
@@ -243,28 +502,101 @@
      "type": "quiet",
      "block": [
       0,
+      480
+     ],
+     "until": "20:55",
+     "next": "Sydney Airport domestic late arrivals",
+     "nearby": [
+      {
+       "name": "St Vincent's Private Hospital Sydney",
+       "address": "406 Victoria St, Darlinghurst NSW 2010",
+       "lat": -33.8809,
+       "lon": 151.2198
+      },
+      {
+       "name": "Bankstown Sports Club",
+       "address": "8 Greenfield Pde, Bankstown NSW 2200",
+       "lat": -33.92,
+       "lon": 151.0339
+      },
+      {
+       "name": "Canterbury League Club",
+       "address": "Gladstone St, Belmore NSW 2192",
+       "lat": -33.9186,
+       "lon": 151.0875
+      }
+     ]
+    },
+    {
+     "type": "stop",
+     "block": [
+      480,
+      600
+     ],
+     "id": "air:dom-20261207",
+     "kind": "event",
+     "name": "Sydney Airport domestic late arrivals",
+     "score": 55,
+     "exit": "21:15",
+     "start": "20:05",
+     "desc": "周一晚商务客多，公司付费比例较高，排队等客值得。",
+     "verified": true,
+     "address": "Sydney Domestic Airport T2/T3, Mascot NSW 2020",
+     "lat": -33.933,
+     "lon": 151.18,
+     "size": 4500,
+     "age_lo": 22,
+     "age_hi": 65,
+     "wait": "机场T2/T3出租车候车区",
+     "drive_min": 20,
+     "drive_from": null,
+     "url": "https://www.sydneyairport.com.au/flights"
+    },
+    {
+     "type": "stop",
+     "block": [
+      600,
+      720
+     ],
+     "id": "oh:cat-power-greatest-20th-anniversary-20261207",
+     "kind": "event",
+     "name": "Cat Power ‘The Greatest’ 20th Anniversary",
+     "score": 55,
+     "exit": "22:45",
+     "start": "21:00",
+     "desc": "独立民谣经典专辑纪念演出，中年观众，散场较晚，客人愿意远途。",
+     "verified": true,
+     "address": "Bennelong Point, Sydney NSW 2000",
+     "lat": -33.8568,
+     "lon": 151.2153,
+     "size": 2000,
+     "age_lo": 30,
+     "age_hi": 62,
+     "wait": "歌剧院Macquarie Street或Circular Quay",
+     "drive_min": 18,
+     "drive_from": "Sydney Airport domestic late arrivals",
+     "url": "https://www.sydneyoperahouse.com/contemporary-music/cat-power-greatest-20th-anniversary"
+    },
+    {
+     "type": "quiet",
+     "block": [
+      720,
       900
      ],
      "until": null,
      "next": null,
      "nearby": [
       {
-       "name": "Four Seasons Hotel Sydney",
-       "address": "199 George St, Sydney NSW 2000",
-       "lat": -33.8617,
-       "lon": 151.2076
+       "name": "Crown Sydney",
+       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
+       "lat": -33.8624,
+       "lon": 151.2011
       },
       {
-       "name": "Hilton Sydney",
-       "address": "488 George St, Sydney NSW 2000",
-       "lat": -33.8718,
-       "lon": 151.2076
-      },
-      {
-       "name": "InterContinental Sydney",
-       "address": "117 Macquarie St, Sydney NSW 2000",
-       "lat": -33.8629,
-       "lon": 151.2124
+       "name": "The Star Sydney",
+       "address": "80 Pyrmont St, Pyrmont NSW 2009",
+       "lat": -33.8687,
+       "lon": 151.1956
       }
      ]
     }
@@ -277,28 +609,82 @@
      "type": "quiet",
      "block": [
       0,
+      480
+     ],
+     "until": "20:55",
+     "next": "Sydney Airport domestic late arrivals",
+     "nearby": [
+      {
+       "name": "St Vincent's Private Hospital Sydney",
+       "address": "406 Victoria St, Darlinghurst NSW 2010",
+       "lat": -33.8809,
+       "lon": 151.2198
+      },
+      {
+       "name": "Bankstown Sports Club",
+       "address": "8 Greenfield Pde, Bankstown NSW 2200",
+       "lat": -33.92,
+       "lon": 151.0339
+      },
+      {
+       "name": "Canterbury League Club",
+       "address": "Gladstone St, Belmore NSW 2192",
+       "lat": -33.9186,
+       "lon": 151.0875
+      }
+     ]
+    },
+    {
+     "type": "stop",
+     "block": [
+      480,
+      600
+     ],
+     "id": "air:dom-20261208",
+     "kind": "event",
+     "name": "Sydney Airport domestic late arrivals",
+     "score": 54,
+     "exit": "21:15",
+     "start": "20:05",
+     "desc": "周二晚商务客多，公司付费比例较高，排队等客值得。",
+     "verified": true,
+     "address": "Sydney Domestic Airport T2/T3, Mascot NSW 2020",
+     "lat": -33.933,
+     "lon": 151.18,
+     "size": 4000,
+     "age_lo": 22,
+     "age_hi": 65,
+     "wait": "机场T2/T3出租车候车区",
+     "drive_min": 20,
+     "drive_from": null,
+     "url": "https://www.sydneyairport.com.au/flights"
+    },
+    {
+     "type": "quiet",
+     "block": [
+      600,
       900
      ],
      "until": null,
      "next": null,
      "nearby": [
       {
-       "name": "Four Seasons Hotel Sydney",
-       "address": "199 George St, Sydney NSW 2000",
-       "lat": -33.8617,
-       "lon": 151.2076
+       "name": "The Star Sydney",
+       "address": "80 Pyrmont St, Pyrmont NSW 2009",
+       "lat": -33.8687,
+       "lon": 151.1956
       },
       {
-       "name": "Hilton Sydney",
-       "address": "488 George St, Sydney NSW 2000",
-       "lat": -33.8718,
-       "lon": 151.2076
+       "name": "Crown Sydney",
+       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
+       "lat": -33.8624,
+       "lon": 151.2011
       },
       {
-       "name": "InterContinental Sydney",
-       "address": "117 Macquarie St, Sydney NSW 2000",
-       "lat": -33.8629,
-       "lon": 151.2124
+       "name": "Bankstown Sports Club",
+       "address": "8 Greenfield Pde, Bankstown NSW 2200",
+       "lat": -33.92,
+       "lon": 151.0339
       }
      ]
     }
