@@ -22,13 +22,6 @@ TABLE = parse_areas(AREAS_JSON)
 W = load_weights(ROOT / "weights.json")
 S = load_strings(ROOT / "site" / "strings.json")
 
-OFFICE = {"id": "kpmg-barangaroo", "name": "KPMG Barangaroo", "address": "Tower 3, 300 Barangaroo Ave, Barangaroo NSW 2000",
-          "area": "Barangaroo", "lat": -33.8622, "lon": 151.2016, "staff": 3000, "cabcharge": 1.0, "median_age": 40,
-          "age_lo": 25, "age_hi": 55, "spend": 0.7, "normal_finish": "17:30", "late_finish": "20:30",
-          "wait": "Barangaroo Ave rank", "desc": "Big accounting firm, about 3,000 staff. Many use Cabcharge.",
-          "source_url": "https://kpmg.com/au/en/home/contacts/offices.html"}
-
-
 def cand(**kw) -> Candidate:
     base = dict(id="x", kind="event", name="X", venue="V", address="A", area="CBD",
                 lat=-33.8688, lon=151.2093, source_url="https://example.com")

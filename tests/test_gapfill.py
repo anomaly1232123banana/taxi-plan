@@ -4,7 +4,7 @@ import unittest
 from datetime import date, datetime
 
 from taxi.claude import ClaudeError
-from taxi.gapfill import event_to_candidate, gapfill, gapfill_prompt, validate_disruption, validate_event
+from taxi.gapfill import event_to_candidate, gapfill, gapfill_prompt, page_check, validate_disruption, validate_event, verify_event
 from taxi.model import SYD, working_days
 from tests.helpers import TABLE, W, cand
 
@@ -50,6 +50,64 @@ class GapfillTests(unittest.TestCase):
         for s in ("Sydney Opera House", "https://www.sydneyoperahouse.com/whats-on", "2026-11-24", "at most 8",
                   "Opera House | 2026-11-24", "Pyrmont", "English", "source_url", "trackwork"):
             self.assertIn(s, p)
+
+    def test_prompt_asks_for_web_search_beyond_the_venue_list(self):
+        p = gapfill_prompt([{"name": "X", "what_on_url": "https://x.test"}], DAYS, [], ["CBD"], 8, "English")
+        self.assertIn("Google", p)
+        self.assertIn("at most 8", p)
+
+    def test_page_check(self):
+        ev = dict(GOOD, name="Medical Congress 2026", date="2026-11-24")
+        pad = "<p>" + "Plenary sessions, speakers and registration details. " * 8 + "</p>"
+        page = lambda body: (lambda url: f"<html><script>var x='24 November'</script><body>{body}{pad}</body></html>")
+        ok = ("<h1>Medical Congress 2026</h1><p>Tue 24 Nov at ICC Sydney</p>",
+              "<h1>Medical &amp; Congress 2026</h1><p>November 24th</p>",
+              "<h1>Medical Congress 2026</h1><p>23-25 November</p>",
+              "<h1>Medical Congress 2026</h1><p>2026-11-24</p>")
+        for body in ok:
+            self.assertIs(page_check(page(body), ev), True, body)
+        bad = ("<h1>Medical Congress 2026</h1><p>Wed 25 November</p>",   # wrong date
+               "<h1>Gardening Expo</h1><p>24 November</p>")             # wrong event; the date inside <script> must not count
+        for body in bad:
+            self.assertIs(page_check(page(body), ev), False, body)
+
+    def test_page_check_reads_structured_data(self):
+        ev = dict(GOOD, name="Medical Congress 2026", date="2026-11-24")
+        ld = '<script type="application/ld+json">{"@type":"Event","name":"Medical Congress 2026","startDate":"2026-11-24T09:00"}</script>'
+        self.assertIs(page_check(lambda u: "<html><body><div id=app></div>" + ld + "</body></html>", ev), True)
+        meta = '<meta property="og:title" content="Medical Congress 2026"><time datetime="2026-11-24T09:00"></time>'
+        self.assertIs(page_check(lambda u: "<html>" + meta + "</html>", ev), True)
+
+    def test_page_check_unreadable_is_none_and_retries_once(self):
+        ev = dict(GOOD, name="Medical Congress 2026", date="2026-11-24")
+        self.assertIsNone(page_check(lambda u: "<html><div id=app></div></html>", ev))  # JS shell
+        calls = []
+
+        def flaky(url):
+            calls.append(url)
+            if len(calls) == 1:
+                raise OSError("reset")
+            return "<h1>Medical Congress 2026</h1> 24 November " + "x " * 200
+        self.assertIs(page_check(flaky, ev), True)
+        self.assertEqual(len(calls), 2)
+
+        def down(url):
+            raise OSError("down")
+        self.assertIsNone(page_check(down, ev))
+
+    def test_verify_event_falls_back_on_evidence_only_when_unreadable(self):
+        shell = lambda u: "<html><div id=app></div></html>"
+        good = dict(GOOD, evidence="Medical Congress, ICC Sydney - Tuesday 24 November 2026")
+        self.assertTrue(verify_event(shell, good))
+        self.assertFalse(verify_event(shell, dict(GOOD)))  # no quote
+        self.assertFalse(verify_event(shell, dict(GOOD, evidence="Medical Congress, Tuesday 1 December")))  # quote lacks the date
+        contradicting = lambda u: "<h1>Medical Congress</h1><p>Friday 27 November</p>" + "x " * 200
+        self.assertFalse(verify_event(contradicting, good))  # a readable page that disagrees wins over the quote
+
+    def test_unverified_event_dropped(self):
+        cands, _, _ = gapfill(fake(reply([GOOD])), VENUES, DAYS, [], TABLE, empty(), TODAY, W, "English",
+                                       alive=lambda u: True, verify=lambda ev: False)
+        self.assertEqual(cands, [])
 
     def test_valid_event(self):
         (cands, dis, status), cache = run(fake(reply([GOOD])))

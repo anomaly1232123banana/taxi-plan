@@ -26,7 +26,7 @@ Success means he opens one bookmark at home, in the car or parked at a rank, and
 - G3. A **plan for each day** in roughly 2-hour blocks from 12 pm to 3 am. It picks the best place for each block, makes sure he can actually drive from one stop to the next in time, and shows **quiet** blocks honestly.
 - G4. Sources covered:
   - big events (concerts, sport, theatre, opera, festivals, conferences, races)
-  - **office finish times at companies that use Cabcharge heavily** (KPMG-style firms)
+  - ~~office finish times at companies that use Cabcharge heavily~~ (removed 2026-12-03: the driver already knows these)
   - **cruise ships**
   - **hotels**
   - **casinos** (The Star, Crown)
@@ -62,7 +62,7 @@ Success means he opens one bookmark at home, in the car or parked at a rank, and
 - Runs on the owner's Windows 11 laptop. Installed: Python 3.13, Node, git and Claude Code CLI 2.1.x. Not installed: the GitHub CLI (`gh`).
 - AI work uses **Claude Code headless (`claude -p`) on the owner's Claude subscription**, with **Sonnet** for the daily scan.
 - Hosting is **GitHub Pages**, which is free. The site, and therefore the repo, is public, so the repo must not contain personal details (no names, phone numbers or home address).
-- The owner will need to create a free GitHub account and a free **Ticketmaster developer key**. The build should walk them through both.
+- The owner will need to create a free GitHub account. No event API key is needed: events come from free public listings (2026-12-03: Ticketmaster dropped, no key available).
 - One scan a day at **10:00 am Sydney time**, started by Windows Task Scheduler.
 - All times are in **Australia/Sydney** time, including daylight saving.
 
@@ -96,13 +96,13 @@ Sources:
 
 | Source | Type | Where it comes from |
 |---|---|---|
-| Ticketmaster Discovery API | live feed (free key) | concerts, sport, theatre in the Sydney area |
+| Songkick Sydney listings | live, no key (schema.org data on the public page) | concerts at every Sydney venue, with venue coordinates |
+| Austadiums Sydney events | live, no key (public page) | stadium and arena sport and concerts |
 | Cruise schedule | live | Port Authority NSW published schedule |
 | Race days | live | Racing NSW calendar (Randwick, Rosehill, etc.) |
 | Weather (rain) | live | a free forecast with no key needed (e.g. Open-Meteo) |
 | Trackwork and strikes | live | Transport for NSW planned trackwork pages |
-| Major venues not on Ticketmaster | Claude gap-fill | Opera House, ICC Sydney, theatres |
-| Cabcharge offices | **fixed list** | researched once at build time: company, address, rough staff count, how heavily they use Cabcharge, normal and late finish times, weekdays only |
+| Everything the listings miss | Claude gap-fill with web search, each event checked against its source page | Opera House, ICC Sydney, theatres, festivals, conferences |
 | Hotels, casinos, RSL clubs, private hospitals | **fixed list** | researched once: name, address, area, busy times; used as steady spots and fallbacks |
 | Drive times | **fixed table** | about 15 areas (CBD, Barangaroo, Darling Harbour, Circular Quay/The Rocks, Moore Park, Randwick, Olympic Park, Parramatta, Rosehill, North Sydney, Chatswood, Macquarie Park, Rooty Hill, Canterbury, Pyrmont), with a peak-hour multiplier (4–7 pm, roughly ×1.5) and a late-night one (after 9 pm, roughly ×0.8) |
 

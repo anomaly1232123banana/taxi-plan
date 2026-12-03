@@ -1,14 +1,13 @@
 import json
 import re
 from itertools import combinations
-from datetime import date
 from pathlib import Path
 from typing import Any
 
 from taxi.model import shift_minute
 
-WEIGHT_KEYS = ("points", "age_curve", "size", "late", "boost", "rain", "plan", "office",
-               "ticketmaster", "claude", "cache_keep_days")
+WEIGHT_KEYS = ("points", "age_curve", "size", "late", "boost", "rain", "plan",
+               "events", "claude", "cache_keep_days")
 STEADY_KINDS = ("hotel", "casino", "club", "hospital")
 VENUE_KINDS = ("venue", "racecourse")
 
@@ -119,18 +118,6 @@ def load_areas(path) -> dict:
     return parse_areas(load_json(path))
 
 
-def _office_problems(r) -> list[str]:
-    checks = {"name": _str(r.get("name")), "address": _str(r.get("address")), "lat/lon": _geo(r),
-              "staff": _int(r.get("staff"), 100, 20000), "cabcharge": _num(r.get("cabcharge"), 0, 1),
-              "median_age": _num(r.get("median_age"), 18, 70), "age_lo": _int(r.get("age_lo"), 0, 100),
-              "age_hi": _int(r.get("age_hi"), 0, 100), "spend": _num(r.get("spend"), 0, 1),
-              "normal_finish": _hm(r.get("normal_finish")) and "16:30" <= r["normal_finish"] <= "18:59",
-              "late_finish": _hm(r.get("late_finish")) and "19:30" <= r["late_finish"] <= "22:30",
-              "wait": isinstance(r.get("wait"), str), "desc": _str(r.get("desc"), 160),
-              "source_url": _url(r.get("source_url"))}
-    return [k for k, ok in checks.items() if not ok]
-
-
 def _steady_problems(r) -> list[str]:
     busy = r.get("busy")
     checks = {"kind": r.get("kind") in STEADY_KINDS, "name": _str(r.get("name")), "address": _str(r.get("address")),
@@ -146,26 +133,12 @@ def _venue_problems(r) -> list[str]:
     return [k for k, ok in checks.items() if not ok]
 
 
-def load_offices(path, area_names: set[str]) -> list[dict]:
-    return _load_list(path, "offices", _office_problems, area_names)
-
-
 def load_steady(path, area_names: set[str]) -> list[dict]:
     return _load_list(path, "places", _steady_problems, area_names)
 
 
 def load_venues(path, area_names: set[str]) -> list[dict]:
     return _load_list(path, "venues", _venue_problems, area_names, id_key="name")
-
-
-def load_holidays(path) -> frozenset[date]:
-    fname = Path(path).name
-    obj = load_json(path)
-    _check_header(obj, fname)
-    try:
-        return frozenset(date.fromisoformat(d) for d in obj["dates"])
-    except (KeyError, TypeError, ValueError) as e:
-        raise DataError(f"{fname}: \"dates\" must be a list of YYYY-MM-DD") from e
 
 
 def load_weights(path) -> dict:

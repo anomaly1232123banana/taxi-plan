@@ -4,9 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from taxi.data import (DataError, load_areas, load_offices, load_steady, load_venues, load_weights,
-                       parse_areas)
-from tests.helpers import AREAS_JSON, OFFICE, ROOT, S, TABLE, W
+from taxi.data import DataError, load_areas, load_steady, load_venues, load_weights, parse_areas
+from tests.helpers import AREAS_JSON, ROOT, S, TABLE, W
 
 AREAS = set(TABLE["areas"])
 STEADY = {"id": "star", "kind": "casino", "name": "The Star", "address": "80 Pyrmont St", "area": "Pyrmont",
@@ -54,22 +53,6 @@ class TestData(unittest.TestCase):
             with self.assertRaises(DataError):
                 parse_areas(bad)
 
-    def test_office_bad_area(self):
-        p = self.write(self.wrap("offices", [dict(OFFICE, area="Bondi")]))
-        with self.assertRaises(DataError) as e:
-            load_offices(p, AREAS)
-        self.assertIn("kpmg-barangaroo", str(e.exception))
-
-    def test_office_ok(self):
-        p = self.write(self.wrap("offices", [OFFICE]), "offices.json")
-        self.assertEqual(load_offices(p, AREAS)[0]["staff"], 3000)
-
-    def test_office_bad_values(self):
-        for bad in (dict(OFFICE, staff=50), dict(OFFICE, normal_finish="15:00"), dict(OFFICE, late_finish="23:30"),
-                    dict(OFFICE, desc="x" * 161), dict(OFFICE, source_url="ftp://x")):
-            with self.assertRaises(DataError, msg=bad):
-                load_offices(self.write(self.wrap("offices", [bad])), AREAS)
-
     def test_steady_bad_kind(self):
         with self.assertRaises(DataError):
             load_steady(self.write(self.wrap("places", [dict(STEADY, kind="pub")])), AREAS)
@@ -89,14 +72,14 @@ class TestData(unittest.TestCase):
             load_venues(self.write(self.wrap("venues", [dict(VENUE, kind="pub")])), AREAS)
 
     def test_not_marked_estimate(self):
-        p = self.write(dict(self.wrap("offices", [OFFICE]), estimate=False))
+        p = self.write(dict(self.wrap("places", [STEADY]), estimate=False))
         with self.assertRaises(DataError):
-            load_offices(p, AREAS)
+            load_steady(p, AREAS)
 
     def test_real_weights_and_strings(self):
         self.assertEqual(sum(W["points"].values()), 100)
         self.assertEqual(W["plan"]["big_threshold"], 40)
-        for k in ("go_now", "free_until", "exit_office", "office_late", "_prompt_language", "am", "pm", "days", "months"):
+        for k in ("go_now", "free_until", "_prompt_language", "am", "pm", "days", "months"):
             self.assertIn(k, S)
 
     def test_weights_rules(self):
@@ -111,7 +94,6 @@ class TestData(unittest.TestCase):
     def test_real_data_files_load(self):
         t = load_areas(ROOT / "data" / "areas.json")
         names = set(t["areas"])
-        self.assertTrue(load_offices(ROOT / "data" / "offices.json", names))
         self.assertTrue(load_steady(ROOT / "data" / "steady.json", names))
         self.assertTrue(load_venues(ROOT / "data" / "gapfill_venues.json", names))
 

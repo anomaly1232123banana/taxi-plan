@@ -12,7 +12,7 @@ SHIFT_END = 900
 @dataclass
 class Candidate:
     id: str
-    kind: str  # "event" | "race" | "office"
+    kind: str  # "event" | "race"
     name: str
     venue: str
     address: str

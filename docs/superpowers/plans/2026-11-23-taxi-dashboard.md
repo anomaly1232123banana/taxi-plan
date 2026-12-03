@@ -1039,9 +1039,9 @@ git push -u origin main
 A browser window opens to sign in to GitHub; approve it. The credential is stored in Windows Credential Manager, so the daily scan pushes without asking again. Expected: `branch 'main' set up to track 'origin/main'`.
 
 - [ ] **Step 3: Turn on Pages** — repo → Settings → Pages → Build and deployment → Source: **GitHub Actions**. Then repo → Actions → "pages" → Run workflow. Expected: a green run and the site at `https://<username>.github.io/taxi-plan/` (showing the sample plan with a red "Old plan" stamp).
-- [ ] **Step 4: Ticketmaster key** — sign up at `https://developer.ticketmaster.com/` → My Apps → the default app → copy the **Consumer Key**. `Copy-Item secrets.example.json secrets.json` and paste the key as `"ticketmaster_key"` (this file is gitignored; check with `git status` that it is not listed).
+- [ ] **Step 4: Secrets file** — `Copy-Item secrets.example.json secrets.json` (this file is gitignored; check with `git status` that it is not listed). No event API key is needed (2026-12-03: Ticketmaster replaced by the keyless Songkick and Austadiums listings).
 - [ ] **Step 5: Claude token for unattended runs** — run `claude setup-token`, sign in, and paste the printed token into `secrets.json` as `"claude_oauth_token"`. (Scheduled runs cannot open a sign-in window; the CLI recommends this token for unattended jobs.)
-- [ ] **Step 6: First live scan** — `python -m pip install -r requirements.txt`, then `python scan.py --no-publish`. Expected: exit code 0; `logs/scan.log` shows `ticketmaster: ok, <n> candidates` with n > 0 and every source `ok`; `site/plan.json` has `"status": "ok"`. If any line says `error`, send `logs/scan.log` to the developer before continuing.
+- [ ] **Step 6: First live scan** — `python -m pip install -r requirements.txt`, then `python scan.py --no-publish`. Expected: exit code 0; `logs/scan.log` shows `songkick: ok, <n> candidates` and `austadiums: ok, <n> candidates` with n > 0 and every source `ok`; `site/plan.json` has `"status": "ok"`. If any line says `error`, send `logs/scan.log` to the developer before continuing.
 - [ ] **Step 7: Schedule 10:00 daily, catching up after a missed start** — check `Get-TimeZone` shows `AUS Eastern Standard Time` (the trigger uses the laptop's clock), then:
 
 ```powershell

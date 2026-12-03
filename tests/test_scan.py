@@ -11,12 +11,14 @@ from scan import load_secrets, main, run
 from taxi.claude import ClaudeError
 from taxi.model import SYD
 from taxi.net import SourceError
-from tests.helpers import AREAS_JSON, OFFICE, ROOT, assert_covers
+from tests.helpers import AREAS_JSON, ROOT, assert_covers
 
 NOW = datetime(2026, 11, 23, 10, 0, tzinfo=SYD)
 HDR = {"estimate": True, "researched": "2026-11-23"}
-EST = [{"id": "tm:Z1", "median_age": 45, "age_lo": 35, "age_hi": 60, "size": 18000, "pays": 0.05, "spend": 0.6,
-        "exit": "22:45", "wait": "Olympic Blvd rank", "desc": "Rock concert."}]
+EST = [{"id": "sk:1001", "median_age": 45, "age_lo": 35, "age_hi": 60, "size": 18000, "pays": 0.05, "spend": 0.6,
+        "exit": "22:45", "wait": "Olympic Blvd rank", "desc": "Rock concert."},
+       {"id": "au:sport-501", "median_age": 35, "age_lo": 18, "age_hi": 60, "size": 25000, "pays": 0.02, "spend": 0.4,
+        "exit": "21:45", "wait": "Driver Ave rank", "desc": "Football match."}]
 
 
 def fx(name):
@@ -30,7 +32,6 @@ def wjson(path, obj):
 
 def make_root(tmp: Path) -> Path:
     wjson(tmp / "data" / "areas.json", AREAS_JSON)
-    wjson(tmp / "data" / "offices.json", HDR | {"offices": [OFFICE]})
     place = {"kind": "hotel", "area": "CBD", "lat": -33.8688, "lon": 151.2093, "busy": [["18:00", "23:00"]], "wait": "Front rank"}
     wjson(tmp / "data" / "steady.json", HDR | {"places": [
         place | {"id": "h1", "name": "Hotel One", "address": "1 George St, Sydney NSW 2000"},
@@ -38,25 +39,26 @@ def make_root(tmp: Path) -> Path:
     wjson(tmp / "data" / "gapfill_venues.json", HDR | {"venues": [
         {"name": "ICC Sydney", "kind": "venue", "area": "Pyrmont", "address": "14 Darling Dr, Sydney NSW 2000",
          "what_on_url": "https://www.iccsydney.com.au/whats-on"}]})
-    shutil.copy(ROOT / "data" / "holidays.json", tmp / "data" / "holidays.json")
     shutil.copy(ROOT / "weights.json", tmp / "weights.json")
     (tmp / "site").mkdir(exist_ok=True)
     shutil.copy(ROOT / "site" / "strings.json", tmp / "site" / "strings.json")
-    wjson(tmp / "secrets.json", {"ticketmaster_key": "SECRETKEY123"})
+    wjson(tmp / "secrets.json", {"claude_oauth_token": "SECRETKEY123"})
     return tmp
 
 
 def get(url):
-    if "ticketmaster" in url:
-        return fx("tm_page.json")
+    if "songkick" in url:
+        return fx("songkick.html")
+    if "austadiums" in url:
+        return fx("austadiums.html")
     if "open-meteo" in url:
         return fx("weather_dry.json")
     raise AssertionError("unexpected url " + url)
 
 
-def bad_tm(url):
-    if "ticketmaster" in url:
-        raise SourceError("app.ticketmaster.com: HTTP 500")
+def bad_songkick(url):
+    if "songkick" in url:
+        raise SourceError("www.songkick.com: HTTP 500")
     return get(url)
 
 
@@ -86,13 +88,12 @@ class TestScan(unittest.TestCase):
         plan = self.scan()
         self.assertEqual(plan["status"], "ok")
         self.assertEqual([d["date"] for d in plan["days"]], ["2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27"])
-        z = next(s for s in stops(plan, "2026-11-25") if s["id"] == "tm:Z1")
+        z = next(s for s in stops(plan, "2026-11-25") if s["id"] == "sk:1001")
         self.assertEqual((z["score"], z["block"]), (62, [600, 720]))
-        self.assertEqual([s["id"] for s in stops(plan, "2026-11-23")],
-                         ["office:kpmg-barangaroo:normal:2026-11-23",
-                          "office:kpmg-barangaroo:late:2026-11-23"])
+        self.assertEqual(stops(plan, "2026-11-23"), [])  # no event that day; office and cruise stops are gone
+        self.assertFalse(any(s["kind"] in ("office", "cruise") for d in plan["days"] for s in stops(plan, d["date"])))
         self.assertEqual(json.loads((self.root / "site" / "plan.json").read_text("utf-8")), plan)
-        self.assertIn("tm:Z1", json.loads((self.root / "cache" / "estimates.json").read_text("utf-8"))["estimates"])
+        self.assertIn("sk:1001", json.loads((self.root / "cache" / "estimates.json").read_text("utf-8"))["estimates"])
         self.pub.assert_called_once()
         self.assertNotIn("SECRETKEY123", json.dumps(plan))
         for d in plan["days"]:
@@ -107,11 +108,12 @@ class TestScan(unittest.TestCase):
                     for k in ("exit", "address", "drive_min", "name", "score", "block"):
                         self.assertIsNotNone(e[k], k)
 
-    def test_ticketmaster_failure_is_partial(self):
-        plan = self.scan(get_text=bad_tm)
+    def test_feed_failure_is_partial_and_other_feed_still_used(self):
+        plan = self.scan(get_text=bad_songkick)
         self.assertEqual(plan["status"], "partial")
-        self.assertTrue(plan["sources"]["ticketmaster"].startswith("error"))
+        self.assertTrue(plan["sources"]["songkick"].startswith("error"))
         self.assertEqual(len(plan["days"]), 5)
+        self.assertIn("au:sport-501", json.loads((self.root / "cache" / "estimates.json").read_text("utf-8"))["estimates"])
 
     def test_claude_failure_marks_partial(self):
         def broken(prompt, args, timeout):
@@ -119,24 +121,24 @@ class TestScan(unittest.TestCase):
         plan = self.scan(call_claude=broken)
         self.assertEqual(plan["status"], "partial")
         self.assertTrue(plan["sources"]["estimate"].startswith("error"))
-        self.assertIn("office:kpmg-barangaroo:normal:2026-11-23", [s["id"] for s in stops(plan, "2026-11-23")])
-        self.assertNotIn("tm:Z1", [s["id"] for d in plan["days"] for s in stops(plan, d["date"])])
+        self.assertEqual(len(plan["days"]), 5)  # the plan is still written without events
+        self.assertNotIn("sk:1001", [s["id"] for d in plan["days"] for s in stops(plan, d["date"])])
 
     def test_estimate_exception_marks_partial_and_hides_key(self):
-        boom = Mock(side_effect=ValueError("boom https://app.ticketmaster.com/x?apikey=SECRETKEY123"))
+        boom = Mock(side_effect=ValueError("boom https://api.example.com/x?apikey=SECRETKEY123"))
         with patch("taxi.estimate.estimate_events", boom):
             plan = self.scan()
         self.assertEqual(plan["status"], "partial")
         self.assertTrue(plan["sources"]["estimate"].startswith("error: boom"))
         self.assertNotIn("SECRETKEY123", json.dumps(plan))
-        self.assertIn("office:kpmg-barangaroo:normal:2026-11-23", [s["id"] for s in stops(plan, "2026-11-23")])
+        self.assertEqual(len(plan["days"]), 5)  # the plan is still written without events
 
     def test_gapfill_exception_marks_partial(self):
         with patch("taxi.gapfill.gapfill", Mock(side_effect=RuntimeError("gf broke"))):
             plan = self.scan()
         self.assertEqual(plan["status"], "partial")
         self.assertEqual(plan["sources"]["gapfill"], "error: gf broke")
-        self.assertIn("tm:Z1", [s["id"] for s in stops(plan, "2026-11-25")])
+        self.assertIn("sk:1001", [s["id"] for s in stops(plan, "2026-11-25")])
 
     def test_weather_error_alone_stays_ok(self):
         def no_weather(url):
@@ -167,11 +169,33 @@ class TestScan(unittest.TestCase):
         self.assertEqual(plan["status"], "partial")
         self.assertEqual(plan["sources"]["estimate"], "skipped")
 
-    def test_no_ticketmaster_key(self):
-        wjson(self.root / "secrets.json", {})
-        with patch.dict(os.environ, {"TICKETMASTER_KEY": ""}):
-            plan = self.scan()
-        self.assertEqual(plan["sources"]["ticketmaster"], "error: no Ticketmaster key")
+    def test_web_events_need_source_page_confirmation(self):
+        from tests.test_gapfill import GOOD
+        ev = dict(GOOD, date="2026-11-25", start="19:00", exit="22:30", source_url="https://events.test/x")
+        reply = {"events": [ev], "disruptions": []}
+
+        def claude_reply(prompt, args, timeout):
+            return json.dumps(reply) if "WebSearch,WebFetch" in args else json.dumps(EST)
+
+        def pages(body):
+            return lambda url: body if url == ev["source_url"] else get(url)
+        with patch("taxi.net.url_alive", return_value=True):
+            real = self.scan(call_claude=claude_reply, get_text=pages("<h1>Medical Congress</h1><p>25 November</p>"))
+            self.setUp()  # fresh root: the first run cached its result for the day
+            fake_page = self.scan(call_claude=claude_reply, get_text=pages("<h1>Something else</h1>"))
+        ids = lambda p: [s["id"] for s in stops(p, "2026-11-25")]
+        self.assertTrue(any(i.startswith("gf:") for i in ids(real)))
+        self.assertFalse(any(i.startswith("gf:") for i in ids(fake_page)))
+
+    def test_gapfill_asks_for_web_search_of_big_events(self):
+        prompts = []
+
+        def spy(prompt, args, timeout):
+            prompts.append(prompt)
+            return fake_claude(prompt, args, timeout)
+        self.scan(call_claude=spy)
+        gf = next(p for p in prompts if "biggest events in Sydney" in p)
+        self.assertIn("Afterpay Arena | 2026-11-25", gf)  # feed events are passed on as already known
 
     def test_fatal_keeps_old_plan(self):
         (self.root / "site" / "plan.json").write_text('{"old": true}', encoding="utf-8")
@@ -186,7 +210,7 @@ class TestScan(unittest.TestCase):
         with patch("taxi.net.get_text", get):
             self.assertEqual(main(["--root", str(self.root), "--no-claude", "--no-publish"]), 0)
         log = (self.root / "logs" / "scan.log").read_text("utf-8")
-        for s in ("ticketmaster: ok", "offices: ok", "weather: ok"):
+        for s in ("songkick: ok", "austadiums: ok", "weather: ok"):
             self.assertIn(s, log)
         self.assertNotIn("SECRETKEY123", log)
 
@@ -236,12 +260,12 @@ class TestScan(unittest.TestCase):
         self.assertEqual(self.scan()["schema"], 1)
 
     def test_secrets_bom_and_unparsable_warning(self):
-        (self.root / "secrets.json").write_bytes(b"\xef\xbb\xbf" + json.dumps({"ticketmaster_key": "BOMKEY"}).encode())
-        with patch.dict(os.environ, {"TICKETMASTER_KEY": ""}):
-            self.assertEqual(load_secrets(self.root)["ticketmaster_key"], "BOMKEY")
+        (self.root / "secrets.json").write_bytes(b"\xef\xbb\xbf" + json.dumps({"claude_oauth_token": "BOMKEY"}).encode())
+        with patch.dict(os.environ, {"CLAUDE_CODE_OAUTH_TOKEN": ""}):
+            self.assertEqual(load_secrets(self.root)["claude_oauth_token"], "BOMKEY")
             (self.root / "secrets.json").write_text("{not json", encoding="utf-8")
             with self.assertLogs("scan", "WARNING"):
-                self.assertEqual(load_secrets(self.root)["ticketmaster_key"], "")
+                self.assertEqual(load_secrets(self.root)["claude_oauth_token"], "")
 
     def test_cache_prune_failure_does_not_stop_scan(self):
         with patch("taxi.cache.prune", Mock(side_effect=KeyError("event"))):
@@ -258,14 +282,11 @@ class TestScan(unittest.TestCase):
         self.assertTrue((self.root / "site" / "plan.json").exists())
 
     def test_load_secrets_env_override(self):
-        with patch.dict(os.environ, {"TICKETMASTER_KEY": "ENVKEY"}):
-            s = load_secrets(self.root)
-        self.assertEqual(s["ticketmaster_key"], "ENVKEY")
-        with patch.dict(os.environ, {"TICKETMASTER_KEY": "", "CLAUDE_CODE_OAUTH_TOKEN": ""}):
-            s = load_secrets(self.root)
-        self.assertEqual((s["ticketmaster_key"], s["claude_oauth_token"]), ("SECRETKEY123", ""))
-        with patch.dict(os.environ, {"TICKETMASTER_KEY": ""}):
-            self.assertEqual(load_secrets(self.root / "nowhere")["ticketmaster_key"], "")
+        with patch.dict(os.environ, {"CLAUDE_CODE_OAUTH_TOKEN": "ENVKEY"}):
+            self.assertEqual(load_secrets(self.root), {"claude_oauth_token": "ENVKEY"})
+        with patch.dict(os.environ, {"CLAUDE_CODE_OAUTH_TOKEN": ""}):
+            self.assertEqual(load_secrets(self.root), {"claude_oauth_token": "SECRETKEY123"})
+            self.assertEqual(load_secrets(self.root / "nowhere"), {"claude_oauth_token": ""})
 
 
 if __name__ == "__main__":

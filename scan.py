@@ -11,13 +11,13 @@ from pathlib import Path
 from taxi import cache as cache_mod, claude, data, estimate as est_mod, gapfill as gf_mod, net, plan as planner, publish as pub_mod
 from taxi.model import SYD, shift_date, shift_slot, working_days
 from taxi.score import score_candidate
-from taxi.sources import offices as office_src, ticketmaster, weather
+from taxi.sources import events, weather
 
 log = logging.getLogger("scan")
 
 ERR_MAX = 120
 LOG_FILE = "scan.log"
-SECRET_ENV = {"ticketmaster_key": "TICKETMASTER_KEY", "claude_oauth_token": "CLAUDE_CODE_OAUTH_TOKEN"}
+SECRET_ENV = {"claude_oauth_token": "CLAUDE_CODE_OAUTH_TOKEN"}
 
 
 def load_secrets(root: Path) -> dict:
@@ -33,7 +33,7 @@ def load_secrets(root: Path) -> dict:
 
 
 def _err(e: Exception) -> str:
-    return "error: " + net.clean(str(e))[:ERR_MAX]  # strips URL query strings (API key) and local paths
+    return "error: " + net.clean(str(e))[:ERR_MAX]  # strips URL query strings and local paths
 
 
 def drop_sunday_shift(cands):
@@ -54,10 +54,8 @@ def run(now: datetime, root: Path, get_text=None, call_claude=None, publish_fn=N
     S = data.load_strings(root / "site" / "strings.json")
     t = data.load_areas(root / "data" / "areas.json")
     areas = set(t["areas"])
-    office_rows = data.load_offices(root / "data" / "offices.json", areas)
     steady = data.load_steady(root / "data" / "steady.json", areas)
     venues = data.load_venues(root / "data" / "gapfill_venues.json", areas)
-    holidays = data.load_holidays(root / "data" / "holidays.json")
     today = shift_date(now)  # a scan at 01:30 still serves the shift that began the day before
     days = working_days(today)
     cache_path = root / "cache" / "estimates.json"
@@ -76,13 +74,8 @@ def run(now: datetime, root: Path, get_text=None, call_claude=None, publish_fn=N
             results[name], sources[name] = [], _err(e)
             log.warning("%s: %s", name, sources[name])
 
-    def tm():
-        if not secrets["ticketmaster_key"]:
-            raise RuntimeError("no Ticketmaster key")
-        return ticketmaster.to_candidates(ticketmaster.fetch_events(secrets["ticketmaster_key"], days, get_text, w), t, w)
-
-    collect("ticketmaster", tm)
-    collect("offices", lambda: office_src.office_candidates(office_rows, days, w, S, holidays))
+    collect("songkick", lambda: events.fetch_songkick(get_text, days, w))
+    collect("austadiums", lambda: events.fetch_austadiums(get_text, days, w))
     collect("weather", lambda: weather.fetch_rain(get_text, w))
     rain = results["weather"] or set()
 
@@ -92,16 +85,17 @@ def run(now: datetime, root: Path, get_text=None, call_claude=None, publish_fn=N
         gf_call = lambda p: call_claude(p, claude.claude_args(["WebSearch", "WebFetch"], cw["gapfill_max_turns"]),
                                         cw["gapfill_timeout_s"])
 
-    tm_cands = drop_sunday_shift(results["ticketmaster"])
+    ev_cands = drop_sunday_shift(events.to_candidates(results["songkick"] + results["austadiums"], days, t, w))
     try:
-        tm_est, sources["estimate"] = est_mod.estimate_events(tm_cands, cache, est_call, w, today, language)
+        ev_est, sources["estimate"] = est_mod.estimate_events(ev_cands, cache, est_call, w, today, language)
     except Exception as e:  # events without an estimate are dropped: scoring them would crash
-        tm_est, sources["estimate"] = [], _err(e)
+        ev_est, sources["estimate"] = [], _err(e)
         log.warning("estimate: %s", sources["estimate"])
-    log.info("estimate: %s, %d of %d events", sources["estimate"], len(tm_est), len(tm_cands))
+    log.info("estimate: %s, %d of %d events", sources["estimate"], len(ev_est), len(ev_cands))
     try:
-        gf_cands, disruptions, sources["gapfill"] = gf_mod.gapfill(gf_call, venues, days, tm_cands, t, cache, today, w,
-                                                                   language, net.url_alive)
+        gf_cands, disruptions, sources["gapfill"] = gf_mod.gapfill(gf_call, venues, days, ev_cands, t, cache, today, w,
+                                                                   language, net.url_alive,
+                                                                   verify=lambda ev: gf_mod.verify_event(get_text, ev))
     except Exception as e:
         gf_cands, disruptions, sources["gapfill"] = [], [], _err(e)
         log.warning("gapfill: %s", sources["gapfill"])
@@ -114,7 +108,7 @@ def run(now: datetime, root: Path, get_text=None, call_claude=None, publish_fn=N
         log.warning("estimate cache not pruned or saved: %s", net.clean(str(e)))
 
     by_day: dict[date, list] = {d: [] for d in days}
-    for c in tm_est + gf_cands + results["offices"]:
+    for c in ev_est + gf_cands:
         slot = shift_slot(c.exit)
         if slot and slot[0] in by_day:
             score_candidate(c, w, rain, disruptions)
@@ -122,7 +116,7 @@ def run(now: datetime, root: Path, get_text=None, call_claude=None, publish_fn=N
 
     sources = {k: net.clean(v)[:ERR_MAX] for k, v in sources.items()}
     # a weather error alone stays "ok": rain is only a score boost, a red header would cry wolf
-    healthy = (sources["ticketmaster"] == "ok" and sources["estimate"] == "ok"
+    healthy = (sources["songkick"] == "ok" and sources["austadiums"] == "ok" and sources["estimate"] == "ok"
                and not sources["gapfill"].startswith("error"))
     plan = {"schema": 1, "generated_at": now.isoformat(timespec="seconds"), "status": "ok" if healthy else "partial", "sources": sources,
             "days": [{"date": d.isoformat(), "entries": planner.plan_day(by_day[d], steady, t, w)} for d in days]}
