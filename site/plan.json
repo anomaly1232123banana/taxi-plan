@@ -1,33 +1,27 @@
 {
  "schema": 1,
- "generated_at": "2026-11-23T12:11:04+11:00",
- "status": "partial",
+ "generated_at": "2026-12-03T12:16:22+11:00",
+ "status": "ok",
  "sources": {
-  "ticketmaster": "error: no Ticketmaster key",
-  "offices": "ok",
+  "songkick": "ok",
+  "austadiums": "ok",
   "weather": "ok",
   "estimate": "ok",
   "gapfill": "cached"
  },
  "days": [
   {
-   "date": "2026-11-23",
+   "date": "2026-12-03",
    "entries": [
     {
      "type": "quiet",
      "block": [
       0,
-      240
+      900
      ],
-     "until": "17:09",
-     "next": "Westpac Group",
+     "until": null,
+     "next": null,
      "nearby": [
-      {
-       "name": "Crown Sydney",
-       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
-       "lat": -33.8624,
-       "lon": 151.2011
-      },
       {
        "name": "Four Seasons Hotel Sydney",
        "address": "199 George St, Sydney NSW 2000",
@@ -39,96 +33,82 @@
        "address": "488 George St, Sydney NSW 2000",
        "lat": -33.8718,
        "lon": 151.2076
+      },
+      {
+       "name": "InterContinental Sydney",
+       "address": "117 Macquarie St, Sydney NSW 2000",
+       "lat": -33.8629,
+       "lon": 151.2124
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "entries": [
+    {
+     "type": "quiet",
+     "block": [
+      0,
+      600
+     ],
+     "until": "22:17",
+     "next": "Boyz II Men",
+     "nearby": [
+      {
+       "name": "Strathfield Private Hospital",
+       "address": "3 Everton Rd, Strathfield NSW 2135",
+       "lat": -33.872,
+       "lon": 151.0976
+      },
+      {
+       "name": "Mounties",
+       "address": "254 Humphries Rd, Mount Pritchard NSW 2170",
+       "lat": -33.8972,
+       "lon": 150.9001
+      },
+      {
+       "name": "Parramatta Leagues Club",
+       "address": "15 O'Connell St, Parramatta NSW 2150",
+       "lat": -33.8066,
+       "lon": 151.0023
       }
      ]
     },
     {
      "type": "stop",
      "block": [
-      240,
-      360
+      600,
+      720
      ],
-     "id": "office:westpac-kent-st:normal:2026-11-23",
-     "kind": "office",
-     "name": "Westpac Group",
-     "score": 66,
-     "exit": "17:15",
-     "start": null,
-     "desc": "Major bank head office. Many staff use corporate taxi accounts.",
-     "address": "275 Kent St, Sydney NSW 2000",
-     "lat": -33.8659,
-     "lon": 151.2041,
-     "size": 5000,
+     "id": "gf:afterpay-arena-2026-12-04-boyz-ii-men",
+     "kind": "event",
+     "name": "Boyz II Men",
+     "score": 52,
+     "exit": "22:45",
+     "start": "19:00",
+     "desc": "R&B concert at the arena, with Bell Biv DeVoe opening at 7pm and Boyz II Men on at 9:15pm, so expect a big taxi rush from about 10:30pm.",
+     "address": "19 Edwin Flack Ave, Sydney Olympic Park NSW 2127",
+     "lat": -33.8474,
+     "lon": 151.0636,
+     "size": 9000,
      "age_lo": 28,
-     "age_hi": 60,
-     "wait": "Kent St kerb",
-     "drive_min": 6,
+     "age_hi": 58,
+     "wait": "Edwin Flack Ave taxi rank near Olympic Park station",
+     "drive_min": 28,
      "drive_from": null,
-     "url": "https://www.mirvac.com/office-and-industrial/Master-Office-Portfolio/nsw/275-kent-street"
-    },
-    {
-     "type": "stop",
-     "block": [
-      360,
-      480
-     ],
-     "id": "office:macquarie-group-elizabeth:normal:2026-11-23",
-     "kind": "office",
-     "name": "Macquarie Group",
-     "score": 65,
-     "exit": "18:00",
-     "start": null,
-     "desc": "Investment bank and asset manager head office. Bankers often take corporate taxis late.",
-     "address": "1 Elizabeth St, Sydney NSW 2000",
-     "lat": -33.8671,
-     "lon": 151.2127,
-     "size": 6000,
-     "age_lo": 25,
-     "age_hi": 58,
-     "wait": "Elizabeth St / Martin Place kerb",
-     "drive_min": 9,
-     "drive_from": "Westpac Group",
-     "url": "https://www.macquarie.com/"
-    },
-    {
-     "type": "stop",
-     "block": [
-      480,
-      600
-     ],
-     "id": "office:macquarie-group-elizabeth:late:2026-11-23",
-     "kind": "office",
-     "name": "Macquarie Group · late finish",
-     "score": 65,
-     "exit": "21:00",
-     "start": null,
-     "desc": "Investment bank and asset manager head office. Bankers often take corporate taxis late.",
-     "address": "1 Elizabeth St, Sydney NSW 2000",
-     "lat": -33.8671,
-     "lon": 151.2127,
-     "size": 1200,
-     "age_lo": 25,
-     "age_hi": 58,
-     "wait": "Elizabeth St / Martin Place kerb",
-     "drive_min": 5,
-     "drive_from": "Macquarie Group",
-     "url": "https://www.macquarie.com/"
+     "url": "https://afterpayarena.com.au/event/boyz-ii-men"
     },
     {
      "type": "quiet",
      "block": [
-      600,
+      720,
       900
      ],
      "until": null,
      "next": null,
      "nearby": [
-      {
-       "name": "Crown Sydney",
-       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
-       "lat": -33.8624,
-       "lon": 151.2011
-      },
       {
        "name": "The Star Sydney",
        "address": "80 Pyrmont St, Pyrmont NSW 2009",
@@ -136,33 +116,27 @@
        "lon": 151.1956
       },
       {
-       "name": "Four Seasons Hotel Sydney",
-       "address": "199 George St, Sydney NSW 2000",
-       "lat": -33.8617,
-       "lon": 151.2076
+       "name": "Crown Sydney",
+       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
+       "lat": -33.8624,
+       "lon": 151.2011
       }
      ]
     }
    ]
   },
   {
-   "date": "2026-11-24",
+   "date": "2026-12-05",
    "entries": [
     {
      "type": "quiet",
      "block": [
       0,
-      240
+      480
      ],
-     "until": "17:09",
-     "next": "Westpac Group",
+     "until": "21:25",
+     "next": "Hoodoo Gurus",
      "nearby": [
-      {
-       "name": "Crown Sydney",
-       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
-       "lat": -33.8624,
-       "lon": 151.2011
-      },
       {
        "name": "Four Seasons Hotel Sydney",
        "address": "199 George St, Sydney NSW 2000",
@@ -174,56 +148,14 @@
        "address": "488 George St, Sydney NSW 2000",
        "lat": -33.8718,
        "lon": 151.2076
+      },
+      {
+       "name": "InterContinental Sydney",
+       "address": "117 Macquarie St, Sydney NSW 2000",
+       "lat": -33.8629,
+       "lon": 151.2124
       }
      ]
-    },
-    {
-     "type": "stop",
-     "block": [
-      240,
-      360
-     ],
-     "id": "office:westpac-kent-st:normal:2026-11-24",
-     "kind": "office",
-     "name": "Westpac Group",
-     "score": 66,
-     "exit": "17:15",
-     "start": null,
-     "desc": "Major bank head office. Many staff use corporate taxi accounts.",
-     "address": "275 Kent St, Sydney NSW 2000",
-     "lat": -33.8659,
-     "lon": 151.2041,
-     "size": 5000,
-     "age_lo": 28,
-     "age_hi": 60,
-     "wait": "Kent St kerb",
-     "drive_min": 6,
-     "drive_from": null,
-     "url": "https://www.mirvac.com/office-and-industrial/Master-Office-Portfolio/nsw/275-kent-street"
-    },
-    {
-     "type": "stop",
-     "block": [
-      360,
-      480
-     ],
-     "id": "office:macquarie-group-elizabeth:normal:2026-11-24",
-     "kind": "office",
-     "name": "Macquarie Group",
-     "score": 65,
-     "exit": "18:00",
-     "start": null,
-     "desc": "Investment bank and asset manager head office. Bankers often take corporate taxis late.",
-     "address": "1 Elizabeth St, Sydney NSW 2000",
-     "lat": -33.8671,
-     "lon": 151.2127,
-     "size": 6000,
-     "age_lo": 25,
-     "age_hi": 58,
-     "wait": "Elizabeth St / Martin Place kerb",
-     "drive_min": 9,
-     "drive_from": "Westpac Group",
-     "url": "https://www.macquarie.com/"
     },
     {
      "type": "stop",
@@ -231,174 +163,57 @@
       480,
       600
      ],
-     "id": "office:macquarie-group-elizabeth:late:2026-11-24",
-     "kind": "office",
-     "name": "Macquarie Group · late finish",
-     "score": 65,
-     "exit": "21:00",
-     "start": null,
-     "desc": "Investment bank and asset manager head office. Bankers often take corporate taxis late.",
-     "address": "1 Elizabeth St, Sydney NSW 2000",
-     "lat": -33.8671,
-     "lon": 151.2127,
-     "size": 1200,
-     "age_lo": 25,
-     "age_hi": 58,
-     "wait": "Elizabeth St / Martin Place kerb",
-     "drive_min": 5,
-     "drive_from": "Macquarie Group",
-     "url": "https://www.macquarie.com/"
-    },
-    {
-     "type": "quiet",
-     "block": [
-      600,
-      900
-     ],
-     "until": null,
-     "next": null,
-     "nearby": [
-      {
-       "name": "Crown Sydney",
-       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
-       "lat": -33.8624,
-       "lon": 151.2011
-      },
-      {
-       "name": "The Star Sydney",
-       "address": "80 Pyrmont St, Pyrmont NSW 2009",
-       "lat": -33.8687,
-       "lon": 151.1956
-      },
-      {
-       "name": "Four Seasons Hotel Sydney",
-       "address": "199 George St, Sydney NSW 2000",
-       "lat": -33.8617,
-       "lon": 151.2076
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "date": "2026-11-25",
-   "entries": [
-    {
-     "type": "quiet",
-     "block": [
-      0,
-      240
-     ],
-     "until": "17:09",
-     "next": "Westpac Group",
-     "nearby": [
-      {
-       "name": "Crown Sydney",
-       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
-       "lat": -33.8624,
-       "lon": 151.2011
-      },
-      {
-       "name": "Four Seasons Hotel Sydney",
-       "address": "199 George St, Sydney NSW 2000",
-       "lat": -33.8617,
-       "lon": 151.2076
-      },
-      {
-       "name": "Hilton Sydney",
-       "address": "488 George St, Sydney NSW 2000",
-       "lat": -33.8718,
-       "lon": 151.2076
-      }
-     ]
-    },
-    {
-     "type": "stop",
-     "block": [
-      240,
-      360
-     ],
-     "id": "office:westpac-kent-st:normal:2026-11-25",
-     "kind": "office",
-     "name": "Westpac Group",
+     "id": "sk:43277442",
+     "kind": "event",
+     "name": "Hoodoo Gurus",
      "score": 58,
-     "exit": "17:15",
-     "start": null,
-     "desc": "Major bank head office. Many staff use corporate taxi accounts.",
-     "address": "275 Kent St, Sydney NSW 2000",
-     "lat": -33.8659,
-     "lon": 151.2041,
-     "size": 5000,
-     "age_lo": 28,
-     "age_hi": 60,
-     "wait": "Kent St kerb",
-     "drive_min": 6,
-     "drive_from": null,
-     "url": "https://www.mirvac.com/office-and-industrial/Master-Office-Portfolio/nsw/275-kent-street"
-    },
-    {
-     "type": "stop",
-     "block": [
-      360,
-      480
-     ],
-     "id": "office:macquarie-group-elizabeth:normal:2026-11-25",
-     "kind": "office",
-     "name": "Macquarie Group",
-     "score": 57,
-     "exit": "18:00",
-     "start": null,
-     "desc": "Investment bank and asset manager head office. Bankers often take corporate taxis late.",
-     "address": "1 Elizabeth St, Sydney NSW 2000",
-     "lat": -33.8671,
-     "lon": 151.2127,
+     "exit": "21:30",
+     "start": "18:00",
+     "desc": "Hoodoo Gurus draw an older rock crowd to Tumbalong Park; they are more likely to take taxis around 21:30.",
+     "address": "Sydney, Sydney",
+     "lat": -33.86882,
+     "lon": 151.2093,
      "size": 6000,
-     "age_lo": 25,
-     "age_hi": 58,
-     "wait": "Elizabeth St / Martin Place kerb",
-     "drive_min": 9,
-     "drive_from": "Westpac Group",
-     "url": "https://www.macquarie.com/"
+     "age_lo": 35,
+     "age_hi": 65,
+     "wait": "Darling Harbour, Pitt St near Tumbalong Park",
+     "drive_min": 5,
+     "drive_from": null,
+     "url": "https://www.songkick.com/concerts/43277442-hoodoo-gurus-at-tumbalong-park"
     },
     {
      "type": "stop",
      "block": [
-      480,
-      600
+      600,
+      720
      ],
-     "id": "office:macquarie-group-elizabeth:late:2026-11-25",
-     "kind": "office",
-     "name": "Macquarie Group · late finish",
-     "score": 56,
-     "exit": "21:00",
-     "start": null,
-     "desc": "Investment bank and asset manager head office. Bankers often take corporate taxis late.",
-     "address": "1 Elizabeth St, Sydney NSW 2000",
-     "lat": -33.8671,
-     "lon": 151.2127,
-     "size": 1200,
-     "age_lo": 25,
-     "age_hi": 58,
-     "wait": "Elizabeth St / Martin Place kerb",
-     "drive_min": 5,
-     "drive_from": "Macquarie Group",
-     "url": "https://www.macquarie.com/"
+     "id": "gf:afterpay-arena-2026-12-05-gabriel-iglesias-the-1976-tour-a-fluffy-celebration",
+     "kind": "event",
+     "name": "Gabriel Iglesias: The 1976 Tour: A Fluffy Celebration",
+     "score": 43,
+     "exit": "22:30",
+     "start": "20:00",
+     "desc": "Saturday night comedy show starting at 8pm, with the crowd leaving around 10:30pm.",
+     "address": "19 Edwin Flack Ave, Sydney Olympic Park NSW 2127",
+     "lat": -33.8474,
+     "lon": 151.0636,
+     "size": 9000,
+     "age_lo": 22,
+     "age_hi": 55,
+     "wait": "Edwin Flack Ave taxi rank near Olympic Park station",
+     "drive_min": 22,
+     "drive_from": "Hoodoo Gurus",
+     "url": "https://afterpayarena.com.au/event/gabriel-iglesias"
     },
     {
      "type": "quiet",
      "block": [
-      600,
+      720,
       900
      ],
      "until": null,
      "next": null,
      "nearby": [
-      {
-       "name": "Crown Sydney",
-       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
-       "lat": -33.8624,
-       "lon": 151.2011
-      },
       {
        "name": "The Star Sydney",
        "address": "80 Pyrmont St, Pyrmont NSW 2009",
@@ -406,33 +221,27 @@
        "lon": 151.1956
       },
       {
-       "name": "Four Seasons Hotel Sydney",
-       "address": "199 George St, Sydney NSW 2000",
-       "lat": -33.8617,
-       "lon": 151.2076
+       "name": "Crown Sydney",
+       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
+       "lat": -33.8624,
+       "lon": 151.2011
       }
      ]
     }
    ]
   },
   {
-   "date": "2026-11-26",
+   "date": "2026-12-07",
    "entries": [
     {
      "type": "quiet",
      "block": [
       0,
-      240
+      900
      ],
-     "until": "17:09",
-     "next": "Westpac Group",
+     "until": null,
+     "next": null,
      "nearby": [
-      {
-       "name": "Crown Sydney",
-       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
-       "lat": -33.8624,
-       "lon": 151.2011
-      },
       {
        "name": "Four Seasons Hotel Sydney",
        "address": "199 George St, Sydney NSW 2000",
@@ -444,130 +253,29 @@
        "address": "488 George St, Sydney NSW 2000",
        "lat": -33.8718,
        "lon": 151.2076
-      }
-     ]
-    },
-    {
-     "type": "stop",
-     "block": [
-      240,
-      360
-     ],
-     "id": "office:westpac-kent-st:normal:2026-11-26",
-     "kind": "office",
-     "name": "Westpac Group",
-     "score": 58,
-     "exit": "17:15",
-     "start": null,
-     "desc": "Major bank head office. Many staff use corporate taxi accounts.",
-     "address": "275 Kent St, Sydney NSW 2000",
-     "lat": -33.8659,
-     "lon": 151.2041,
-     "size": 5000,
-     "age_lo": 28,
-     "age_hi": 60,
-     "wait": "Kent St kerb",
-     "drive_min": 6,
-     "drive_from": null,
-     "url": "https://www.mirvac.com/office-and-industrial/Master-Office-Portfolio/nsw/275-kent-street"
-    },
-    {
-     "type": "stop",
-     "block": [
-      360,
-      480
-     ],
-     "id": "office:macquarie-group-elizabeth:normal:2026-11-26",
-     "kind": "office",
-     "name": "Macquarie Group",
-     "score": 57,
-     "exit": "18:00",
-     "start": null,
-     "desc": "Investment bank and asset manager head office. Bankers often take corporate taxis late.",
-     "address": "1 Elizabeth St, Sydney NSW 2000",
-     "lat": -33.8671,
-     "lon": 151.2127,
-     "size": 6000,
-     "age_lo": 25,
-     "age_hi": 58,
-     "wait": "Elizabeth St / Martin Place kerb",
-     "drive_min": 9,
-     "drive_from": "Westpac Group",
-     "url": "https://www.macquarie.com/"
-    },
-    {
-     "type": "stop",
-     "block": [
-      480,
-      600
-     ],
-     "id": "office:macquarie-group-elizabeth:late:2026-11-26",
-     "kind": "office",
-     "name": "Macquarie Group · late finish",
-     "score": 56,
-     "exit": "21:00",
-     "start": null,
-     "desc": "Investment bank and asset manager head office. Bankers often take corporate taxis late.",
-     "address": "1 Elizabeth St, Sydney NSW 2000",
-     "lat": -33.8671,
-     "lon": 151.2127,
-     "size": 1200,
-     "age_lo": 25,
-     "age_hi": 58,
-     "wait": "Elizabeth St / Martin Place kerb",
-     "drive_min": 5,
-     "drive_from": "Macquarie Group",
-     "url": "https://www.macquarie.com/"
-    },
-    {
-     "type": "quiet",
-     "block": [
-      600,
-      900
-     ],
-     "until": null,
-     "next": null,
-     "nearby": [
-      {
-       "name": "Crown Sydney",
-       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
-       "lat": -33.8624,
-       "lon": 151.2011
       },
       {
-       "name": "The Star Sydney",
-       "address": "80 Pyrmont St, Pyrmont NSW 2009",
-       "lat": -33.8687,
-       "lon": 151.1956
-      },
-      {
-       "name": "Four Seasons Hotel Sydney",
-       "address": "199 George St, Sydney NSW 2000",
-       "lat": -33.8617,
-       "lon": 151.2076
+       "name": "InterContinental Sydney",
+       "address": "117 Macquarie St, Sydney NSW 2000",
+       "lat": -33.8629,
+       "lon": 151.2124
       }
      ]
     }
    ]
   },
   {
-   "date": "2026-11-27",
+   "date": "2026-12-08",
    "entries": [
     {
      "type": "quiet",
      "block": [
       0,
-      240
+      900
      ],
-     "until": "17:09",
-     "next": "Westpac Group",
+     "until": null,
+     "next": null,
      "nearby": [
-      {
-       "name": "Crown Sydney",
-       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
-       "lat": -33.8624,
-       "lon": 151.2011
-      },
       {
        "name": "Four Seasons Hotel Sydney",
        "address": "199 George St, Sydney NSW 2000",
@@ -579,107 +287,12 @@
        "address": "488 George St, Sydney NSW 2000",
        "lat": -33.8718,
        "lon": 151.2076
-      }
-     ]
-    },
-    {
-     "type": "stop",
-     "block": [
-      240,
-      360
-     ],
-     "id": "office:westpac-kent-st:normal:2026-11-27",
-     "kind": "office",
-     "name": "Westpac Group",
-     "score": 58,
-     "exit": "17:15",
-     "start": null,
-     "desc": "Major bank head office. Many staff use corporate taxi accounts.",
-     "address": "275 Kent St, Sydney NSW 2000",
-     "lat": -33.8659,
-     "lon": 151.2041,
-     "size": 5000,
-     "age_lo": 28,
-     "age_hi": 60,
-     "wait": "Kent St kerb",
-     "drive_min": 6,
-     "drive_from": null,
-     "url": "https://www.mirvac.com/office-and-industrial/Master-Office-Portfolio/nsw/275-kent-street"
-    },
-    {
-     "type": "stop",
-     "block": [
-      360,
-      480
-     ],
-     "id": "office:macquarie-group-elizabeth:normal:2026-11-27",
-     "kind": "office",
-     "name": "Macquarie Group",
-     "score": 57,
-     "exit": "18:00",
-     "start": null,
-     "desc": "Investment bank and asset manager head office. Bankers often take corporate taxis late.",
-     "address": "1 Elizabeth St, Sydney NSW 2000",
-     "lat": -33.8671,
-     "lon": 151.2127,
-     "size": 6000,
-     "age_lo": 25,
-     "age_hi": 58,
-     "wait": "Elizabeth St / Martin Place kerb",
-     "drive_min": 9,
-     "drive_from": "Westpac Group",
-     "url": "https://www.macquarie.com/"
-    },
-    {
-     "type": "stop",
-     "block": [
-      480,
-      600
-     ],
-     "id": "office:macquarie-group-elizabeth:late:2026-11-27",
-     "kind": "office",
-     "name": "Macquarie Group · late finish",
-     "score": 56,
-     "exit": "21:00",
-     "start": null,
-     "desc": "Investment bank and asset manager head office. Bankers often take corporate taxis late.",
-     "address": "1 Elizabeth St, Sydney NSW 2000",
-     "lat": -33.8671,
-     "lon": 151.2127,
-     "size": 1200,
-     "age_lo": 25,
-     "age_hi": 58,
-     "wait": "Elizabeth St / Martin Place kerb",
-     "drive_min": 5,
-     "drive_from": "Macquarie Group",
-     "url": "https://www.macquarie.com/"
-    },
-    {
-     "type": "quiet",
-     "block": [
-      600,
-      900
-     ],
-     "until": null,
-     "next": null,
-     "nearby": [
-      {
-       "name": "Crown Sydney",
-       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
-       "lat": -33.8624,
-       "lon": 151.2011
       },
       {
-       "name": "The Star Sydney",
-       "address": "80 Pyrmont St, Pyrmont NSW 2009",
-       "lat": -33.8687,
-       "lon": 151.1956
-      },
-      {
-       "name": "Four Seasons Hotel Sydney",
-       "address": "199 George St, Sydney NSW 2000",
-       "lat": -33.8617,
-       "lon": 151.2076
+       "name": "InterContinental Sydney",
+       "address": "117 Macquarie St, Sydney NSW 2000",
+       "lat": -33.8629,
+       "lon": 151.2124
       }
      ]
     }
