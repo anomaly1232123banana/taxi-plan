@@ -122,6 +122,7 @@ def fetch_austadiums(get_text, days, w) -> list[dict]:
 
 
 FEED_RANK = {"vn": 0, "ap": 0, "sg": 0, "oh": 0, "icc": 0, "air": 0, "tm": 1, "sk": 2, "mt": 3, "au": 4, "lt": 9}
+TRUSTED_FEEDS = ("air",)  # the operator's own live data: shown as checked without a web search
 KNOWN_ONLY = ("tm",)  # Ticketmaster's value is the big venues; its pub gigs and pop-up exhibitions are noise
 FALLBACK_KM = 1.5  # a road-closure point this close to a known venue is that venue's event
 UNTIMED_HOUR = 12  # placeholder start for date-only listings (shift start); the estimate supplies the exit
@@ -235,5 +236,6 @@ def to_candidates(items: list[dict], days, t, w) -> list[Candidate]:
         ids.add(it["id"])
         info = it["info"] + ("" if it["timed"] else " · start time not announced")
         out.append(Candidate(id=it["id"], kind="event", name=it["name"], venue=venue, address=address, area=area,
-                             lat=lat, lon=lon, source_url=it["url"], start=s, info=info, timed=it["timed"]))
+                             lat=lat, lon=lon, source_url=it["url"], start=s, info=info, timed=it["timed"],
+                             verified=True if feed in TRUSTED_FEEDS else None))
     return out
