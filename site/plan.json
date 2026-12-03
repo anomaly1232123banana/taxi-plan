@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-03T13:29:33+11:00",
+ "generated_at": "2026-12-03T13:46:11+11:00",
  "status": "ok",
  "sources": {
   "songkick": "ok",
@@ -13,7 +13,6 @@
   "icc": "ok",
   "moshtix": "ok",
   "livetraffic": "ok",
-  "airport": "ok",
   "weather": "ok",
   "estimate": "ok",
   "gapfill": "cached",
@@ -61,18 +60,18 @@
      "id": "vn:scg-sheffield_shield_26_nsw_v_western_australia-20261203",
      "kind": "event",
      "name": "Sheffield Shield (M): NSW v Western Australia",
-     "score": 48,
+     "score": 49,
      "exit": "17:30",
      "start": "10:30",
-     "desc": "四日赛第一天，观众少且年长，散场分散，出租车需求很低。",
+     "desc": "板球州际赛首日，观众少且年纪偏大，收场时有零星客人，生意一般。",
      "verified": true,
      "address": "Driver Ave, Moore Park NSW 2021",
      "lat": -33.8915,
      "lon": 151.2247,
-     "size": 2000,
+     "size": 2500,
      "age_lo": 35,
-     "age_hi": 75,
-     "wait": "SCG外Driver Avenue或Moore Park路边候客点",
+     "age_hi": 72,
+     "wait": "摩尔公园 Driver Avenue 的出租车候客区",
      "drive_min": 12,
      "drive_from": null,
      "url": "https://www.sydneycricketground.com.au/events/sheffield_shield_26_nsw_v_western_australia"
@@ -81,55 +80,30 @@
      "type": "quiet",
      "block": [
       360,
-      480
-     ],
-     "until": "20:54",
-     "next": "Sydney Airport domestic late arrivals",
-     "nearby": [
-      {
-       "name": "Bankstown Sports Club",
-       "address": "8 Greenfield Pde, Bankstown NSW 2200",
-       "lat": -33.92,
-       "lon": 151.0339
-      },
-      {
-       "name": "Canterbury League Club",
-       "address": "Gladstone St, Belmore NSW 2192",
-       "lat": -33.9186,
-       "lon": 151.0875
-      },
-      {
-       "name": "Club Burwood RSL",
-       "address": "96 Shaftesbury Rd, Burwood NSW 2134",
-       "lat": -33.8806,
-       "lon": 151.1062
-      }
-     ]
-    },
-    {
-     "type": "stop",
-     "block": [
-      480,
       600
      ],
-     "id": "air:dom-20261203",
-     "kind": "event",
-     "name": "Sydney Airport domestic late arrivals",
-     "score": 48,
-     "exit": "21:15",
-     "start": "20:05",
-     "desc": "晚间国内航班密集抵达，商务客较多，适合排队等长短途客人。",
-     "verified": null,
-     "address": "Sydney Domestic Airport T2/T3, Mascot NSW 2020",
-     "lat": -33.933,
-     "lon": 151.18,
-     "size": 5000,
-     "age_lo": 22,
-     "age_hi": 65,
-     "wait": "机场T2/T3出租车候车区",
-     "drive_min": 21,
-     "drive_from": "Sheffield Shield (M): NSW v Western Australia",
-     "url": "https://www.sydneyairport.com.au/flights"
+     "until": "21:39",
+     "next": "Fischer-Z",
+     "nearby": [
+      {
+       "name": "The Star Sydney",
+       "address": "80 Pyrmont St, Pyrmont NSW 2009",
+       "lat": -33.8687,
+       "lon": 151.1956
+      },
+      {
+       "name": "Hyatt Regency Sydney",
+       "address": "161 Sussex St, Sydney NSW 2000",
+       "lat": -33.8697,
+       "lon": 151.2033
+      },
+      {
+       "name": "Novotel Sydney Darling Harbour",
+       "address": "100 Murray St, Pyrmont NSW 2009",
+       "lat": -33.872,
+       "lon": 151.1978
+      }
+     ]
     },
     {
      "type": "stop",
@@ -143,17 +117,17 @@
      "score": 55,
      "exit": "22:00",
      "start": "19:30",
-     "desc": "英国新浪潮老牌乐队演出，中年观众为主，晚间散场有零星打车需求。",
+     "desc": "老牌新浪潮乐队的晚场演出，观众中年，散场时有短途客人。",
      "verified": true,
      "address": "105 Victoria Road, Sydney",
      "lat": -33.90571,
      "lon": 151.16522,
      "size": 700,
      "age_lo": 38,
-     "age_hi": 65,
-     "wait": "Marrickville Factory Theatre门外Victoria Road一带",
-     "drive_min": 5,
-     "drive_from": "Sydney Airport domestic late arrivals",
+     "age_hi": 62,
+     "wait": "Enmore Road 靠近 Factory Theatre 的路口",
+     "drive_min": 21,
+     "drive_from": "Sheffield Shield (M): NSW v Western Australia",
      "url": "https://www.songkick.com/concerts/43016472-fischerz-at-factory-theatre"
     },
     {
@@ -222,46 +196,50 @@
      "id": "vn:scg-sheffield_shield_26_nsw_v_western_australia-20261204",
      "kind": "event",
      "name": "Sheffield Shield (M): NSW v Western Australia",
-     "score": 55,
+     "score": 56,
      "exit": "17:30",
      "start": "10:30",
-     "desc": "板球第二天，观众稀少，需求很低。",
+     "desc": "板球州际赛第二天，人数少，收场时客人零星。",
      "verified": true,
      "address": "Driver Ave, Moore Park NSW 2021",
      "lat": -33.8915,
      "lon": 151.2247,
-     "size": 1800,
+     "size": 2000,
      "age_lo": 35,
-     "age_hi": 75,
-     "wait": "SCG外Driver Avenue或Moore Park路边候客点",
+     "age_hi": 72,
+     "wait": "摩尔公园 Driver Avenue 的出租车候客区",
      "drive_min": 12,
      "drive_from": null,
      "url": "https://www.sydneycricketground.com.au/events/sheffield_shield_26_nsw_v_western_australia"
     },
     {
-     "type": "stop",
+     "type": "quiet",
      "block": [
       360,
       480
      ],
-     "id": "lt:294703-20261204",
-     "kind": "event",
-     "name": "Christmas Race Day – Randwick",
-     "score": 61,
-     "exit": "18:30",
-     "start": "14:45",
-     "desc": "圣诞赛马日，盛装观众多、饮酒多，傍晚散场时打车需求大，但周边封路。",
-     "verified": true,
-     "address": "Alison Rd, Randwick NSW 2031",
-     "lat": -33.905,
-     "lon": 151.229,
-     "size": 20000,
-     "age_lo": 22,
-     "age_hi": 70,
-     "wait": "Randwick赛马场外Alison Road或Doncaster Avenue",
-     "drive_min": 12,
-     "drive_from": "Sheffield Shield (M): NSW v Western Australia",
-     "url": "https://www.livetraffic.com/"
+     "until": "21:13",
+     "next": "The Nutcracker",
+     "nearby": [
+      {
+       "name": "Four Seasons Hotel Sydney",
+       "address": "199 George St, Sydney NSW 2000",
+       "lat": -33.8617,
+       "lon": 151.2076
+      },
+      {
+       "name": "Hilton Sydney",
+       "address": "488 George St, Sydney NSW 2000",
+       "lat": -33.8718,
+       "lon": 151.2076
+      },
+      {
+       "name": "InterContinental Sydney",
+       "address": "117 Macquarie St, Sydney NSW 2000",
+       "lat": -33.8629,
+       "lon": 151.2124
+      }
+     ]
     },
     {
      "type": "stop",
@@ -275,17 +253,17 @@
      "score": 51,
      "exit": "21:35",
      "start": "19:30",
-     "desc": "周五晚芭蕾演出，观众消费力较好，散场较集中。",
+     "desc": "周五晚的芭蕾演出，家庭和中老年观众，散场叫车需求不错。",
      "verified": true,
      "address": "Bennelong Point, Sydney NSW 2000",
      "lat": -33.8568,
      "lon": 151.2153,
      "size": 1500,
      "age_lo": 6,
-     "age_hi": 70,
-     "wait": "歌剧院Macquarie Street或Circular Quay",
-     "drive_min": 30,
-     "drive_from": "Christmas Race Day – Randwick",
+     "age_hi": 72,
+     "wait": "Opera House 东侧出租车候客区",
+     "drive_min": 22,
+     "drive_from": "Sheffield Shield (M): NSW v Western Australia",
      "url": "https://www.sydneyoperahouse.com/the-australian-ballet/2026-season/-the-nutcracker"
     },
     {
@@ -297,18 +275,18 @@
      "id": "ap:52884-20261204",
      "kind": "event",
      "name": "Boyz II Men",
-     "score": 51,
+     "score": 48,
      "exit": "23:30",
      "start": "19:00",
-     "desc": "90年代R&B组合演唱会，中年观众为主，散场集中，值得在场外等候。",
+     "desc": "R&B 经典组合演唱会，观众以怀旧的中年人为主，散场时要排长队，长途客多。",
      "verified": true,
      "address": "19 Edwin Flack Ave, Sydney Olympic Park NSW 2127",
      "lat": -33.8514,
      "lon": 151.0682,
-     "size": 6000,
+     "size": 9000,
      "age_lo": 28,
-     "age_hi": 58,
-     "wait": "Olympic Park站附近Olympic Boulevard或Sarah Durack Avenue",
+     "age_hi": 55,
+     "wait": "Olympic Park 的 Olympic Boulevard 或 Olympic Park 火车站旁",
      "drive_min": 24,
      "drive_from": "The Nutcracker",
      "url": "https://afterpayarena.com.au/event/boyz-ii-men"
@@ -382,43 +360,47 @@
      "score": 50,
      "exit": "16:30",
      "start": "14:00",
-     "desc": "日场音乐剧，中老年观众，散场后可接去酒店或回家的客人。",
+     "desc": "尼尔·戴蒙德音乐剧日场，观众年纪偏大，下午散场叫车不少。",
      "verified": true,
      "address": "55 Pirrama Rd, Pyrmont NSW 2009",
      "lat": -33.868,
      "lon": 151.1945,
-     "size": 1500,
+     "size": 1700,
      "age_lo": 30,
      "age_hi": 72,
-     "wait": "Lyric Theatre门外Pirrama Road或The Star酒店门口",
+     "wait": "Pitt Street 靠近 Lyric Theatre 的 Pirrama Road",
      "drive_min": 8,
      "drive_from": null,
      "url": "https://www.ticketmaster.com.au/a-beautiful-noise-pyrmont-05-12-2026/event/130064BD99F048E4"
     },
     {
-     "type": "stop",
+     "type": "quiet",
      "block": [
       360,
       480
      ],
-     "id": "lt:294706-20261205",
-     "kind": "event",
-     "name": "Race Day – Rosehill",
-     "score": 45,
-     "exit": "18:00",
-     "start": "12:20",
-     "desc": "周六赛马日，盛装观众饮酒多，傍晚散场有不错的打车需求，周边封路。",
-     "verified": true,
-     "address": "James Ruse Dr, Rosehill NSW 2142",
-     "lat": -33.8236,
-     "lon": 151.023,
-     "size": 12000,
-     "age_lo": 22,
-     "age_hi": 70,
-     "wait": "Rosehill赛马场外James Ruse Drive或Grand Avenue",
-     "drive_min": 42,
-     "drive_from": "A Beautiful Noise",
-     "url": "https://www.livetraffic.com/"
+     "until": "21:19",
+     "next": "The Nutcracker",
+     "nearby": [
+      {
+       "name": "The Star Sydney",
+       "address": "80 Pyrmont St, Pyrmont NSW 2009",
+       "lat": -33.8687,
+       "lon": 151.1956
+      },
+      {
+       "name": "Hyatt Regency Sydney",
+       "address": "161 Sussex St, Sydney NSW 2000",
+       "lat": -33.8697,
+       "lon": 151.2033
+      },
+      {
+       "name": "Novotel Sydney Darling Harbour",
+       "address": "100 Murray St, Pyrmont NSW 2009",
+       "lat": -33.872,
+       "lon": 151.1978
+      }
+     ]
     },
     {
      "type": "stop",
@@ -426,24 +408,24 @@
       480,
       600
      ],
-     "id": "sk:43277442",
+     "id": "tm:1300650B88CE17BF",
      "kind": "event",
-     "name": "Hoodoo Gurus",
-     "score": 55,
-     "exit": "21:30",
-     "start": "18:00",
-     "desc": "Hoodoo Gurus老牌摇滚乐队,观众中年为主,消费能力不错,散场后打车意愿强。",
+     "name": "The Nutcracker",
+     "score": 44,
+     "exit": "21:25",
+     "start": "19:00",
+     "desc": "芭蕾晚场，观众多为成年人，散场叫车不错。",
      "verified": true,
-     "address": "Tumbalong Park, Darling Harbour NSW 2000",
-     "lat": -33.8755,
-     "lon": 151.2008,
-     "size": 5000,
-     "age_lo": 32,
-     "age_hi": 62,
-     "wait": "达令港Tumbalong公园旁的Day St",
-     "drive_min": 44,
-     "drive_from": "Race Day – Rosehill",
-     "url": "https://www.songkick.com/concerts/43277442-hoodoo-gurus-at-tumbalong-park"
+     "address": "13 Campbell St, Haymarket NSW 2000",
+     "lat": -33.88,
+     "lon": 151.206,
+     "size": 1700,
+     "age_lo": 6,
+     "age_hi": 70,
+     "wait": "Campbell Street 靠近 Capitol Theatre 的路口",
+     "drive_min": 6,
+     "drive_from": "A Beautiful Noise",
+     "url": "https://www.ticketmaster.com.au/the-nutcracker-haymarket-05-12-2026/event/1300650B88CE17BF"
     },
     {
      "type": "stop",
@@ -454,20 +436,20 @@
      "id": "tm:130064BD99F148FA",
      "kind": "event",
      "name": "A Beautiful Noise",
-     "score": 61,
+     "score": 60,
      "exit": "22:00",
      "start": "19:30",
-     "desc": "周六晚音乐剧，观众多，散场后去酒店或回家的客人较多。",
+     "desc": "尼尔·戴蒙德音乐剧晚场，观众偏大，散场叫车多。",
      "verified": true,
      "address": "55 Pirrama Rd, Pyrmont NSW 2009",
      "lat": -33.868,
      "lon": 151.1945,
-     "size": 1800,
-     "age_lo": 28,
-     "age_hi": 70,
-     "wait": "Lyric Theatre门外Pirrama Road或The Star酒店门口",
+     "size": 1700,
+     "age_lo": 30,
+     "age_hi": 72,
+     "wait": "Pirrama Road 靠近 Lyric Theatre 的路口",
      "drive_min": 3,
-     "drive_from": "Hoodoo Gurus",
+     "drive_from": "The Nutcracker",
      "url": "https://www.ticketmaster.com.au/a-beautiful-noise-pyrmont-05-12-2026/event/130064BD99F148FA"
     },
     {
@@ -504,26 +486,26 @@
       0,
       480
      ],
-     "until": "20:55",
-     "next": "Sydney Airport domestic late arrivals",
+     "until": "20:30",
+     "next": "The Nutcracker",
      "nearby": [
       {
-       "name": "St Vincent's Private Hospital Sydney",
-       "address": "406 Victoria St, Darlinghurst NSW 2010",
-       "lat": -33.8809,
-       "lon": 151.2198
+       "name": "Four Seasons Hotel Sydney",
+       "address": "199 George St, Sydney NSW 2000",
+       "lat": -33.8617,
+       "lon": 151.2076
       },
       {
-       "name": "Bankstown Sports Club",
-       "address": "8 Greenfield Pde, Bankstown NSW 2200",
-       "lat": -33.92,
-       "lon": 151.0339
+       "name": "Hilton Sydney",
+       "address": "488 George St, Sydney NSW 2000",
+       "lat": -33.8718,
+       "lon": 151.2076
       },
       {
-       "name": "Canterbury League Club",
-       "address": "Gladstone St, Belmore NSW 2192",
-       "lat": -33.9186,
-       "lon": 151.0875
+       "name": "InterContinental Sydney",
+       "address": "117 Macquarie St, Sydney NSW 2000",
+       "lat": -33.8629,
+       "lon": 151.2124
       }
      ]
     },
@@ -533,24 +515,24 @@
       480,
       600
      ],
-     "id": "air:dom-20261207",
+     "id": "oh:-the-nutcracker-20261207",
      "kind": "event",
-     "name": "Sydney Airport domestic late arrivals",
-     "score": 55,
-     "exit": "21:15",
-     "start": "20:05",
-     "desc": "周一晚商务客多，公司付费比例较高，排队等客值得。",
+     "name": "The Nutcracker",
+     "score": 46,
+     "exit": "20:35",
+     "start": "18:30",
+     "desc": "周一晚芭蕾演出，人数一般，散场有稳定客人。",
      "verified": true,
-     "address": "Sydney Domestic Airport T2/T3, Mascot NSW 2020",
-     "lat": -33.933,
-     "lon": 151.18,
-     "size": 4500,
-     "age_lo": 22,
-     "age_hi": 65,
-     "wait": "机场T2/T3出租车候车区",
-     "drive_min": 20,
+     "address": "Bennelong Point, Sydney NSW 2000",
+     "lat": -33.8568,
+     "lon": 151.2153,
+     "size": 1400,
+     "age_lo": 6,
+     "age_hi": 72,
+     "wait": "Opera House 东侧出租车候客区",
+     "drive_min": 5,
      "drive_from": null,
-     "url": "https://www.sydneyairport.com.au/flights"
+     "url": "https://www.sydneyoperahouse.com/the-australian-ballet/2026-season/-the-nutcracker"
     },
     {
      "type": "stop",
@@ -561,20 +543,20 @@
      "id": "oh:cat-power-greatest-20th-anniversary-20261207",
      "kind": "event",
      "name": "Cat Power ‘The Greatest’ 20th Anniversary",
-     "score": 55,
-     "exit": "22:45",
+     "score": 50,
+     "exit": "23:00",
      "start": "21:00",
-     "desc": "独立民谣经典专辑纪念演出，中年观众，散场较晚，客人愿意远途。",
+     "desc": "独立音乐人的纪念专场，中年观众，散场较晚，叫车需求不错。",
      "verified": true,
      "address": "Bennelong Point, Sydney NSW 2000",
      "lat": -33.8568,
      "lon": 151.2153,
      "size": 2000,
-     "age_lo": 30,
-     "age_hi": 62,
-     "wait": "歌剧院Macquarie Street或Circular Quay",
-     "drive_min": 18,
-     "drive_from": "Sydney Airport domestic late arrivals",
+     "age_lo": 28,
+     "age_hi": 60,
+     "wait": "Opera House 东侧出租车候客区",
+     "drive_min": 5,
+     "drive_from": "The Nutcracker",
      "url": "https://www.sydneyoperahouse.com/contemporary-music/cat-power-greatest-20th-anniversary"
     },
     {
@@ -611,26 +593,26 @@
       0,
       480
      ],
-     "until": "20:55",
-     "next": "Sydney Airport domestic late arrivals",
+     "until": "21:30",
+     "next": "The Nutcracker",
      "nearby": [
       {
-       "name": "St Vincent's Private Hospital Sydney",
-       "address": "406 Victoria St, Darlinghurst NSW 2010",
-       "lat": -33.8809,
-       "lon": 151.2198
+       "name": "Four Seasons Hotel Sydney",
+       "address": "199 George St, Sydney NSW 2000",
+       "lat": -33.8617,
+       "lon": 151.2076
       },
       {
-       "name": "Bankstown Sports Club",
-       "address": "8 Greenfield Pde, Bankstown NSW 2200",
-       "lat": -33.92,
-       "lon": 151.0339
+       "name": "Hilton Sydney",
+       "address": "488 George St, Sydney NSW 2000",
+       "lat": -33.8718,
+       "lon": 151.2076
       },
       {
-       "name": "Canterbury League Club",
-       "address": "Gladstone St, Belmore NSW 2192",
-       "lat": -33.9186,
-       "lon": 151.0875
+       "name": "InterContinental Sydney",
+       "address": "117 Macquarie St, Sydney NSW 2000",
+       "lat": -33.8629,
+       "lon": 151.2124
       }
      ]
     },
@@ -640,24 +622,24 @@
       480,
       600
      ],
-     "id": "air:dom-20261208",
+     "id": "oh:-the-nutcracker-20261208",
      "kind": "event",
-     "name": "Sydney Airport domestic late arrivals",
-     "score": 54,
-     "exit": "21:15",
-     "start": "20:05",
-     "desc": "周二晚商务客多，公司付费比例较高，排队等客值得。",
+     "name": "The Nutcracker",
+     "score": 51,
+     "exit": "21:35",
+     "start": "19:30",
+     "desc": "周二晚芭蕾演出，人数一般，散场有稳定客人。",
      "verified": true,
-     "address": "Sydney Domestic Airport T2/T3, Mascot NSW 2020",
-     "lat": -33.933,
-     "lon": 151.18,
-     "size": 4000,
-     "age_lo": 22,
-     "age_hi": 65,
-     "wait": "机场T2/T3出租车候车区",
-     "drive_min": 20,
+     "address": "Bennelong Point, Sydney NSW 2000",
+     "lat": -33.8568,
+     "lon": 151.2153,
+     "size": 1400,
+     "age_lo": 6,
+     "age_hi": 72,
+     "wait": "Opera House 东侧出租车候客区",
+     "drive_min": 5,
      "drive_from": null,
-     "url": "https://www.sydneyairport.com.au/flights"
+     "url": "https://www.sydneyoperahouse.com/the-australian-ballet/2026-season/-the-nutcracker"
     },
     {
      "type": "quiet",
@@ -669,22 +651,22 @@
      "next": null,
      "nearby": [
       {
-       "name": "The Star Sydney",
-       "address": "80 Pyrmont St, Pyrmont NSW 2009",
-       "lat": -33.8687,
-       "lon": 151.1956
-      },
-      {
        "name": "Crown Sydney",
        "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
        "lat": -33.8624,
        "lon": 151.2011
       },
       {
-       "name": "Bankstown Sports Club",
-       "address": "8 Greenfield Pde, Bankstown NSW 2200",
-       "lat": -33.92,
-       "lon": 151.0339
+       "name": "The Star Sydney",
+       "address": "80 Pyrmont St, Pyrmont NSW 2009",
+       "lat": -33.8687,
+       "lon": 151.1956
+      },
+      {
+       "name": "Four Seasons Hotel Sydney",
+       "address": "199 George St, Sydney NSW 2000",
+       "lat": -33.8617,
+       "lon": 151.2076
       }
      ]
     }
