@@ -64,7 +64,7 @@ def _songkick_item(e: dict) -> dict | None:
     genres = [g.replace("_", " ") for g in ((e.get("performer") or [{}])[0].get("genre") or [])[:2]]
     geo = loc.get("geo") or {}  # sometimes missing: to_candidates then places the venue by name
     return {"id": "sk:" + (re.search(r"/(\d+)", urlsplit(url).path) or [None, url])[1], "name": e["name"].rsplit(" @ ", 1)[0],
-            "venue": loc["name"], "address": ", ".join(x for x in (a.get("streetAddress"), a.get("addressLocality")) if x),
+            "venue": loc["name"], "address": ", ".join(dict.fromkeys(x for x in (a.get("streetAddress"), a.get("addressLocality")) if x)),
             "lat": float(geo["latitude"]) if geo else None, "lon": float(geo["longitude"]) if geo else None, "start": _local(e["startDate"]),
             "url": url, "info": " / ".join(["Concert"] + genres), "timed": True}
 

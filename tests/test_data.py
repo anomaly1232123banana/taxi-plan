@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from taxi.data import DataError, load_areas, load_steady, load_venues, load_weights, parse_areas
+from taxi.data import DataError, load_areas, load_steady, load_strings, load_venues, load_weights, parse_areas
 from tests.helpers import AREAS_JSON, ROOT, S, TABLE, W
 
 AREAS = set(TABLE["areas"])
@@ -81,6 +81,9 @@ class TestData(unittest.TestCase):
         self.assertEqual(W["plan"]["big_threshold"], 40)
         for k in ("go_now", "free_until", "_prompt_language", "am", "pm", "days", "months"):
             self.assertIn(k, S)
+        zh, en = load_strings(ROOT / "site" / "strings.json", "zh"), load_strings(ROOT / "site" / "strings.json", "en")
+        self.assertEqual(set(en) - set(zh), set())  # every English string has a Chinese one
+        self.assertEqual(S["_prompt_language"], "Simplified Chinese")
 
     def test_weights_rules(self):
         w = copy.deepcopy(W)

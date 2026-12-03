@@ -16,7 +16,7 @@
   function tick() { render(); if (window.PlanView.shouldRefreshPos(lastPosAt, Date.now())) getPos(); }
   async function load() {
     try {
-      if (!S) { S = (await (await fetch("strings.json")).json()).en; document.title = S.title; if (!plan) app.textContent = S.loading; }
+      if (!S) { const j = await (await fetch("strings.json")).json(); S = j[j.lang]; document.title = S.title; if (!plan) app.textContent = S.loading; }
       plan = await (await fetch("plan.json?t=" + Date.now(), {cache: "no-store"})).json();
       render();
     } catch (e) { /* offline or bad fetch: keep what is on screen */ }

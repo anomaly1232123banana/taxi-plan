@@ -19,15 +19,18 @@
 
   function h12(h) { return h % 12 || 12; }
   function fmtTime(hm, S) {
+    if (S.h24) return hm;
     const h = +hm.slice(0, 2), m = hm.slice(3);
     return h12(h) + (m === "00" ? "" : ":" + m) + (h < 12 ? S.am : S.pm);
   }
   function fmtDate(ymd, S, upper = false) {
     const [y, m, d] = ymd.split("-").map(Number);
-    const s = `${S.days[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]} ${d} ${S.months[m - 1]}`;
+    const dow = S.days[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+    const s = S.date_fmt ? S.date_fmt.replace("{month}", S.months[m - 1]).replace("{d}", d).replace("{dow}", dow) : `${dow} ${d} ${S.months[m - 1]}`;
     return upper ? s.toUpperCase() : s;
   }
   function blockLabel(block, S) {
+    if (S.h24) return block.map(m => { const t = (720 + m) % 1440; return String(t / 60 | 0).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); }).join(" – ");
     const [a, b] = block.map(m => (12 + m / 60) % 24);
     const sa = a < 12 ? S.AM : S.PM, sb = b < 12 ? S.AM : S.PM;
     return sa === sb ? `${h12(a)} – ${h12(b)} ${sb}` : `${h12(a)} ${sa} – ${h12(b)} ${sb}`;

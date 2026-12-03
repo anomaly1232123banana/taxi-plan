@@ -1,4 +1,18 @@
-{"lang": "en",
+{"lang": "zh",
+ "zh": {
+  "_prompt_language": "Simplified Chinese",
+  "title": "出租车计划", "go_now": "现在就去", "rest_of_today": "今天稍后",
+  "updated_ok": "✓ 已更新 {time}", "updated_old": "⚠ 旧计划，{day} {time}", "updated_partial": "⚠ 部分数据源失败 · {time}",
+  "quiet": "空闲", "free_until": "{time}前空闲（下一站：{name}）", "free_rest": "空闲，之后没有大活动",
+  "try_nearby": "或者去附近：{names}", "tap_open": "▼ 点开看更多", "tap_close": "▲ 点击收起",
+  "exit_event": "约{time}散场", "exit_race": "最后一场约{time}",
+  "address": "📍 {address}", "starts_ends": "🕖 {start}开始 · 约{end}结束", "crowd": "👥 约{size}人 · {lo}–{hi}岁", "wait": "🅿️ 等候点：{wait}",
+  "from_you": "🚕 离你约{min}分钟", "from_prev": "🚕 离{name}{min}分钟", "from_cbd": "🚕 离市中心{min}分钟",
+  "navigate": "▶ 导航（地图）", "no_plan": "还没有计划。每天上午10点生成新计划。", "loading": "加载中…",
+  "am": "上午", "pm": "下午", "AM": "上午", "PM": "下午", "h24": true, "date_fmt": "{month}{d}日 {dow}",
+  "days": ["周日", "周一", "周二", "周三", "周四", "周五", "周六"],
+  "months": ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]
+ },
  "en": {
   "_prompt_language": "English",
   "title": "Taxi Plan", "go_now": "GO NOW", "rest_of_today": "REST OF TODAY",

@@ -59,3 +59,11 @@ test("J5 position refresh throttle", () => {
 test("J6 mapsUrl prefers lat/lon", () => {
   assert.equal(mapsUrl("x", -33.8, 151.2), "https://www.google.com/maps/dir/?api=1&destination=-33.8%2C151.2");
 });
+
+test("chinese: 24 hour times and month-day dates", () => {
+  const Z = JSON.parse(fs.readFileSync("site/strings.json")).zh;
+  assert.strictEqual(fmtTime("19:30", Z), "19:30");
+  assert.strictEqual(fmtDate("2026-12-04", Z), "12月4日 周五");
+  assert.strictEqual(blockLabel([600, 720], Z), "22:00 – 00:00");
+  assert.strictEqual(blockLabel([0, 90], Z), "12:00 – 13:30");
+});
