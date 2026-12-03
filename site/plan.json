@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated_at": "2026-12-03T12:16:22+11:00",
+ "generated_at": "2026-12-03T12:20:45+11:00",
  "status": "ok",
  "sources": {
   "songkick": "ok",
   "austadiums": "ok",
   "weather": "ok",
   "estimate": "ok",
-  "gapfill": "cached"
+  "gapfill": "ok"
  },
  "days": [
   {
@@ -51,59 +51,59 @@
      "type": "quiet",
      "block": [
       0,
-      600
+      480
      ],
-     "until": "22:17",
+     "until": "21:39",
      "next": "Boyz II Men",
      "nearby": [
       {
-       "name": "Strathfield Private Hospital",
-       "address": "3 Everton Rd, Strathfield NSW 2135",
+       "name": "The Star Sydney",
+       "address": "80 Pyrmont St, Pyrmont NSW 2009",
+       "lat": -33.8687,
+       "lon": 151.1956
+      },
+      {
+       "name": "Hyatt Regency Sydney",
+       "address": "161 Sussex St, Sydney NSW 2000",
+       "lat": -33.8697,
+       "lon": 151.2033
+      },
+      {
+       "name": "Novotel Sydney Darling Harbour",
+       "address": "100 Murray St, Pyrmont NSW 2009",
        "lat": -33.872,
-       "lon": 151.0976
-      },
-      {
-       "name": "Mounties",
-       "address": "254 Humphries Rd, Mount Pritchard NSW 2170",
-       "lat": -33.8972,
-       "lon": 150.9001
-      },
-      {
-       "name": "Parramatta Leagues Club",
-       "address": "15 O'Connell St, Parramatta NSW 2150",
-       "lat": -33.8066,
-       "lon": 151.0023
+       "lon": 151.1978
       }
      ]
     },
     {
      "type": "stop",
      "block": [
-      600,
-      720
+      480,
+      600
      ],
-     "id": "gf:afterpay-arena-2026-12-04-boyz-ii-men",
+     "id": "sk:43315920",
      "kind": "event",
      "name": "Boyz II Men",
-     "score": 52,
-     "exit": "22:45",
+     "score": 47,
+     "exit": "21:45",
      "start": "19:00",
-     "desc": "R&B concert at the arena, with Bell Biv DeVoe opening at 7pm and Boyz II Men on at 9:15pm, so expect a big taxi rush from about 10:30pm.",
-     "address": "19 Edwin Flack Ave, Sydney Olympic Park NSW 2127",
-     "lat": -33.8474,
-     "lon": 151.0636,
-     "size": 9000,
+     "desc": "Boyz II Men演出观众以30至50岁为主,消费能力不错,散场在21:45左右,是当晚大单来源。",
+     "address": "Darling Dr, Sydney NSW 2000",
+     "lat": -33.8758,
+     "lon": 151.1991,
+     "size": 6500,
      "age_lo": 28,
      "age_hi": 58,
-     "wait": "Edwin Flack Ave taxi rank near Olympic Park station",
-     "drive_min": 28,
+     "wait": "TikTok娱乐中心旁的Darling Drive或Haymarket",
+     "drive_min": 6,
      "drive_from": null,
-     "url": "https://afterpayarena.com.au/event/boyz-ii-men"
+     "url": "https://www.songkick.com/concerts/43315920-boyz-ii-men-at-tiktok-entertainment-centre"
     },
     {
      "type": "quiet",
      "block": [
-      720,
+      600,
       900
      ],
      "until": null,
@@ -120,6 +120,12 @@
        "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
        "lat": -33.8624,
        "lon": 151.2011
+      },
+      {
+       "name": "Hyatt Regency Sydney",
+       "address": "161 Sussex St, Sydney NSW 2000",
+       "lat": -33.8697,
+       "lon": 151.2033
       }
      ]
     }
@@ -166,17 +172,17 @@
      "id": "sk:43277442",
      "kind": "event",
      "name": "Hoodoo Gurus",
-     "score": 58,
+     "score": 55,
      "exit": "21:30",
      "start": "18:00",
-     "desc": "Hoodoo Gurus draw an older rock crowd to Tumbalong Park; they are more likely to take taxis around 21:30.",
-     "address": "Sydney, Sydney",
+     "desc": "Hoodoo Gurus老牌摇滚乐队,观众中年为主,消费能力不错,散场后打车意愿强。",
+     "address": "Sydney",
      "lat": -33.86882,
      "lon": 151.2093,
-     "size": 6000,
-     "age_lo": 35,
-     "age_hi": 65,
-     "wait": "Darling Harbour, Pitt St near Tumbalong Park",
+     "size": 5000,
+     "age_lo": 32,
+     "age_hi": 62,
+     "wait": "达令港Tumbalong公园旁的Day St",
      "drive_min": 5,
      "drive_from": null,
      "url": "https://www.songkick.com/concerts/43277442-hoodoo-gurus-at-tumbalong-park"
@@ -187,23 +193,23 @@
       600,
       720
      ],
-     "id": "gf:afterpay-arena-2026-12-05-gabriel-iglesias-the-1976-tour-a-fluffy-celebration",
+     "id": "gf:afterpay-arena-formerly-qudos-bank-arena-2026-12-05-gabriel-iglesias",
      "kind": "event",
-     "name": "Gabriel Iglesias: The 1976 Tour: A Fluffy Celebration",
+     "name": "Gabriel Iglesias",
      "score": 43,
      "exit": "22:30",
      "start": "20:00",
-     "desc": "Saturday night comedy show starting at 8pm, with the crowd leaving around 10:30pm.",
+     "desc": "喜剧演员Gabriel Iglesias的专场,约22:30散场,与Good Things音乐节同晚,奥林匹克公园当晚车流大。",
      "address": "19 Edwin Flack Ave, Sydney Olympic Park NSW 2127",
      "lat": -33.8474,
      "lon": 151.0636,
-     "size": 9000,
+     "size": 8000,
      "age_lo": 22,
      "age_hi": 55,
-     "wait": "Edwin Flack Ave taxi rank near Olympic Park station",
+     "wait": "Edwin Flack Ave near Afterpay Arena",
      "drive_min": 22,
      "drive_from": "Hoodoo Gurus",
-     "url": "https://afterpayarena.com.au/event/gabriel-iglesias"
+     "url": "https://transportnsw.info/events/2026/12/gabriel-iglesias"
     },
     {
      "type": "quiet",
