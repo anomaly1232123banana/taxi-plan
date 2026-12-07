@@ -1,5 +1,7 @@
 @echo off
 cd /d "%~dp0"
+rem Task Scheduler's PATH has no Python
+set "PATH=%LOCALAPPDATA%\Programs\Python\Python313;%PATH%"
 if not exist logs mkdir logs
 python scan.py >> "logs\scheduler.log" 2>&1
 if errorlevel 1 (
