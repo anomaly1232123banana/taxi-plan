@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T10:54:19+11:00",
+ "generated_at": "2026-12-09T10:00:02+11:00",
  "status": "ok",
  "sources": {
   "songkick": "ok",
@@ -19,94 +19,6 @@
   "review": "ok"
  },
  "days": [
-  {
-   "date": "2026-12-08",
-   "entries": [
-    {
-     "type": "quiet",
-     "block": [
-      0,
-      480
-     ],
-     "until": "21:30",
-     "next": "The Nutcracker",
-     "nearby": [
-      {
-       "name": "Four Seasons Hotel Sydney",
-       "address": "199 George St, Sydney NSW 2000",
-       "lat": -33.8617,
-       "lon": 151.2076
-      },
-      {
-       "name": "Hilton Sydney",
-       "address": "488 George St, Sydney NSW 2000",
-       "lat": -33.8718,
-       "lon": 151.2076
-      },
-      {
-       "name": "InterContinental Sydney",
-       "address": "117 Macquarie St, Sydney NSW 2000",
-       "lat": -33.8629,
-       "lon": 151.2124
-      }
-     ]
-    },
-    {
-     "type": "stop",
-     "block": [
-      480,
-      600
-     ],
-     "id": "oh:-the-nutcracker-20261208",
-     "kind": "event",
-     "name": "The Nutcracker",
-     "score": 51,
-     "exit": "21:35",
-     "start": "19:30",
-     "desc": "周二晚芭蕾演出，人数一般，散场有稳定客人。",
-     "verified": true,
-     "address": "Bennelong Point, Sydney NSW 2000",
-     "lat": -33.8568,
-     "lon": 151.2153,
-     "size": 1400,
-     "age_lo": 6,
-     "age_hi": 72,
-     "wait": "Opera House 东侧出租车候客区",
-     "drive_min": 5,
-     "drive_from": null,
-     "url": "https://www.sydneyoperahouse.com/the-australian-ballet/2026-season/-the-nutcracker"
-    },
-    {
-     "type": "quiet",
-     "block": [
-      600,
-      900
-     ],
-     "until": null,
-     "next": null,
-     "nearby": [
-      {
-       "name": "Crown Sydney",
-       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
-       "lat": -33.8624,
-       "lon": 151.2011
-      },
-      {
-       "name": "The Star Sydney",
-       "address": "80 Pyrmont St, Pyrmont NSW 2009",
-       "lat": -33.8687,
-       "lon": 151.1956
-      },
-      {
-       "name": "Four Seasons Hotel Sydney",
-       "address": "199 George St, Sydney NSW 2000",
-       "lat": -33.8617,
-       "lon": 151.2076
-      }
-     ]
-    }
-   ]
-  },
   {
    "date": "2026-12-09",
    "entries": [
@@ -588,6 +500,113 @@
      "drive_min": 3,
      "drive_from": "The Nutcracker",
      "url": "https://www.ticketmaster.com.au/a-beautiful-noise-pyrmont-12-12-2026/event/130064BD99F5497B"
+    },
+    {
+     "type": "quiet",
+     "block": [
+      720,
+      900
+     ],
+     "until": null,
+     "next": null,
+     "nearby": [
+      {
+       "name": "The Star Sydney",
+       "address": "80 Pyrmont St, Pyrmont NSW 2009",
+       "lat": -33.8687,
+       "lon": 151.1956
+      },
+      {
+       "name": "Crown Sydney",
+       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
+       "lat": -33.8624,
+       "lon": 151.2011
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "entries": [
+    {
+     "type": "quiet",
+     "block": [
+      0,
+      480
+     ],
+     "until": "20:30",
+     "next": "The Nutcracker",
+     "nearby": [
+      {
+       "name": "Four Seasons Hotel Sydney",
+       "address": "199 George St, Sydney NSW 2000",
+       "lat": -33.8617,
+       "lon": 151.2076
+      },
+      {
+       "name": "Hilton Sydney",
+       "address": "488 George St, Sydney NSW 2000",
+       "lat": -33.8718,
+       "lon": 151.2076
+      },
+      {
+       "name": "InterContinental Sydney",
+       "address": "117 Macquarie St, Sydney NSW 2000",
+       "lat": -33.8629,
+       "lon": 151.2124
+      }
+     ]
+    },
+    {
+     "type": "stop",
+     "block": [
+      480,
+      600
+     ],
+     "id": "oh:-the-nutcracker-20261214",
+     "kind": "event",
+     "name": "The Nutcracker",
+     "score": 61,
+     "exit": "20:35",
+     "start": "18:30",
+     "desc": "歌剧院芭蕾舞剧《胡桃夹子》，家庭与中老年观众为主，消费力较强，散场后在 Circular Quay 打车需求集中。",
+     "verified": true,
+     "address": "Bennelong Point, Sydney NSW 2000",
+     "lat": -33.8568,
+     "lon": 151.2153,
+     "size": 1500,
+     "age_lo": 8,
+     "age_hi": 75,
+     "wait": "悉尼歌剧院东侧 Circular Quay 出租车候客区",
+     "drive_min": 5,
+     "drive_from": null,
+     "url": "https://www.sydneyoperahouse.com/the-australian-ballet/2026-season/-the-nutcracker"
+    },
+    {
+     "type": "stop",
+     "block": [
+      600,
+      720
+     ],
+     "id": "tm:13006459BEE3B8C8",
+     "kind": "event",
+     "name": "Guns N' Roses: World Tour 2026",
+     "score": 57,
+     "exit": "23:00",
+     "start": "18:15",
+     "desc": "枪与玫瑰体育场演唱会，约六万人，散场后打车需求极大，建议提前在周边等候，注意交通管制。",
+     "verified": true,
+     "address": "Grand Pde, Sydney Olympic Park NSW 2127",
+     "lat": -33.8434,
+     "lon": 151.0671,
+     "size": 60000,
+     "age_lo": 22,
+     "age_hi": 55,
+     "wait": "Engie Stadium(Moore Park)旁的 Driver Avenue 或 Anzac Parade 出租车候客区",
+     "drive_min": 24,
+     "drive_from": "The Nutcracker",
+     "url": "https://www.ticketmaster.com.au/guns-n-roses-world-tour-2026-olympic-park-14-12-2026/event/13006459BEE3B8C8"
     },
     {
      "type": "quiet",
