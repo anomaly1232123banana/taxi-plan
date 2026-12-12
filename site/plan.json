@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-12T15:01:08+11:00",
+ "generated_at": "2026-12-12T17:13:09+11:00",
  "status": "ok",
  "sources": {
   "songkick": "ok",
@@ -15,7 +15,7 @@
   "livetraffic": "ok",
   "weather": "ok",
   "estimate": "ok",
-  "gapfill": "ok",
+  "gapfill": "cached",
   "review": "ok"
  },
  "days": [
@@ -107,26 +107,26 @@
       360,
       480
      ],
-     "until": "21:05",
-     "next": "The Nutcracker",
+     "until": "21:02",
+     "next": "Strangers, Friends, and Lovers: A Night Out with Esther Perel",
      "nearby": [
       {
-       "name": "Four Seasons Hotel Sydney",
-       "address": "199 George St, Sydney NSW 2000",
-       "lat": -33.8617,
-       "lon": 151.2076
+       "name": "The Star Sydney",
+       "address": "80 Pyrmont St, Pyrmont NSW 2009",
+       "lat": -33.8687,
+       "lon": 151.1956
       },
       {
-       "name": "Hilton Sydney",
-       "address": "488 George St, Sydney NSW 2000",
-       "lat": -33.8718,
-       "lon": 151.2076
+       "name": "Hyatt Regency Sydney",
+       "address": "161 Sussex St, Sydney NSW 2000",
+       "lat": -33.8697,
+       "lon": 151.2033
       },
       {
-       "name": "InterContinental Sydney",
-       "address": "117 Macquarie St, Sydney NSW 2000",
-       "lat": -33.8629,
-       "lon": 151.2124
+       "name": "Novotel Sydney Darling Harbour",
+       "address": "100 Murray St, Pyrmont NSW 2009",
+       "lat": -33.872,
+       "lon": 151.1978
       }
      ]
     },
@@ -136,24 +136,24 @@
       480,
       600
      ],
-     "id": "oh:-the-nutcracker-20261212",
+     "id": "icc:strangers-friends-and-lovers-a-night-out-with-esther-perel-20261212",
      "kind": "event",
-     "name": "The Nutcracker",
-     "score": 52,
-     "exit": "21:35",
-     "start": "19:30",
-     "desc": "芭蕾演出，家庭和中老年观众多，散场集中，长途客人不少。",
+     "name": "Strangers, Friends, and Lovers: A Night Out with Esther Perel",
+     "score": 40,
+     "exit": "21:30",
+     "start": null,
+     "desc": "开始时间未公布，按晚场估计，讲座类活动，观众收入较高，散场较集中。",
      "verified": true,
-     "address": "Bennelong Point, Sydney NSW 2000",
-     "lat": -33.8568,
-     "lon": 151.2153,
-     "size": 1500,
-     "age_lo": 8,
-     "age_hi": 68,
-     "wait": "歌剧院东侧Macquarie St出租车候客区",
-     "drive_min": 30,
+     "address": "14 Darling Dr, Sydney NSW 2000",
+     "lat": -33.8745,
+     "lon": 151.199,
+     "size": 2000,
+     "age_lo": 28,
+     "age_hi": 60,
+     "wait": "ICC Sydney的Darling Drive出租车区",
+     "drive_min": 28,
      "drive_from": "Race Day – Randwick",
-     "url": "https://www.sydneyoperahouse.com/the-australian-ballet/2026-season/-the-nutcracker"
+     "url": "https://iccsydney.com.au/events/strangers-friends-and-lovers-a-night-out-with-esther-perel/"
     },
     {
      "type": "stop",
@@ -176,8 +176,8 @@
      "age_lo": 12,
      "age_hi": 40,
      "wait": "Olympic Blvd靠近Accor体育场的路边",
-     "drive_min": 24,
-     "drive_from": "The Nutcracker",
+     "drive_min": 21,
+     "drive_from": "Strangers, Friends, and Lovers: A Night Out with Esther Perel",
      "url": "https://www.accorstadium.com.au/events/harry_styles_together_together_tour_2026"
     },
     {
@@ -543,30 +543,55 @@
      "type": "quiet",
      "block": [
       0,
-      600
+      480
      ],
-     "until": "21:52",
-     "next": "A Beautiful Noise",
+     "until": "21:15",
+     "next": "Christmas Carol Goes Wrong",
      "nearby": [
       {
-       "name": "Hyatt Regency Sydney",
-       "address": "161 Sussex St, Sydney NSW 2000",
-       "lat": -33.8697,
-       "lon": 151.2033
+       "name": "Four Seasons Hotel Sydney",
+       "address": "199 George St, Sydney NSW 2000",
+       "lat": -33.8617,
+       "lon": 151.2076
       },
       {
-       "name": "Novotel Sydney Darling Harbour",
-       "address": "100 Murray St, Pyrmont NSW 2009",
-       "lat": -33.872,
-       "lon": 151.1978
+       "name": "Hilton Sydney",
+       "address": "488 George St, Sydney NSW 2000",
+       "lat": -33.8718,
+       "lon": 151.2076
       },
       {
-       "name": "Sofitel Sydney Darling Harbour",
-       "address": "12 Darling Dr, Sydney NSW 2000",
-       "lat": -33.8726,
-       "lon": 151.1986
+       "name": "InterContinental Sydney",
+       "address": "117 Macquarie St, Sydney NSW 2000",
+       "lat": -33.8629,
+       "lon": 151.2124
       }
      ]
+    },
+    {
+     "type": "stop",
+     "block": [
+      480,
+      600
+     ],
+     "id": "oh:christmas-carol-goes-wrong-20261217",
+     "kind": "event",
+     "name": "Christmas Carol Goes Wrong",
+     "score": 53,
+     "exit": "21:20",
+     "start": "19:00",
+     "desc": "喜剧话剧,观众中年为主、消费力较高,散场后打车需求集中,可接长途。",
+     "verified": true,
+     "address": "Bennelong Point, Sydney NSW 2000",
+     "lat": -33.8568,
+     "lon": 151.2153,
+     "size": 2000,
+     "age_lo": 28,
+     "age_hi": 68,
+     "wait": "歌剧院 Macquarie St 东侧落客区或 Circular Quay",
+     "drive_min": 5,
+     "drive_from": null,
+     "url": "https://www.sydneyoperahouse.com/theatre/christmas-carol-goes-wrong"
     },
     {
      "type": "stop",
@@ -590,7 +615,7 @@
      "age_hi": 72,
      "wait": "Lyric Theatre 外 Pirrama Rd 或星港娱乐场 The Star 门口",
      "drive_min": 8,
-     "drive_from": null,
+     "drive_from": "Christmas Carol Goes Wrong",
      "url": "https://www.ticketmaster.com.au/a-beautiful-noise-pyrmont-17-12-2026/event/130064BD9A0349FF"
     },
     {
