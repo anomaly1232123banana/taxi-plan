@@ -1,8 +1,11 @@
 """Keyless event feeds for big Sydney venues: Sydney Opera House (list pages + one detail page per event) and
 ICC Sydney / TikTok Entertainment Centre (the ICC what's-on list). Same item contract as taxi.sources.events."""
+import json
 import logging
+import os
 import re
 from datetime import date, datetime, time as dtime, timezone
+from pathlib import Path
 from urllib.parse import urlsplit
 
 from taxi.model import SYD
@@ -23,6 +26,7 @@ ICC_VENUES = {"iccsydney.com.au": "ICC Sydney", "tiktokentcent.com": "TikTok Ent
 ICC_INFO = {"concerts-theatre": "Concert / Theatre", "theatre-arts": "Theatre", "conventions-conferences": "Conference",
             "exhibitions": "Expo", "kids-family": "Kids and family", "sports": "Sport", "dance": "Dance", "awards": "Awards"}
 MAX_EXHIBITION_DAYS = 14
+ICC_MAX_DETAILS = 20
 # a RELOCATED card never says where the show moved, so it cannot be placed
 DEAD_WORDS = ("cancelled", "canceled", "postponed", "relocated")
 log = logging.getLogger(__name__)
@@ -171,10 +175,69 @@ def fetch_opera_house(get_text, days, w) -> list[dict]:
 
 # ---------- ICC Sydney + TikTok Entertainment Centre ----------
 
-def fetch_icc(get_text, days, w) -> list[dict]:
-    """ICC Sydney and TikTok Entertainment Centre list; no start times there, so every item is timed False."""
+_RANGE = re.compile(r"\d\s*[ap]\.?m\s*(?:-|–|—|to)\s*\d", re.I)
+
+
+def _icc_times(html: str) -> list[dtime]:
+    """Start times in the detail page's date header: 'SATURDAY 19 DECEMBER 2026, 3pm and 7:30pm' -> [15:00, 19:30].
+    Opening hours ('10am - 5pm') are not a session start, so they give no time."""
+    head = re.search(r'(?s)class="event_date">(.*?)</h3>', _COMMENT.sub("", html))
+    text = _text(head[1]) if head else ""
+    return [] if _RANGE.search(text) else [ampm(m) for m in _TIME.finditer(text)]
+
+
+def _icc_add_times(get_text, cards: list[dict]) -> None:
+    """Times come from the detail page; dates stay the list's (a header once said 2026 for a 2027 show).
+    The latest session is the crowd that matters. A multi-day run with several times (one per day?) stays untimed."""
+    if len(cards) > ICC_MAX_DETAILS:
+        log.warning("icc: detail fetch cap reached, %d events left without times", len(cards) - ICC_MAX_DETAILS)
+    for c in cards[:ICC_MAX_DETAILS]:
+        try:
+            times = _icc_times(get_text(c["url"]))
+        except Exception as e:
+            log.warning("icc: no detail for %s, times unknown (%s)", c["url"], clean(str(e)))
+            continue
+        if times and (len(c["run"]) == 1 or len(set(times)) == 1):
+            c["time"] = f"{max(times):%H:%M}"
+
+
+def _remember(cards: dict, page: set, path: Path, today: date) -> dict:
+    """The ICC list drops an event once its run has started, so day 2+ of a run vanished. Each scan saves every live
+    card's whole run; a saved run comes back when it has started, is not over and its card is gone from the page.
+    A card still on the page (cancelled included) is never brought back, nor is one that vanished before it started."""
+    try:
+        prev = json.loads(path.read_text("utf-8"))
+    except FileNotFoundError:
+        prev = {}
+    except OSError as e:  # unreadable now (OneDrive lock): keep the file for the next scan
+        log.warning("icc: seen list not read (%s)", type(e).__name__)
+        return cards
+    except ValueError:
+        log.warning("icc: seen list is not JSON, starting it again")
+        prev = {}
+    t = today.isoformat()
+    need = {"name", "venue", "url", "info", "run", "time"}
+    back = {s: p for s, p in (prev.items() if isinstance(prev, dict) else ())
+            if s not in page and isinstance(p, dict) and need <= set(p) and p["run"] and min(p["run"]) <= t <= max(p["run"])}
+    if back:
+        log.info("icc: started runs kept from earlier scans: %s", ", ".join(sorted(p["name"] for p in back.values())))
+    merged = cards | back
+    try:
+        tmp = path.with_suffix(".tmp")
+        path.parent.mkdir(exist_ok=True)
+        tmp.write_text(json.dumps({s: c for s, c in merged.items() if max(c["run"]) >= t}, ensure_ascii=False, indent=1), "utf-8")
+        os.replace(tmp, path)
+    except OSError as e:  # a locked OneDrive file must not lose today's events
+        log.warning("icc: seen list not saved (%s)", type(e).__name__)
+    return merged
+
+
+def fetch_icc(get_text, days, w, seen: Path | None = None) -> list[dict]:
+    """ICC Sydney and TikTok Entertainment Centre list, with start times from each in-window event's detail page.
+    With seen (a JSON file), runs that dropped off the list after starting are kept (see _remember)."""
     first, last = _window(days)
-    out = []
+    inside = lambda d: first <= _noon(date.fromisoformat(d)) < last
+    cards, page = {}, set()  # live cards by slug; every event slug on the page, cancelled ones included
     for attrs, block in _ARTICLE.findall(get_text(ICC)):
         try:
             href = re.search(r'<a href="(https?://[^"]+)"', block)[1].split("?")[0]
@@ -183,17 +246,24 @@ def fetch_icc(get_text, days, w) -> list[dict]:
             run = _dates(re.search(r'(?s)class="published">(.*?)</span>', block)[1])
         except (TypeError, ValueError, KeyError):
             continue  # not an event card (no link, no date) or a link to some other organiser
+        page.add(_slug(href))
+        status = _STATUS.search(title)
+        if status and status[1].lower() in DEAD_WORDS:
+            continue
+        kind = (re.search(r"event-categories-([\w-]+)", attrs) or [0, ""])[1]
+        if kind == "exhibitions" and len(run) > MAX_EXHIBITION_DAYS:
+            continue
+        cards[_slug(href)] = {"name": _STATUS.sub("", title), "venue": venue, "url": href, "info": ICC_INFO.get(kind, "Event"),
+                              "run": [d.isoformat() for d in run], "time": None}
+    _icc_add_times(get_text, [c for c in cards.values() if any(inside(d) for d in c["run"])])
+    if seen is not None:
         try:
-            status = _STATUS.search(title)
-            if status and status[1].lower() in DEAD_WORDS:
-                continue
-            kind = (re.search(r"event-categories-([\w-]+)", attrs) or [0, ""])[1]
-            if kind == "exhibitions" and len(run) > MAX_EXHIBITION_DAYS:
-                continue
-            name = _STATUS.sub("", title)
-            for d in run:
-                if first <= _noon(d) < last:
-                    out.append(_item("icc", _slug(href), d, name, venue, ICC_INFO.get(kind, "Event"), href))
-        except (TypeError, ValueError) as e:
-            log.warning("icc: skipped malformed event (%s)", type(e).__name__)
+            cards = _remember(cards, page, seen, min(days))
+        except Exception as e:  # the saved list is a bonus: never lose the live list over it
+            log.warning("icc: seen list skipped (%s)", type(e).__name__)
+    out = []
+    for slug, c in cards.items():
+        t = dtime.fromisoformat(c["time"]) if c["time"] else None
+        for d in map(date.fromisoformat, filter(inside, c["run"])):
+            out.append(_item("icc", slug, d, c["name"], c["venue"], c["info"], c["url"], datetime.combine(d, t, tzinfo=SYD) if t else None))
     return out

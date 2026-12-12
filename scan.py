@@ -80,8 +80,9 @@ def run(now: datetime, root: Path, get_text=None, call_claude=None, publish_fn=N
             results[name], sources[name] = [], _err(e)
             log.warning("%s: %s", name, sources[name])
 
+    extra = {"icc": {"seen": root / "cache" / "icc_seen.json"}}  # ICC runs vanish from its list once started
     for name, fetch in FEEDS.items():
-        collect(name, lambda fetch=fetch: fetch(get_text, days, w))
+        collect(name, lambda fetch=fetch, kw=extra.get(name, {}): fetch(get_text, days, w, **kw))
     collect("weather", lambda: weather.fetch_rain(get_text, w))
     rain = results["weather"] or set()
 

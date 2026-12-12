@@ -1,5 +1,6 @@
+import re
 import unittest
-from datetime import date, datetime
+from datetime import date, datetime, time as dtime
 from unittest import mock
 
 from taxi.model import SYD
@@ -160,6 +161,92 @@ class TestIcc(unittest.TestCase):
     def test_page_failure_raises(self):
         with self.assertRaises(SourceError):
             fetch_icc(lambda u: (_ for _ in ()).throw(SourceError("down")), self.DAYS, {})
+
+    @staticmethod
+    def head(text):
+        return f'<div class="post_meta"><h3 class="event_date">{text}</h3></div><p>Doors 6.00pm</p>'
+
+    def test_header_times(self):
+        self.assertEqual(arts._icc_times(self.head("SATURDAY 19 DECEMBER 2026, 3pm and 7:30pm")), [dtime(15), dtime(19, 30)])
+        self.assertEqual(arts._icc_times(self.head("Friday 21 May 2027 8:00pm")), [dtime(20)])
+        self.assertEqual(arts._icc_times(self.head("SUNDAY 14 MARCH 2027, 8.00PM")), [dtime(20)])
+        self.assertEqual(arts._icc_times(self.head("SATURDAY 3 APRIL 2027")), [])  # "3 AP" is not a time
+        self.assertEqual(arts._icc_times("<p>Show Start: 7.30pm</p>"), [])  # only the header counts
+
+    def test_detail_times(self):
+        pages = {"https://tiktokentcent.com/event/ebi-live/": self.head("SATURDAY 5 DECEMBER 2026, 2pm & 8:00pm"),
+                 "https://iccsydney.com.au/events/strangers-friends-and-lovers-a-night-out-with-esther-perel/":
+                     self.head("FRIDAY 11 - SATURDAY 12 DECEMBER 2026, 6pm and 8pm")}
+
+        def get(u):
+            if u in pages:
+                return pages[u]
+            if "the-2-johnnies" in u:
+                raise SourceError("HTTP 500")
+            return fx("arts_icc.html")
+        with self.assertLogs("taxi.sources.arts", "WARNING"):
+            items = {i["id"]: i for i in fetch_icc(get, self.DAYS, {})}
+        e = items["icc:ebi-live-20261205"]
+        self.assertEqual((e["timed"], e["start"]), (True, datetime(2026, 12, 5, 20, 0, tzinfo=SYD)))  # the latest session
+        self.assertFalse(items["icc:strangers-friends-and-lovers-a-night-out-with-esther-perel-20261211"]["timed"])  # which day is which?
+        self.assertFalse(items["icc:the-2-johnnies-20261210"]["timed"])  # detail failed: still listed, untimed
+
+    def test_opening_hours_are_not_a_start(self):
+        self.assertEqual(arts._icc_times(self.head("SATURDAY 6 MARCH 2027, 10am - 5pm")), [])
+        self.assertEqual(arts._icc_times(self.head("SATURDAY 6 MARCH 2027, 10am to 5:30pm")), [])
+
+
+class TestIccSeen(unittest.TestCase):
+    """The ICC list drops an event once its run has started; fetch_icc(seen=...) keeps the rest of the run."""
+    SLUG = "strangers-friends-and-lovers-a-night-out-with-esther-perel"
+
+    def setUp(self):
+        import tempfile
+        from pathlib import Path
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.path = Path(tmp.name) / "cache" / "icc_seen.json"
+        self.full = fx("arts_icc.html")
+
+    def without(self, *slugs, cancel=()):
+        """The list page with these cards removed, and these cards marked CANCELLED."""
+        html = self.full
+        for s in slugs:
+            html = re.sub(rf'(?s)<article\b(?:(?!</article>).)*/{s}/(?:(?!</article>).)*</article>', "", html)
+        for s in cancel:
+            html = re.sub(rf'(/{s}/">[^<]*)</a></h2>', r"\1 | CANCELLED</a></h2>", html)
+        return html
+
+    def esther(self, html, *days):
+        return sorted(i["id"][-8:] for i in fetch_icc(lambda u: html, [date(2026, 12, d) for d in days], {}, seen=self.path)
+                      if self.SLUG in i["id"])
+
+    def test_started_run_comes_back_after_gap_day_reruns(self):
+        self.esther(self.full, 4, 5)  # far ahead: the whole run is saved, not only the days in the window
+        gone = self.without(self.SLUG)
+        self.assertNotEqual(gone, self.full)
+        self.assertEqual(self.esther(gone, 11, 12), ["20261211", "20261212"])
+        self.assertEqual(self.esther(gone, 12), ["20261212"])
+        self.assertEqual(self.esther(gone, 12), ["20261212"])  # a rerun the same day keeps it
+        self.assertEqual(self.esther(gone, 14), [])  # over
+
+    def test_cancelled_or_pulled_is_not_brought_back(self):
+        self.esther(self.full, 4, 5)
+        self.assertEqual(self.esther(self.without(cancel=[self.SLUG]), 11, 12), [])
+        self.esther(self.full, 4, 5)
+        self.assertEqual(self.esther(self.without(self.SLUG), 10, 11, 12), [])  # vanished before it started
+
+    def test_bad_or_locked_file(self):
+        self.path.parent.mkdir()
+        self.path.write_text("not json", "utf-8")
+        with self.assertLogs("taxi.sources.arts", "WARNING"):
+            self.assertEqual(self.esther(self.full, 11, 12), ["20261211", "20261212"])
+        saved = self.path.read_text("utf-8")
+        self.assertIn(self.SLUG, saved)  # started again
+        with mock.patch.object(type(self.path), "read_text", side_effect=PermissionError), \
+                self.assertLogs("taxi.sources.arts", "WARNING"):
+            self.assertEqual(self.esther(self.without(self.SLUG), 12), [])
+        self.assertEqual(self.path.read_text("utf-8"), saved)  # unreadable is not overwritten
 
 
 if __name__ == "__main__":
