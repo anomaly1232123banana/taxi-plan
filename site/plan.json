@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-12T17:13:09+11:00",
+ "generated_at": "2026-12-13T10:00:02+11:00",
  "status": "ok",
  "sources": {
   "songkick": "ok",
@@ -15,196 +15,10 @@
   "livetraffic": "ok",
   "weather": "ok",
   "estimate": "ok",
-  "gapfill": "cached",
+  "gapfill": "ok",
   "review": "ok"
  },
  "days": [
-  {
-   "date": "2026-12-12",
-   "entries": [
-    {
-     "type": "quiet",
-     "block": [
-      0,
-      120
-     ],
-     "until": "15:10",
-     "next": "Handel’s Messiah",
-     "nearby": [
-      {
-       "name": "Four Seasons Hotel Sydney",
-       "address": "199 George St, Sydney NSW 2000",
-       "lat": -33.8617,
-       "lon": 151.2076
-      },
-      {
-       "name": "Hilton Sydney",
-       "address": "488 George St, Sydney NSW 2000",
-       "lat": -33.8718,
-       "lon": 151.2076
-      },
-      {
-       "name": "InterContinental Sydney",
-       "address": "117 Macquarie St, Sydney NSW 2000",
-       "lat": -33.8629,
-       "lon": 151.2124
-      }
-     ]
-    },
-    {
-     "type": "stop",
-     "block": [
-      120,
-      240
-     ],
-     "id": "oh:handels-messiah-20261212",
-     "kind": "event",
-     "name": "Handel’s Messiah",
-     "score": 54,
-     "exit": "15:15",
-     "start": "13:00",
-     "desc": "下午场古典合唱音乐会，年长观众，散场后乘车意愿高。",
-     "verified": true,
-     "address": "Bennelong Point, Sydney NSW 2000",
-     "lat": -33.8568,
-     "lon": 151.2153,
-     "size": 2000,
-     "age_lo": 40,
-     "age_hi": 78,
-     "wait": "歌剧院东侧Macquarie St出租车候客区",
-     "drive_min": 5,
-     "drive_from": null,
-     "url": "https://www.sydneyoperahouse.com/sydney-philharmonia-choirs/2026-season/handels-messiah"
-    },
-    {
-     "type": "stop",
-     "block": [
-      240,
-      360
-     ],
-     "id": "lt:295643-20261212",
-     "kind": "event",
-     "name": "Race Day – Randwick",
-     "score": 51,
-     "exit": "17:55",
-     "start": "12:30",
-     "desc": "周六赛马日,观众多为盛装打扮的中年人,散场后集中叫车,但周边道路封闭至19:00,需提前绕行。",
-     "verified": true,
-     "address": "Alison Rd, Randwick NSW 2031",
-     "lat": -33.905,
-     "lon": 151.229,
-     "size": 15000,
-     "age_lo": 22,
-     "age_hi": 70,
-     "wait": "Randwick赛马场Alison Road出口或Doncaster Ave附近的出租车候客点",
-     "drive_min": 20,
-     "drive_from": "Handel’s Messiah",
-     "url": "https://www.livetraffic.com/"
-    },
-    {
-     "type": "quiet",
-     "block": [
-      360,
-      480
-     ],
-     "until": "21:02",
-     "next": "Strangers, Friends, and Lovers: A Night Out with Esther Perel",
-     "nearby": [
-      {
-       "name": "The Star Sydney",
-       "address": "80 Pyrmont St, Pyrmont NSW 2009",
-       "lat": -33.8687,
-       "lon": 151.1956
-      },
-      {
-       "name": "Hyatt Regency Sydney",
-       "address": "161 Sussex St, Sydney NSW 2000",
-       "lat": -33.8697,
-       "lon": 151.2033
-      },
-      {
-       "name": "Novotel Sydney Darling Harbour",
-       "address": "100 Murray St, Pyrmont NSW 2009",
-       "lat": -33.872,
-       "lon": 151.1978
-      }
-     ]
-    },
-    {
-     "type": "stop",
-     "block": [
-      480,
-      600
-     ],
-     "id": "icc:strangers-friends-and-lovers-a-night-out-with-esther-perel-20261212",
-     "kind": "event",
-     "name": "Strangers, Friends, and Lovers: A Night Out with Esther Perel",
-     "score": 40,
-     "exit": "21:30",
-     "start": null,
-     "desc": "开始时间未公布，按晚场估计，讲座类活动，观众收入较高，散场较集中。",
-     "verified": true,
-     "address": "14 Darling Dr, Sydney NSW 2000",
-     "lat": -33.8745,
-     "lon": 151.199,
-     "size": 2000,
-     "age_lo": 28,
-     "age_hi": 60,
-     "wait": "ICC Sydney的Darling Drive出租车区",
-     "drive_min": 28,
-     "drive_from": "Race Day – Randwick",
-     "url": "https://iccsydney.com.au/events/strangers-friends-and-lovers-a-night-out-with-esther-perel/"
-    },
-    {
-     "type": "stop",
-     "block": [
-      600,
-      720
-     ],
-     "id": "vn:accor-harry_styles_together_together_tour_2026-20261212",
-     "kind": "event",
-     "name": "Harry Styles: Together, Together Tour 2026",
-     "score": 40,
-     "exit": "22:45",
-     "start": "18:00",
-     "desc": "超大型体育场演唱会，年轻女性和家长居多，散场时出租车极度紧缺，需求最高。",
-     "verified": true,
-     "address": "Edwin Flack Ave, Sydney Olympic Park NSW 2127",
-     "lat": -33.8473,
-     "lon": 151.0634,
-     "size": 75000,
-     "age_lo": 12,
-     "age_hi": 40,
-     "wait": "Olympic Blvd靠近Accor体育场的路边",
-     "drive_min": 21,
-     "drive_from": "Strangers, Friends, and Lovers: A Night Out with Esther Perel",
-     "url": "https://www.accorstadium.com.au/events/harry_styles_together_together_tour_2026"
-    },
-    {
-     "type": "quiet",
-     "block": [
-      720,
-      900
-     ],
-     "until": null,
-     "next": null,
-     "nearby": [
-      {
-       "name": "The Star Sydney",
-       "address": "80 Pyrmont St, Pyrmont NSW 2009",
-       "lat": -33.8687,
-       "lon": 151.1956
-      },
-      {
-       "name": "Crown Sydney",
-       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
-       "lat": -33.8624,
-       "lon": 151.2011
-      }
-     ]
-    }
-   ]
-  },
   {
    "date": "2026-12-14",
    "entries": [
@@ -246,7 +60,7 @@
      "id": "oh:-the-nutcracker-20261214",
      "kind": "event",
      "name": "The Nutcracker",
-     "score": 61,
+     "score": 53,
      "exit": "20:35",
      "start": "18:30",
      "desc": "歌剧院芭蕾舞剧《胡桃夹子》，家庭与中老年观众为主，消费力较强，散场后在 Circular Quay 打车需求集中。",
@@ -268,24 +82,24 @@
       600,
       720
      ],
-     "id": "tm:13006459BEE3B8C8",
+     "id": "au:concerts-668",
      "kind": "event",
-     "name": "Guns N' Roses: World Tour 2026",
-     "score": 50,
+     "name": "Guns N Roses",
+     "score": 59,
      "exit": "23:00",
      "start": "18:15",
-     "desc": "枪与玫瑰体育场演唱会，约六万人，散场后打车需求极大，建议提前在周边等候，注意交通管制。",
+     "desc": "枪与玫瑰体育场演唱会,观众以中年为主,散场人流极大,建议提前在 Moore Park 附近排队等候。",
      "verified": true,
      "address": "Grand Pde, Sydney Olympic Park NSW 2127",
      "lat": -33.8434,
      "lon": 151.0671,
-     "size": 60000,
-     "age_lo": 22,
+     "size": 45000,
+     "age_lo": 25,
      "age_hi": 55,
-     "wait": "Engie Stadium(Moore Park)旁的 Driver Avenue 或 Anzac Parade 出租车候客区",
+     "wait": "Moore Park 的 Driver Avenue 或 Anzac Parade 靠近 Cleveland St 一侧",
      "drive_min": 24,
      "drive_from": "The Nutcracker",
-     "url": "https://www.ticketmaster.com.au/guns-n-roses-world-tour-2026-olympic-park-14-12-2026/event/13006459BEE3B8C8"
+     "url": "https://www.austadiums.com/concerts/event/668"
     },
     {
      "type": "quiet",
@@ -353,7 +167,7 @@
      "id": "mt:201477",
      "kind": "event",
      "name": "Christmas at Sydney Town Hall",
-     "score": 66,
+     "score": 55,
      "exit": "21:30",
      "start": "20:00",
      "desc": "市政厅圣诞活动,年龄层较高,可能含合唱类节目,散场后市中心打车需求中等。",
@@ -617,6 +431,113 @@
      "drive_min": 8,
      "drive_from": "Christmas Carol Goes Wrong",
      "url": "https://www.ticketmaster.com.au/a-beautiful-noise-pyrmont-17-12-2026/event/130064BD9A0349FF"
+    },
+    {
+     "type": "quiet",
+     "block": [
+      720,
+      900
+     ],
+     "until": null,
+     "next": null,
+     "nearby": [
+      {
+       "name": "The Star Sydney",
+       "address": "80 Pyrmont St, Pyrmont NSW 2009",
+       "lat": -33.8687,
+       "lon": 151.1956
+      },
+      {
+       "name": "Crown Sydney",
+       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
+       "lat": -33.8624,
+       "lon": 151.2011
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "entries": [
+    {
+     "type": "quiet",
+     "block": [
+      0,
+      480
+     ],
+     "until": "21:15",
+     "next": "Christmas Carol Goes Wrong",
+     "nearby": [
+      {
+       "name": "Four Seasons Hotel Sydney",
+       "address": "199 George St, Sydney NSW 2000",
+       "lat": -33.8617,
+       "lon": 151.2076
+      },
+      {
+       "name": "Hilton Sydney",
+       "address": "488 George St, Sydney NSW 2000",
+       "lat": -33.8718,
+       "lon": 151.2076
+      },
+      {
+       "name": "InterContinental Sydney",
+       "address": "117 Macquarie St, Sydney NSW 2000",
+       "lat": -33.8629,
+       "lon": 151.2124
+      }
+     ]
+    },
+    {
+     "type": "stop",
+     "block": [
+      480,
+      600
+     ],
+     "id": "oh:christmas-carol-goes-wrong-20261218",
+     "kind": "event",
+     "name": "Christmas Carol Goes Wrong",
+     "score": 51,
+     "exit": "21:20",
+     "start": "19:00",
+     "desc": "歌剧院音乐厅喜剧演出,观众消费能力较好,晚上九点半左右散场,适合在 Circular Quay 等候。",
+     "verified": true,
+     "address": "Bennelong Point, Sydney NSW 2000",
+     "lat": -33.8568,
+     "lon": 151.2153,
+     "size": 2000,
+     "age_lo": 28,
+     "age_hi": 65,
+     "wait": "歌剧院东侧 Macquarie St 或 Circular Quay 出租车候车区",
+     "drive_min": 5,
+     "drive_from": null,
+     "url": "https://www.sydneyoperahouse.com/theatre/christmas-carol-goes-wrong"
+    },
+    {
+     "type": "stop",
+     "block": [
+      600,
+      720
+     ],
+     "id": "tm:130064BD9A034A03",
+     "kind": "event",
+     "name": "A Beautiful Noise",
+     "score": 61,
+     "exit": "22:00",
+     "start": "19:30",
+     "desc": "音乐剧晚场,中老年观众多,消费能力不错,散场后去市区和住宅区的长单较多。",
+     "verified": true,
+     "address": "55 Pirrama Rd, Pyrmont NSW 2009",
+     "lat": -33.868,
+     "lon": 151.1945,
+     "size": 2000,
+     "age_lo": 30,
+     "age_hi": 70,
+     "wait": "Pyrmont 的 Pirrama Rd 或 Star 赌场出租车候车区",
+     "drive_min": 8,
+     "drive_from": "Christmas Carol Goes Wrong",
+     "url": "https://www.ticketmaster.com.au/a-beautiful-noise-pyrmont-18-12-2026/event/130064BD9A034A03"
     },
     {
      "type": "quiet",
