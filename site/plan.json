@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-13T10:00:02+11:00",
+ "generated_at": "2026-12-14T10:00:02+11:00",
  "status": "ok",
  "sources": {
   "songkick": "ok",
@@ -85,7 +85,7 @@
      "id": "au:concerts-668",
      "kind": "event",
      "name": "Guns N Roses",
-     "score": 59,
+     "score": 51,
      "exit": "23:00",
      "start": "18:15",
      "desc": "枪与玫瑰体育场演唱会,观众以中年为主,散场人流极大,建议提前在 Moore Park 附近排队等候。",
@@ -133,9 +133,9 @@
      "type": "quiet",
      "block": [
       0,
-      480
+      600
      ],
-     "until": "21:25",
+     "until": "21:55",
      "next": "Christmas at Sydney Town Hall",
      "nearby": [
       {
@@ -161,14 +161,14 @@
     {
      "type": "stop",
      "block": [
-      480,
-      600
+      600,
+      720
      ],
      "id": "mt:201477",
      "kind": "event",
      "name": "Christmas at Sydney Town Hall",
-     "score": 55,
-     "exit": "21:30",
+     "score": 60,
+     "exit": "22:00",
      "start": "20:00",
      "desc": "市政厅圣诞活动,年龄层较高,可能含合唱类节目,散场后市中心打车需求中等。",
      "verified": true,
@@ -186,7 +186,7 @@
     {
      "type": "quiet",
      "block": [
-      600,
+      720,
       900
      ],
      "until": null,
@@ -203,12 +203,6 @@
        "address": "80 Pyrmont St, Pyrmont NSW 2009",
        "lat": -33.8687,
        "lon": 151.1956
-      },
-      {
-       "name": "Four Seasons Hotel Sydney",
-       "address": "199 George St, Sydney NSW 2000",
-       "lat": -33.8617,
-       "lon": 151.2076
       }
      ]
     }
@@ -221,130 +215,28 @@
      "type": "quiet",
      "block": [
       0,
-      120
-     ],
-     "until": "15:22",
-     "next": "A Beautiful Noise",
-     "nearby": [
-      {
-       "name": "Hyatt Regency Sydney",
-       "address": "161 Sussex St, Sydney NSW 2000",
-       "lat": -33.8697,
-       "lon": 151.2033
-      },
-      {
-       "name": "Novotel Sydney Darling Harbour",
-       "address": "100 Murray St, Pyrmont NSW 2009",
-       "lat": -33.872,
-       "lon": 151.1978
-      },
-      {
-       "name": "Sofitel Sydney Darling Harbour",
-       "address": "12 Darling Dr, Sydney NSW 2000",
-       "lat": -33.8726,
-       "lon": 151.1986
-      }
-     ]
-    },
-    {
-     "type": "stop",
-     "block": [
-      120,
-      240
-     ],
-     "id": "tm:130064BD9A0249E4",
-     "kind": "event",
-     "name": "A Beautiful Noise",
-     "score": 51,
-     "exit": "15:30",
-     "start": "13:00",
-     "desc": "《A Beautiful Noise》周三日场,观众多为中老年人和团体,散场后下午打车需求温和。",
-     "verified": true,
-     "address": "55 Pirrama Rd, Pyrmont NSW 2009",
-     "lat": -33.868,
-     "lon": 151.1945,
-     "size": 1800,
-     "age_lo": 10,
-     "age_hi": 80,
-     "wait": "Lyric Theatre所在Pirrama Road或The Star赌场门口出租车候客点",
-     "drive_min": 8,
-     "drive_from": null,
-     "url": "https://www.ticketmaster.com.au/a-beautiful-noise-pyrmont-16-12-2026/event/130064BD9A0249E4"
-    },
-    {
-     "type": "quiet",
-     "block": [
-      240,
-      600
-     ],
-     "until": "21:55",
-     "next": "A Beautiful Noise",
-     "nearby": [
-      {
-       "name": "Hyatt Regency Sydney",
-       "address": "161 Sussex St, Sydney NSW 2000",
-       "lat": -33.8697,
-       "lon": 151.2033
-      },
-      {
-       "name": "Novotel Sydney Darling Harbour",
-       "address": "100 Murray St, Pyrmont NSW 2009",
-       "lat": -33.872,
-       "lon": 151.1978
-      },
-      {
-       "name": "Sofitel Sydney Darling Harbour",
-       "address": "12 Darling Dr, Sydney NSW 2000",
-       "lat": -33.8726,
-       "lon": 151.1986
-      }
-     ]
-    },
-    {
-     "type": "stop",
-     "block": [
-      600,
-      720
-     ],
-     "id": "tm:130064BD9A0249E6",
-     "kind": "event",
-     "name": "A Beautiful Noise",
-     "score": 61,
-     "exit": "22:00",
-     "start": "19:30",
-     "desc": "《A Beautiful Noise》周三晚场,中年及以上观众居多,散场集中,去市区和北岸的单较多。",
-     "verified": true,
-     "address": "55 Pirrama Rd, Pyrmont NSW 2009",
-     "lat": -33.868,
-     "lon": 151.1945,
-     "size": 1800,
-     "age_lo": 18,
-     "age_hi": 80,
-     "wait": "Lyric Theatre所在Pirrama Road或The Star赌场门口出租车候客点",
-     "drive_min": 5,
-     "drive_from": "A Beautiful Noise",
-     "url": "https://www.ticketmaster.com.au/a-beautiful-noise-pyrmont-16-12-2026/event/130064BD9A0249E6"
-    },
-    {
-     "type": "quiet",
-     "block": [
-      720,
       900
      ],
      "until": null,
      "next": null,
      "nearby": [
       {
-       "name": "The Star Sydney",
-       "address": "80 Pyrmont St, Pyrmont NSW 2009",
-       "lat": -33.8687,
-       "lon": 151.1956
+       "name": "Four Seasons Hotel Sydney",
+       "address": "199 George St, Sydney NSW 2000",
+       "lat": -33.8617,
+       "lon": 151.2076
       },
       {
-       "name": "Crown Sydney",
-       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
-       "lat": -33.8624,
-       "lon": 151.2011
+       "name": "Hilton Sydney",
+       "address": "488 George St, Sydney NSW 2000",
+       "lat": -33.8718,
+       "lon": 151.2076
+      },
+      {
+       "name": "InterContinental Sydney",
+       "address": "117 Macquarie St, Sydney NSW 2000",
+       "lat": -33.8629,
+       "lon": 151.2124
       }
      ]
     }
@@ -413,24 +305,24 @@
       600,
       720
      ],
-     "id": "tm:130064BD9A0349FF",
+     "id": "icc:love-actually-in-concert-20261217",
      "kind": "event",
-     "name": "A Beautiful Noise",
-     "score": 63,
-     "exit": "22:00",
+     "name": "Love Actually in Concert",
+     "score": 50,
+     "exit": "22:30",
      "start": "19:30",
-     "desc": "尼尔·戴蒙德音乐剧,观众年长、消费力高,散场后打车需求大,可接去市区和酒店的客人。",
+     "desc": "电影配乐音乐会,观众以30至50岁女性和情侣为主,约22:30散场,短途进市区和回郊区的车程都不少,出手中等偏上。",
      "verified": true,
-     "address": "55 Pirrama Rd, Pyrmont NSW 2009",
-     "lat": -33.868,
-     "lon": 151.1945,
-     "size": 2000,
-     "age_lo": 30,
-     "age_hi": 72,
-     "wait": "Lyric Theatre 外 Pirrama Rd 或星港娱乐场 The Star 门口",
-     "drive_min": 8,
+     "address": "Darling Dr, Sydney NSW 2000",
+     "lat": -33.8758,
+     "lon": 151.1991,
+     "size": 3500,
+     "age_lo": 28,
+     "age_hi": 65,
+     "wait": "TikTok娱乐中心(Haymarket)外Darling Drive或Sussex街出租车候客点,散场时人流集中在此",
+     "drive_min": 7,
      "drive_from": "Christmas Carol Goes Wrong",
-     "url": "https://www.ticketmaster.com.au/a-beautiful-noise-pyrmont-17-12-2026/event/130064BD9A0349FF"
+     "url": "https://tiktokentcent.com/event/love-actually-in-concert/"
     },
     {
      "type": "quiet",
@@ -498,7 +390,7 @@
      "id": "oh:christmas-carol-goes-wrong-20261218",
      "kind": "event",
      "name": "Christmas Carol Goes Wrong",
-     "score": 51,
+     "score": 59,
      "exit": "21:20",
      "start": "19:00",
      "desc": "歌剧院音乐厅喜剧演出,观众消费能力较好,晚上九点半左右散场,适合在 Circular Quay 等候。",
@@ -523,7 +415,7 @@
      "id": "tm:130064BD9A034A03",
      "kind": "event",
      "name": "A Beautiful Noise",
-     "score": 61,
+     "score": 70,
      "exit": "22:00",
      "start": "19:30",
      "desc": "音乐剧晚场,中老年观众多,消费能力不错,散场后去市区和住宅区的长单较多。",
