@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths: ["site/**"]
+  schedule:
+    - cron: "15 0 * * *"  # redeploys the latest plan each morning, so a failed push deploy fixes itself
   workflow_dispatch:
 permissions: {contents: read, pages: write, id-token: write}
 concurrency: {group: pages, cancel-in-progress: true}
