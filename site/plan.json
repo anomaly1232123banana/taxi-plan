@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-15T21:45:50+11:00",
+ "generated_at": "2026-12-16T00:00:03+11:00",
  "status": "ok",
  "sources": {
   "songkick": "ok",
@@ -289,7 +289,7 @@
      "id": "oh:christmas-carol-goes-wrong-20261218",
      "kind": "event",
      "name": "Christmas Carol Goes Wrong",
-     "score": 51,
+     "score": 59,
      "exit": "21:20",
      "start": "19:00",
      "desc": "歌剧院音乐厅喜剧演出,观众消费能力较好,晚上九点半左右散场,适合在 Circular Quay 等候。",
@@ -314,7 +314,7 @@
      "id": "tm:130064BD9A034A03",
      "kind": "event",
      "name": "A Beautiful Noise",
-     "score": 61,
+     "score": 70,
      "exit": "22:00",
      "start": "19:30",
      "desc": "音乐剧晚场,中老年观众多,消费能力不错,散场后去市区和住宅区的长单较多。",
