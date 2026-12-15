@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-15T10:00:04+11:00",
+ "generated_at": "2026-12-15T21:45:50+11:00",
  "status": "ok",
  "sources": {
   "songkick": "ok",
@@ -15,7 +15,7 @@
   "livetraffic": "ok",
   "weather": "ok",
   "estimate": "ok",
-  "gapfill": "ok",
+  "gapfill": "cached",
   "review": "ok"
  },
  "days": [
@@ -28,8 +28,8 @@
       0,
       480
      ],
-     "until": "21:25",
-     "next": "Christmas at Sydney Town Hall",
+     "until": "21:30",
+     "next": "The Nutcracker",
      "nearby": [
       {
        "name": "Four Seasons Hotel Sydney",
@@ -57,24 +57,24 @@
       480,
       600
      ],
-     "id": "mt:201477",
+     "id": "oh:-the-nutcracker-20261215",
      "kind": "event",
-     "name": "Christmas at Sydney Town Hall",
-     "score": 55,
-     "exit": "21:30",
-     "start": "20:00",
-     "desc": "市政厅圣诞活动,年龄层较高,可能含合唱类节目,散场后市中心打车需求中等。",
+     "name": "The Nutcracker",
+     "score": 46,
+     "exit": "21:35",
+     "start": "19:30",
+     "desc": "《胡桃夹子》芭蕾晚场,家庭和中年观众为主,散场后在歌剧院门口打车的人较多,消费力强。",
      "verified": true,
-     "address": "483 George St, Sydney NSW 2000",
-     "lat": -33.8732,
-     "lon": 151.2061,
+     "address": "Bennelong Point, Sydney NSW 2000",
+     "lat": -33.8568,
+     "lon": 151.2153,
      "size": 1500,
-     "age_lo": 25,
-     "age_hi": 75,
-     "wait": "市政厅George Street侧或Town Hall站附近的候客位",
+     "age_lo": 6,
+     "age_hi": 70,
+     "wait": "悉尼歌剧院东侧Macquarie Street或Circular Quay出租车候客点",
      "drive_min": 5,
      "drive_from": null,
-     "url": "https://www.moshtix.com.au/v2/event/christmas-at-sydney-town-hall/201477"
+     "url": "https://www.sydneyoperahouse.com/the-australian-ballet/2026-season/-the-nutcracker"
     },
     {
      "type": "quiet",
