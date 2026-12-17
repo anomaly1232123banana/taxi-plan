@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-17T00:00:05+11:00",
- "status": "ok",
+ "generated_at": "2026-12-18T00:00:01+11:00",
+ "status": "partial",
  "sources": {
   "songkick": "ok",
   "austadiums": "ok",
@@ -14,45 +14,11 @@
   "moshtix": "ok",
   "livetraffic": "ok",
   "weather": "ok",
-  "estimate": "ok",
-  "gapfill": "ok",
-  "review": "ok"
+  "estimate": "error: You've hit your 5-hour limit · resets 1:40am (Australia/Sydney)",
+  "gapfill": "error: You've hit your 5-hour limit · resets 1:40am (Australia/Sydney)",
+  "review": "error: You've hit your 5-hour limit · resets 1:40am (Australia/Sydney)"
  },
  "days": [
-  {
-   "date": "2026-12-16",
-   "entries": [
-    {
-     "type": "quiet",
-     "block": [
-      0,
-      900
-     ],
-     "until": null,
-     "next": null,
-     "nearby": [
-      {
-       "name": "Four Seasons Hotel Sydney",
-       "address": "199 George St, Sydney NSW 2000",
-       "lat": -33.8617,
-       "lon": 151.2076
-      },
-      {
-       "name": "Hilton Sydney",
-       "address": "488 George St, Sydney NSW 2000",
-       "lat": -33.8718,
-       "lon": 151.2076
-      },
-      {
-       "name": "InterContinental Sydney",
-       "address": "117 Macquarie St, Sydney NSW 2000",
-       "lat": -33.8629,
-       "lon": 151.2124
-      }
-     ]
-    }
-   ]
-  },
   {
    "date": "2026-12-17",
    "entries": [
@@ -62,7 +28,7 @@
       0,
       480
      ],
-     "until": "21:15",
+     "until": "21:25",
      "next": "Christmas Carol Goes Wrong",
      "nearby": [
       {
@@ -95,10 +61,10 @@
      "kind": "event",
      "name": "Christmas Carol Goes Wrong",
      "score": 53,
-     "exit": "21:20",
+     "exit": "21:30",
      "start": "19:00",
      "desc": "喜剧话剧,观众中年为主、消费力较高,散场后打车需求集中,可接长途。",
-     "verified": true,
+     "verified": null,
      "address": "Bennelong Point, Sydney NSW 2000",
      "lat": -33.8568,
      "lon": 151.2153,
@@ -123,7 +89,7 @@
      "exit": "22:30",
      "start": "19:30",
      "desc": "电影配乐音乐会,观众以30至50岁女性和情侣为主,约22:30散场,短途进市区和回郊区的车程都不少,出手中等偏上。",
-     "verified": true,
+     "verified": null,
      "address": "Darling Dr, Sydney NSW 2000",
      "lat": -33.8758,
      "lon": 151.1991,
@@ -169,7 +135,7 @@
       0,
       480
      ],
-     "until": "21:15",
+     "until": "21:25",
      "next": "Christmas Carol Goes Wrong",
      "nearby": [
       {
@@ -202,10 +168,10 @@
      "kind": "event",
      "name": "Christmas Carol Goes Wrong",
      "score": 59,
-     "exit": "21:20",
+     "exit": "21:30",
      "start": "19:00",
      "desc": "歌剧院音乐厅喜剧演出,观众消费能力较好,晚上九点半左右散场,适合在 Circular Quay 等候。",
-     "verified": true,
+     "verified": null,
      "address": "Bennelong Point, Sydney NSW 2000",
      "lat": -33.8568,
      "lon": 151.2153,
@@ -274,11 +240,17 @@
      "type": "quiet",
      "block": [
       0,
-      240
+      480
      ],
-     "until": "16:22",
-     "next": "A Beautiful Noise",
+     "until": "21:39",
+     "next": "The Holiday in Concert",
      "nearby": [
+      {
+       "name": "The Star Sydney",
+       "address": "80 Pyrmont St, Pyrmont NSW 2009",
+       "lat": -33.8687,
+       "lon": 151.1956
+      },
       {
        "name": "Hyatt Regency Sydney",
        "address": "161 Sussex St, Sydney NSW 2000",
@@ -290,66 +262,6 @@
        "address": "100 Murray St, Pyrmont NSW 2009",
        "lat": -33.872,
        "lon": 151.1978
-      },
-      {
-       "name": "Sofitel Sydney Darling Harbour",
-       "address": "12 Darling Dr, Sydney NSW 2000",
-       "lat": -33.8726,
-       "lon": 151.1986
-      }
-     ]
-    },
-    {
-     "type": "stop",
-     "block": [
-      240,
-      360
-     ],
-     "id": "tm:130064BD9A034A2A",
-     "kind": "event",
-     "name": "A Beautiful Noise",
-     "score": 51,
-     "exit": "16:30",
-     "start": "14:00",
-     "desc": "日场音乐剧，观众偏中老年，散场后去市区酒店和火车站的客人较多。",
-     "verified": true,
-     "address": "55 Pirrama Rd, Pyrmont NSW 2009",
-     "lat": -33.868,
-     "lon": 151.1945,
-     "size": 2000,
-     "age_lo": 35,
-     "age_hi": 72,
-     "wait": "Sydney Lyric Theatre（达令港 Pirrama Rd）正门外",
-     "drive_min": 8,
-     "drive_from": null,
-     "url": "https://www.ticketmaster.com.au/a-beautiful-noise-pyrmont-19-12-2026/event/130064BD9A034A2A"
-    },
-    {
-     "type": "quiet",
-     "block": [
-      360,
-      480
-     ],
-     "until": "21:05",
-     "next": "Christmas Carol Goes Wrong",
-     "nearby": [
-      {
-       "name": "Four Seasons Hotel Sydney",
-       "address": "199 George St, Sydney NSW 2000",
-       "lat": -33.8617,
-       "lon": 151.2076
-      },
-      {
-       "name": "Hilton Sydney",
-       "address": "488 George St, Sydney NSW 2000",
-       "lat": -33.8718,
-       "lon": 151.2076
-      },
-      {
-       "name": "InterContinental Sydney",
-       "address": "117 Macquarie St, Sydney NSW 2000",
-       "lat": -33.8629,
-       "lon": 151.2124
       }
      ]
     },
@@ -359,24 +271,24 @@
       480,
       600
      ],
-     "id": "oh:christmas-carol-goes-wrong-20261219",
+     "id": "icc:the-holiday-in-concert-20261219",
      "kind": "event",
-     "name": "Christmas Carol Goes Wrong",
-     "score": 52,
-     "exit": "21:20",
-     "start": "19:00",
-     "desc": "喜剧话剧晚场，观众消费力较好，散场后去市区、北岸和东区的客人多。",
-     "verified": true,
-     "address": "Bennelong Point, Sydney NSW 2000",
-     "lat": -33.8568,
-     "lon": 151.2153,
-     "size": 2000,
+     "name": "The Holiday in Concert",
+     "score": 58,
+     "exit": "21:45",
+     "start": "19:30",
+     "desc": "圣诞音乐会，中老年观众为主，散场后去市区酒店和北岸的客人较多。",
+     "verified": null,
+     "address": "14 Darling Dr, Sydney NSW 2000",
+     "lat": -33.8745,
+     "lon": 151.199,
+     "size": 2500,
      "age_lo": 25,
-     "age_hi": 70,
-     "wait": "悉尼歌剧院东侧 Circular Quay 的出租车候客区",
-     "drive_min": 15,
-     "drive_from": "A Beautiful Noise",
-     "url": "https://www.sydneyoperahouse.com/theatre/christmas-carol-goes-wrong"
+     "age_hi": 72,
+     "wait": "ICC 悉尼（达令港 Darling Drive）正门出租车区",
+     "drive_min": 6,
+     "drive_from": null,
+     "url": "https://iccsydney.com.au/events/the-holiday-in-concert/"
     },
     {
      "type": "stop",
@@ -388,10 +300,10 @@
      "kind": "event",
      "name": "A Beautiful Noise",
      "score": 61,
-     "exit": "22:00",
+     "exit": "22:15",
      "start": "19:30",
      "desc": "音乐剧晚场，观众消费力不错，散场后去市区、酒店和郊区的客人多。",
-     "verified": true,
+     "verified": null,
      "address": "55 Pirrama Rd, Pyrmont NSW 2009",
      "lat": -33.868,
      "lon": 151.1945,
@@ -399,8 +311,8 @@
      "age_lo": 28,
      "age_hi": 70,
      "wait": "Sydney Lyric Theatre（达令港 Pirrama Rd）正门外",
-     "drive_min": 8,
-     "drive_from": "Christmas Carol Goes Wrong",
+     "drive_min": 3,
+     "drive_from": "The Holiday in Concert",
      "url": "https://www.ticketmaster.com.au/a-beautiful-noise-pyrmont-19-12-2026/event/130064BD9A044A38"
     },
     {
@@ -430,6 +342,40 @@
   },
   {
    "date": "2026-12-21",
+   "entries": [
+    {
+     "type": "quiet",
+     "block": [
+      0,
+      900
+     ],
+     "until": null,
+     "next": null,
+     "nearby": [
+      {
+       "name": "Four Seasons Hotel Sydney",
+       "address": "199 George St, Sydney NSW 2000",
+       "lat": -33.8617,
+       "lon": 151.2076
+      },
+      {
+       "name": "Hilton Sydney",
+       "address": "488 George St, Sydney NSW 2000",
+       "lat": -33.8718,
+       "lon": 151.2076
+      },
+      {
+       "name": "InterContinental Sydney",
+       "address": "117 Macquarie St, Sydney NSW 2000",
+       "lat": -33.8629,
+       "lon": 151.2124
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
    "entries": [
     {
      "type": "quiet",
