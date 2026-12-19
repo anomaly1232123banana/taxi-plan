@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-18T00:00:01+11:00",
- "status": "partial",
+ "generated_at": "2026-12-20T08:19:26+11:00",
+ "status": "ok",
  "sources": {
   "songkick": "ok",
   "austadiums": "ok",
@@ -14,332 +14,11 @@
   "moshtix": "ok",
   "livetraffic": "ok",
   "weather": "ok",
-  "estimate": "error: You've hit your 5-hour limit · resets 1:40am (Australia/Sydney)",
-  "gapfill": "error: You've hit your 5-hour limit · resets 1:40am (Australia/Sydney)",
-  "review": "error: You've hit your 5-hour limit · resets 1:40am (Australia/Sydney)"
+  "estimate": "ok",
+  "gapfill": "ok",
+  "review": "ok"
  },
  "days": [
-  {
-   "date": "2026-12-17",
-   "entries": [
-    {
-     "type": "quiet",
-     "block": [
-      0,
-      480
-     ],
-     "until": "21:25",
-     "next": "Christmas Carol Goes Wrong",
-     "nearby": [
-      {
-       "name": "Four Seasons Hotel Sydney",
-       "address": "199 George St, Sydney NSW 2000",
-       "lat": -33.8617,
-       "lon": 151.2076
-      },
-      {
-       "name": "Hilton Sydney",
-       "address": "488 George St, Sydney NSW 2000",
-       "lat": -33.8718,
-       "lon": 151.2076
-      },
-      {
-       "name": "InterContinental Sydney",
-       "address": "117 Macquarie St, Sydney NSW 2000",
-       "lat": -33.8629,
-       "lon": 151.2124
-      }
-     ]
-    },
-    {
-     "type": "stop",
-     "block": [
-      480,
-      600
-     ],
-     "id": "oh:christmas-carol-goes-wrong-20261217",
-     "kind": "event",
-     "name": "Christmas Carol Goes Wrong",
-     "score": 53,
-     "exit": "21:30",
-     "start": "19:00",
-     "desc": "喜剧话剧,观众中年为主、消费力较高,散场后打车需求集中,可接长途。",
-     "verified": null,
-     "address": "Bennelong Point, Sydney NSW 2000",
-     "lat": -33.8568,
-     "lon": 151.2153,
-     "size": 2000,
-     "age_lo": 28,
-     "age_hi": 68,
-     "wait": "歌剧院 Macquarie St 东侧落客区或 Circular Quay",
-     "drive_min": 5,
-     "drive_from": null,
-     "url": "https://www.sydneyoperahouse.com/theatre/christmas-carol-goes-wrong"
-    },
-    {
-     "type": "stop",
-     "block": [
-      600,
-      720
-     ],
-     "id": "icc:love-actually-in-concert-20261217",
-     "kind": "event",
-     "name": "Love Actually in Concert",
-     "score": 50,
-     "exit": "22:30",
-     "start": "19:30",
-     "desc": "电影配乐音乐会,观众以30至50岁女性和情侣为主,约22:30散场,短途进市区和回郊区的车程都不少,出手中等偏上。",
-     "verified": null,
-     "address": "Darling Dr, Sydney NSW 2000",
-     "lat": -33.8758,
-     "lon": 151.1991,
-     "size": 3500,
-     "age_lo": 28,
-     "age_hi": 65,
-     "wait": "TikTok娱乐中心(Haymarket)外Darling Drive或Sussex街出租车候客点,散场时人流集中在此",
-     "drive_min": 7,
-     "drive_from": "Christmas Carol Goes Wrong",
-     "url": "https://tiktokentcent.com/event/love-actually-in-concert/"
-    },
-    {
-     "type": "quiet",
-     "block": [
-      720,
-      900
-     ],
-     "until": null,
-     "next": null,
-     "nearby": [
-      {
-       "name": "The Star Sydney",
-       "address": "80 Pyrmont St, Pyrmont NSW 2009",
-       "lat": -33.8687,
-       "lon": 151.1956
-      },
-      {
-       "name": "Crown Sydney",
-       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
-       "lat": -33.8624,
-       "lon": 151.2011
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "date": "2026-12-18",
-   "entries": [
-    {
-     "type": "quiet",
-     "block": [
-      0,
-      480
-     ],
-     "until": "21:25",
-     "next": "Christmas Carol Goes Wrong",
-     "nearby": [
-      {
-       "name": "Four Seasons Hotel Sydney",
-       "address": "199 George St, Sydney NSW 2000",
-       "lat": -33.8617,
-       "lon": 151.2076
-      },
-      {
-       "name": "Hilton Sydney",
-       "address": "488 George St, Sydney NSW 2000",
-       "lat": -33.8718,
-       "lon": 151.2076
-      },
-      {
-       "name": "InterContinental Sydney",
-       "address": "117 Macquarie St, Sydney NSW 2000",
-       "lat": -33.8629,
-       "lon": 151.2124
-      }
-     ]
-    },
-    {
-     "type": "stop",
-     "block": [
-      480,
-      600
-     ],
-     "id": "oh:christmas-carol-goes-wrong-20261218",
-     "kind": "event",
-     "name": "Christmas Carol Goes Wrong",
-     "score": 59,
-     "exit": "21:30",
-     "start": "19:00",
-     "desc": "歌剧院音乐厅喜剧演出,观众消费能力较好,晚上九点半左右散场,适合在 Circular Quay 等候。",
-     "verified": null,
-     "address": "Bennelong Point, Sydney NSW 2000",
-     "lat": -33.8568,
-     "lon": 151.2153,
-     "size": 2000,
-     "age_lo": 28,
-     "age_hi": 65,
-     "wait": "歌剧院东侧 Macquarie St 或 Circular Quay 出租车候车区",
-     "drive_min": 5,
-     "drive_from": null,
-     "url": "https://www.sydneyoperahouse.com/theatre/christmas-carol-goes-wrong"
-    },
-    {
-     "type": "stop",
-     "block": [
-      600,
-      720
-     ],
-     "id": "sk:43496136",
-     "kind": "event",
-     "name": "Hard-Ons",
-     "score": 46,
-     "exit": "23:15",
-     "start": "20:00",
-     "desc": "老牌朋克乐队现场,中年乐迷为主,人数不多,散场较晚。",
-     "verified": null,
-     "address": "2-6 City Rd, Chippendale, Sydney",
-     "lat": -33.88479,
-     "lon": 151.19501,
-     "size": 500,
-     "age_lo": 28,
-     "age_hi": 55,
-     "wait": "Parramatta Rd 靠近 Lansdowne Hotel 一侧 或 Broadway",
-     "drive_min": 7,
-     "drive_from": "Christmas Carol Goes Wrong",
-     "url": "https://www.songkick.com/concerts/43496136-hardons-at-lansdowne-hotel"
-    },
-    {
-     "type": "quiet",
-     "block": [
-      720,
-      900
-     ],
-     "until": null,
-     "next": null,
-     "nearby": [
-      {
-       "name": "The Star Sydney",
-       "address": "80 Pyrmont St, Pyrmont NSW 2009",
-       "lat": -33.8687,
-       "lon": 151.1956
-      },
-      {
-       "name": "Crown Sydney",
-       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
-       "lat": -33.8624,
-       "lon": 151.2011
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "date": "2026-12-19",
-   "entries": [
-    {
-     "type": "quiet",
-     "block": [
-      0,
-      480
-     ],
-     "until": "21:39",
-     "next": "The Holiday in Concert",
-     "nearby": [
-      {
-       "name": "The Star Sydney",
-       "address": "80 Pyrmont St, Pyrmont NSW 2009",
-       "lat": -33.8687,
-       "lon": 151.1956
-      },
-      {
-       "name": "Hyatt Regency Sydney",
-       "address": "161 Sussex St, Sydney NSW 2000",
-       "lat": -33.8697,
-       "lon": 151.2033
-      },
-      {
-       "name": "Novotel Sydney Darling Harbour",
-       "address": "100 Murray St, Pyrmont NSW 2009",
-       "lat": -33.872,
-       "lon": 151.1978
-      }
-     ]
-    },
-    {
-     "type": "stop",
-     "block": [
-      480,
-      600
-     ],
-     "id": "icc:the-holiday-in-concert-20261219",
-     "kind": "event",
-     "name": "The Holiday in Concert",
-     "score": 58,
-     "exit": "21:45",
-     "start": "19:30",
-     "desc": "圣诞音乐会，中老年观众为主，散场后去市区酒店和北岸的客人较多。",
-     "verified": null,
-     "address": "14 Darling Dr, Sydney NSW 2000",
-     "lat": -33.8745,
-     "lon": 151.199,
-     "size": 2500,
-     "age_lo": 25,
-     "age_hi": 72,
-     "wait": "ICC 悉尼（达令港 Darling Drive）正门出租车区",
-     "drive_min": 6,
-     "drive_from": null,
-     "url": "https://iccsydney.com.au/events/the-holiday-in-concert/"
-    },
-    {
-     "type": "stop",
-     "block": [
-      600,
-      720
-     ],
-     "id": "tm:130064BD9A044A38",
-     "kind": "event",
-     "name": "A Beautiful Noise",
-     "score": 61,
-     "exit": "22:15",
-     "start": "19:30",
-     "desc": "音乐剧晚场，观众消费力不错，散场后去市区、酒店和郊区的客人多。",
-     "verified": null,
-     "address": "55 Pirrama Rd, Pyrmont NSW 2009",
-     "lat": -33.868,
-     "lon": 151.1945,
-     "size": 2000,
-     "age_lo": 28,
-     "age_hi": 70,
-     "wait": "Sydney Lyric Theatre（达令港 Pirrama Rd）正门外",
-     "drive_min": 3,
-     "drive_from": "The Holiday in Concert",
-     "url": "https://www.ticketmaster.com.au/a-beautiful-noise-pyrmont-19-12-2026/event/130064BD9A044A38"
-    },
-    {
-     "type": "quiet",
-     "block": [
-      720,
-      900
-     ],
-     "until": null,
-     "next": null,
-     "nearby": [
-      {
-       "name": "The Star Sydney",
-       "address": "80 Pyrmont St, Pyrmont NSW 2009",
-       "lat": -33.8687,
-       "lon": 151.1956
-      },
-      {
-       "name": "Crown Sydney",
-       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
-       "lat": -33.8624,
-       "lon": 151.2011
-      }
-     ]
-    }
-   ]
-  },
   {
    "date": "2026-12-21",
    "entries": [
@@ -376,6 +55,362 @@
   },
   {
    "date": "2026-12-22",
+   "entries": [
+    {
+     "type": "quiet",
+     "block": [
+      0,
+      480
+     ],
+     "until": "21:15",
+     "next": "Christmas Carol Goes Wrong",
+     "nearby": [
+      {
+       "name": "Four Seasons Hotel Sydney",
+       "address": "199 George St, Sydney NSW 2000",
+       "lat": -33.8617,
+       "lon": 151.2076
+      },
+      {
+       "name": "Hilton Sydney",
+       "address": "488 George St, Sydney NSW 2000",
+       "lat": -33.8718,
+       "lon": 151.2076
+      },
+      {
+       "name": "InterContinental Sydney",
+       "address": "117 Macquarie St, Sydney NSW 2000",
+       "lat": -33.8629,
+       "lon": 151.2124
+      }
+     ]
+    },
+    {
+     "type": "stop",
+     "block": [
+      480,
+      600
+     ],
+     "id": "oh:christmas-carol-goes-wrong-20261222",
+     "kind": "event",
+     "name": "Christmas Carol Goes Wrong",
+     "score": 43,
+     "exit": "21:20",
+     "start": "19:00",
+     "desc": "圣诞喜剧演出,家庭和中年观众为主,散场后在歌剧院台阶下和环形码头打车的人多。",
+     "verified": true,
+     "address": "Bennelong Point, Sydney NSW 2000",
+     "lat": -33.8568,
+     "lon": 151.2153,
+     "size": 1500,
+     "age_lo": 28,
+     "age_hi": 65,
+     "wait": "歌剧院东侧环形码头(Circular Quay)出租车候客点",
+     "drive_min": 5,
+     "drive_from": null,
+     "url": "https://www.sydneyoperahouse.com/theatre/christmas-carol-goes-wrong"
+    },
+    {
+     "type": "stop",
+     "block": [
+      600,
+      720
+     ],
+     "id": "vn:scg-bbl_16_sydney_sixers_v_melbourne_renegades-20261222",
+     "kind": "event",
+     "name": "BBL|16: Sydney Sixers v Melbourne Renegades",
+     "score": 45,
+     "exit": "22:10",
+     "start": "19:15",
+     "desc": "板球大联盟夜场,观众众多且多为家庭和年轻人,散场集中,短时间内需求很大,可提前在体育场周边等候。",
+     "verified": true,
+     "address": "Driver Ave, Moore Park NSW 2021",
+     "lat": -33.8915,
+     "lon": 151.2247,
+     "size": 32000,
+     "age_lo": 18,
+     "age_hi": 55,
+     "wait": "Driver Avenue 与 Moore Park Road 路口附近的出租车候客区",
+     "drive_min": 12,
+     "drive_from": "Christmas Carol Goes Wrong",
+     "url": "https://www.sydneycricketground.com.au/events/bbl_16_sydney_sixers_v_melbourne_renegades"
+    },
+    {
+     "type": "quiet",
+     "block": [
+      720,
+      900
+     ],
+     "until": null,
+     "next": null,
+     "nearby": [
+      {
+       "name": "Crown Sydney",
+       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
+       "lat": -33.8624,
+       "lon": 151.2011
+      },
+      {
+       "name": "The Star Sydney",
+       "address": "80 Pyrmont St, Pyrmont NSW 2009",
+       "lat": -33.8687,
+       "lon": 151.1956
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "entries": [
+    {
+     "type": "quiet",
+     "block": [
+      0,
+      120
+     ],
+     "until": "15:22",
+     "next": "A Beautiful Noise",
+     "nearby": [
+      {
+       "name": "Hyatt Regency Sydney",
+       "address": "161 Sussex St, Sydney NSW 2000",
+       "lat": -33.8697,
+       "lon": 151.2033
+      },
+      {
+       "name": "Novotel Sydney Darling Harbour",
+       "address": "100 Murray St, Pyrmont NSW 2009",
+       "lat": -33.872,
+       "lon": 151.1978
+      },
+      {
+       "name": "Sofitel Sydney Darling Harbour",
+       "address": "12 Darling Dr, Sydney NSW 2000",
+       "lat": -33.8726,
+       "lon": 151.1986
+      }
+     ]
+    },
+    {
+     "type": "stop",
+     "block": [
+      120,
+      240
+     ],
+     "id": "tm:130064BD9A054A6A",
+     "kind": "event",
+     "name": "A Beautiful Noise",
+     "score": 50,
+     "exit": "15:30",
+     "start": "13:00",
+     "desc": "周三日场音乐剧,观众偏年长且多为团体和家庭,散场较分散,下午需求温和。",
+     "verified": true,
+     "address": "55 Pirrama Rd, Pyrmont NSW 2009",
+     "lat": -33.868,
+     "lon": 151.1945,
+     "size": 1700,
+     "age_lo": 30,
+     "age_hi": 70,
+     "wait": "Pyrmont 的 Sydney Lyric Theatre 正门外(星城赌场出租车站)",
+     "drive_min": 8,
+     "drive_from": null,
+     "url": "https://www.ticketmaster.com.au/a-beautiful-noise-pyrmont-23-12-2026/event/130064BD9A054A6A"
+    },
+    {
+     "type": "quiet",
+     "block": [
+      240,
+      480
+     ],
+     "until": "21:10",
+     "next": "Christmas Carol Goes Wrong",
+     "nearby": [
+      {
+       "name": "Four Seasons Hotel Sydney",
+       "address": "199 George St, Sydney NSW 2000",
+       "lat": -33.8617,
+       "lon": 151.2076
+      },
+      {
+       "name": "Hilton Sydney",
+       "address": "488 George St, Sydney NSW 2000",
+       "lat": -33.8718,
+       "lon": 151.2076
+      },
+      {
+       "name": "InterContinental Sydney",
+       "address": "117 Macquarie St, Sydney NSW 2000",
+       "lat": -33.8629,
+       "lon": 151.2124
+      }
+     ]
+    },
+    {
+     "type": "stop",
+     "block": [
+      480,
+      600
+     ],
+     "id": "oh:christmas-carol-goes-wrong-20261223",
+     "kind": "event",
+     "name": "Christmas Carol Goes Wrong",
+     "score": 43,
+     "exit": "21:20",
+     "start": "19:00",
+     "desc": "圣诞喜剧演出,家庭和中年观众为主,散场后在歌剧院台阶下和环形码头打车的人多。",
+     "verified": true,
+     "address": "Bennelong Point, Sydney NSW 2000",
+     "lat": -33.8568,
+     "lon": 151.2153,
+     "size": 1500,
+     "age_lo": 28,
+     "age_hi": 65,
+     "wait": "歌剧院东侧环形码头(Circular Quay)出租车候客点",
+     "drive_min": 10,
+     "drive_from": "A Beautiful Noise",
+     "url": "https://www.sydneyoperahouse.com/theatre/christmas-carol-goes-wrong"
+    },
+    {
+     "type": "stop",
+     "block": [
+      600,
+      720
+     ],
+     "id": "tm:130064BD9A054A6C",
+     "kind": "event",
+     "name": "A Beautiful Noise",
+     "score": 61,
+     "exit": "22:00",
+     "start": "19:30",
+     "desc": "晚场音乐剧,观众年长且消费能力较强,散场时间集中,适合提前在星城出租车站排队。",
+     "verified": true,
+     "address": "55 Pirrama Rd, Pyrmont NSW 2009",
+     "lat": -33.868,
+     "lon": 151.1945,
+     "size": 2000,
+     "age_lo": 28,
+     "age_hi": 70,
+     "wait": "Pyrmont 的 Sydney Lyric Theatre 正门外(星城赌场出租车站)",
+     "drive_min": 8,
+     "drive_from": "Christmas Carol Goes Wrong",
+     "url": "https://www.ticketmaster.com.au/a-beautiful-noise-pyrmont-23-12-2026/event/130064BD9A054A6C"
+    },
+    {
+     "type": "quiet",
+     "block": [
+      720,
+      900
+     ],
+     "until": null,
+     "next": null,
+     "nearby": [
+      {
+       "name": "The Star Sydney",
+       "address": "80 Pyrmont St, Pyrmont NSW 2009",
+       "lat": -33.8687,
+       "lon": 151.1956
+      },
+      {
+       "name": "Crown Sydney",
+       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
+       "lat": -33.8624,
+       "lon": 151.2011
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "entries": [
+    {
+     "type": "quiet",
+     "block": [
+      0,
+      480
+     ],
+     "until": "20:25",
+     "next": "Great Opera Hits 2026",
+     "nearby": [
+      {
+       "name": "Four Seasons Hotel Sydney",
+       "address": "199 George St, Sydney NSW 2000",
+       "lat": -33.8617,
+       "lon": 151.2076
+      },
+      {
+       "name": "Hilton Sydney",
+       "address": "488 George St, Sydney NSW 2000",
+       "lat": -33.8718,
+       "lon": 151.2076
+      },
+      {
+       "name": "InterContinental Sydney",
+       "address": "117 Macquarie St, Sydney NSW 2000",
+       "lat": -33.8629,
+       "lon": 151.2124
+      }
+     ]
+    },
+    {
+     "type": "stop",
+     "block": [
+      480,
+      600
+     ],
+     "id": "oh:great-opera-hits-2026-20261224",
+     "kind": "event",
+     "name": "Great Opera Hits 2026",
+     "score": 64,
+     "exit": "20:30",
+     "start": "19:00",
+     "desc": "平安夜歌剧精选,观众年长且消费能力高,常打车长途回家,是好客源。",
+     "verified": true,
+     "address": "Bennelong Point, Sydney NSW 2000",
+     "lat": -33.8568,
+     "lon": 151.2153,
+     "size": 1500,
+     "age_lo": 40,
+     "age_hi": 78,
+     "wait": "歌剧院东侧环形码头(Circular Quay)出租车候客点",
+     "drive_min": 5,
+     "drive_from": null,
+     "url": "https://www.sydneyoperahouse.com/opera-australia/2026-season/great-opera-hits-2026"
+    },
+    {
+     "type": "quiet",
+     "block": [
+      600,
+      900
+     ],
+     "until": null,
+     "next": null,
+     "nearby": [
+      {
+       "name": "Crown Sydney",
+       "address": "1 Barangaroo Ave, Barangaroo NSW 2000",
+       "lat": -33.8624,
+       "lon": 151.2011
+      },
+      {
+       "name": "The Star Sydney",
+       "address": "80 Pyrmont St, Pyrmont NSW 2009",
+       "lat": -33.8687,
+       "lon": 151.1956
+      },
+      {
+       "name": "Four Seasons Hotel Sydney",
+       "address": "199 George St, Sydney NSW 2000",
+       "lat": -33.8617,
+       "lon": 151.2076
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
    "entries": [
     {
      "type": "quiet",
