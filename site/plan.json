@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-20T08:19:26+11:00",
+ "generated_at": "2026-12-21T00:00:03+11:00",
  "status": "ok",
  "sources": {
   "songkick": "ok",
@@ -15,7 +15,7 @@
   "livetraffic": "ok",
   "weather": "ok",
   "estimate": "ok",
-  "gapfill": "ok",
+  "gapfill": "cached",
   "review": "ok"
  },
  "days": [
@@ -201,7 +201,7 @@
      "id": "tm:130064BD9A054A6A",
      "kind": "event",
      "name": "A Beautiful Noise",
-     "score": 50,
+     "score": 57,
      "exit": "15:30",
      "start": "13:00",
      "desc": "周三日场音乐剧,观众偏年长且多为团体和家庭,散场较分散,下午需求温和。",
@@ -255,7 +255,7 @@
      "id": "oh:christmas-carol-goes-wrong-20261223",
      "kind": "event",
      "name": "Christmas Carol Goes Wrong",
-     "score": 43,
+     "score": 50,
      "exit": "21:20",
      "start": "19:00",
      "desc": "圣诞喜剧演出,家庭和中年观众为主,散场后在歌剧院台阶下和环形码头打车的人多。",
@@ -280,7 +280,7 @@
      "id": "tm:130064BD9A054A6C",
      "kind": "event",
      "name": "A Beautiful Noise",
-     "score": 61,
+     "score": 71,
      "exit": "22:00",
      "start": "19:30",
      "desc": "晚场音乐剧,观众年长且消费能力较强,散场时间集中,适合提前在星城出租车站排队。",
@@ -362,7 +362,7 @@
      "id": "oh:great-opera-hits-2026-20261224",
      "kind": "event",
      "name": "Great Opera Hits 2026",
-     "score": 64,
+     "score": 55,
      "exit": "20:30",
      "start": "19:00",
      "desc": "平安夜歌剧精选,观众年长且消费能力高,常打车长途回家,是好客源。",
